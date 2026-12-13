@@ -41,10 +41,10 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orga095f6e">1. <code>thread::scope</code></a></li>
-<li><a href="#orgef06288">2. <code>unsafe fn</code></a></li>
-<li><a href="#org2ad4858">3. object safety</a></li>
-<li><a href="#org75e25ad">4. <code>async_trait</code></a></li>
+<li><a href="#org0d93367">1. <code>thread::scope</code></a></li>
+<li><a href="#org5f359d2">2. <code>unsafe fn</code></a></li>
+<li><a href="#orgd361c3f">3. object safety</a></li>
+<li><a href="#orgbad4fd5">4. <code>async_trait</code></a></li>
 </ul>
 </div>
 </nav>
@@ -59,11 +59,11 @@ Lecture videos are <a href="https://youtube.com/playlist?list=PL5aMzERQ_OZ9j40DJ
 <p>
 Some topics may be out of the course scope, but come up along this note-taking process.
 </p>
-<div id="outline-container-orga095f6e" class="outline-2">
-<h2 id="orga095f6e"><span class="section-number-2">1.</span> <code>thread::scope</code></h2>
+<div id="outline-container-org0d93367" class="outline-2">
+<h2 id="org0d93367"><span class="section-number-2">1.</span> <code>thread::scope</code></h2>
 <div class="outline-text-2" id="text-1">
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">increment_both_half</span>(<span style="color: #dcaeea;">data</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> [<span style="color: #ECBE7B;">i32</span>]) {
+<pre class="src src-rust"><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">increment_both_half</span>(<span style="color: #dcaeea;">data</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> [<span style="color: #ECBE7B;">i32</span>]) {
     <span style="color: #51afef;">let</span> (left, right) = data.split_at_mut(data.len() / 2);
 
     <span style="color: #a9a1e1;">thread</span>::scope(|scope| {
@@ -82,21 +82,21 @@ Some topics may be out of the course scope, but come up along this note-taking p
 
     <span style="color: #c678dd;">println!</span>(date);
 }
-</pre>
+</code></pre>
 </div>
 
 <ul class="org-ul">
-<li>Use <code>thread::scope</code> when the threads must borrow data owned by the current stack frame.
+<li>Use <code>thread::scope</code> when the threads must borrow data owned by the current stack frame. 
 Otherwise`thread::spawn` would fail as it requires <code>'static</code> or clone.</li>
 <li>The <code>Scope</code> is only returned when all threads are joined (and consequently blocks), ensuring threads cannot outlive the borrowed data</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgef06288" class="outline-2">
-<h2 id="orgef06288"><span class="section-number-2">2.</span> <code>unsafe fn</code></h2>
+<div id="outline-container-org5f359d2" class="outline-2">
+<h2 id="org5f359d2"><span class="section-number-2">2.</span> <code>unsafe fn</code></h2>
 <div class="outline-text-2" id="text-2">
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">pub</span> <span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">NonZeroUsize</span>(<span style="color: #ECBE7B;">usize</span>);
+<pre class="src src-rust"><code><span style="color: #51afef;">pub</span> <span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">NonZeroUsize</span>(<span style="color: #ECBE7B;">usize</span>);
 
 <span style="color: #51afef;">pub</span> <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">make_nonzero</span>(<span style="color: #dcaeea;">x</span>: <span style="color: #ECBE7B;">usize</span>) -&gt; <span style="color: #ECBE7B;">Option</span>&lt;<span style="color: #ECBE7B;">NonZeroUsize</span>&gt; {
     <span style="color: #51afef;">if</span> x == 0 {
@@ -109,7 +109,7 @@ Otherwise`thread::spawn` would fail as it requires <code>'static</code> or clone
 <span style="color: #51afef;">pub</span> <span style="color: #ECBE7B;">unsafe</span> <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">consume_nonzero</span>(<span style="color: #dcaeea;">x</span>: <span style="color: #ECBE7B;">u32</span>) -&gt; <span style="color: #ECBE7B;">NonZeroUsize</span> {
     <span style="color: #ECBE7B;">NonZeroUsize</span>(x)
 }
-</pre>
+</code></pre>
 </div>
 
 <ul class="org-ul">
@@ -119,13 +119,13 @@ Otherwise`thread::spawn` would fail as it requires <code>'static</code> or clone
 </ul>
 </div>
 </div>
-<div id="outline-container-org2ad4858" class="outline-2">
-<h2 id="org2ad4858"><span class="section-number-2">3.</span> object safety</h2>
+<div id="outline-container-orgd361c3f" class="outline-2">
+<h2 id="orgd361c3f"><span class="section-number-2">3.</span> object safety</h2>
 <div class="outline-text-2" id="text-3">
 <ul class="org-ul">
 <li>Object safety is a set of rules whether a trait can be used for dynamic dispatch, i.e., <code>dyn trait</code>.</li>
 <li>These rules are already listed in <a href="2024-12-28-interesting-rust-snippets.html">2024-12-28-interesting-rust-snippets.html</a>.</li>
-<li>These rules ensure
+<li>These rules ensure 
 <ul class="org-ul">
 <li>A sized <code>vtable</code> can be built for each concrete implementation of the trait (rule 1), and</li>
 <li>The caller can know the type size returned from any trait method call (rule 2).</li>
@@ -133,25 +133,25 @@ Otherwise`thread::spawn` would fail as it requires <code>'static</code> or clone
 </ul>
 </div>
 </div>
-<div id="outline-container-org75e25ad" class="outline-2">
-<h2 id="org75e25ad"><span class="section-number-2">4.</span> <code>async_trait</code></h2>
+<div id="outline-container-orgbad4fd5" class="outline-2">
+<h2 id="orgbad4fd5"><span class="section-number-2">4.</span> <code>async_trait</code></h2>
 <div class="outline-text-2" id="text-4">
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">trait</span> <span style="color: #ECBE7B;">Data</span> {
+<pre class="src src-rust"><code><span style="color: #51afef;">trait</span> <span style="color: #ECBE7B;">Data</span> {
     <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">fetch</span>(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">self</span>) -&gt; <span style="color: #ECBE7B;">Pin</span>&lt;<span style="color: #ECBE7B;">Box</span>&lt;<span style="color: #51afef;">dyn</span> <span style="color: #ECBE7B;">Future</span>&lt;<span style="color: #ECBE7B;">Output</span> = <span style="color: #ECBE7B;">String</span>&gt; + <span style="color: #ECBE7B;">Send</span>&gt;&gt;;
 }
 
-<span style="color: #5B6268;">// </span><span style="color: #5B6268;">is equivalent to</span>
-
+<span style="color: #5B6268;">// </span><span style="color: #5B6268;">is equivalent to
+</span>
 <span style="color: #51afef; font-weight: bold;">#[async_trait]</span>
 <span style="color: #51afef;">trait</span> <span style="color: #ECBE7B;">Data</span> {
     <span style="color: #51afef;">async</span> <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">fetch</span>(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">self</span>) -&gt; <span style="color: #ECBE7B;">String</span>;
 }
-</pre>
+</code></pre>
 </div>
 
 <ul class="org-ul">
-<li><code>async_trait</code> is only necessary for dynamic dispatch.
+<li><code>async_trait</code> is only necessary for dynamic dispatch. 
 For static dispatch, one can just write <code>async fn fetch() -&gt; String</code>.</li>
 <li>Why <code>Box&lt;dyn Future&gt;</code> not <code>impl Future</code>: to know type size during compiler time.</li>
 <li><p>
@@ -159,30 +159,30 @@ Why <code>Pin</code>: to prevent the future being moved and self-reference is br
 </p>
 
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">async</span> <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">fetch</span>(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">self</span>) {
+<pre class="src src-rust"><code><span style="color: #51afef;">async</span> <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">fetch</span>(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">self</span>) {
     <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">data</span> = <span style="color: #ECBE7B;">String</span>::from(<span style="color: #98be65;">"hello"</span>);
-    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">reference</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>data; <span style="color: #5B6268;">// </span><span style="color: #5B6268;">reference to local variable is stored as absolute address</span>
-    some_async().<span style="color: #51afef;">await</span>; <span style="color: #5B6268;">// </span><span style="color: #5B6268;">suspend here</span>
-    <span style="color: #c678dd;">println!</span>(<span style="color: #98be65;">"</span><span style="color: #98be65; font-style: italic;">{}</span><span style="color: #98be65;">"</span>, reference); <span style="color: #5B6268;">// </span><span style="color: #5B6268;">resume here, reference still needed</span>
-}
-</pre>
+    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">reference</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>data; <span style="color: #5B6268;">// </span><span style="color: #5B6268;">reference to local variable is stored as absolute address
+</span>    some_async().<span style="color: #51afef;">await</span>; <span style="color: #5B6268;">// </span><span style="color: #5B6268;">suspend here
+</span>    <span style="color: #c678dd;">println!</span>(<span style="color: #98be65;">"</span><span style="color: #98be65; font-style: italic;">{}</span><span style="color: #98be65;">"</span>, reference); <span style="color: #5B6268;">// </span><span style="color: #5B6268;">resume here, reference still needed
+</span>}
+</code></pre>
 </div></li>
 </ul>
 </div>
 </div>
-<div class="taglist"><a href="https://chenyo.me/tags.html">Tags</a>: <a href="https://chenyo.me/tag-study.html">study</a> <a href="https://chenyo.me/tag-rust.html">rust</a> <a href="https://chenyo.me/tag-kaist.html">kaist</a> </div><div id="archive">
+<div class="taglist"><a href="https://chenyo.me/tags.html"><span class="tag-label">Tags</span></a><span class="tag-separator">: </span><span class="taglist__tags"><a href="https://chenyo.me/tag-study.html" class="tag" data-tag="study" data-index="0">study</a> <a href="https://chenyo.me/tag-rust.html" class="tag" data-tag="rust" data-index="1">rust</a> <a href="https://chenyo.me/tag-kaist.html" class="tag" data-tag="kaist" data-index="2">kaist</a> </span></div><div id="archive">
 <a href="https://chenyo.me/archive.html">Other posts</a>
 </div>
 </div>
 <div id="postamble" class="status"><div id="search-results"></div>
       <footer>
-        <div class="footer-content">
-        <div class="footer-left">
-        <p>© 2026 chenyo. Some rights reserved.</p>
-        <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">
-        <img alt="Creative Commons License" style="border-width: 0"
-        src="https://i.creativecommons.org/l/by-nc/4.0/88x31.png"/>
-        </a>
+        <p>© 2025 chenyo. Some rights reserved.</p>
+        <div class="social-links">
+          <a href="https://t.me/feihuadawangjiushiwo" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-telegram"></i>
+          </a>
+          <a href="https://github.com/chenyo-17" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github"></i>
       </a>
       </div>
       <script src="assets/toggle.js"></script>

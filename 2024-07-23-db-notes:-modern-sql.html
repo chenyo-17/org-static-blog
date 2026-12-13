@@ -41,23 +41,23 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org8ba4a82">1. Terminology</a>
+<li><a href="#orge66fbe4">1. Terminology</a>
 <ul>
-<li><a href="#org3f0d751">1.1. SQL and relational algebra</a></li>
-<li><a href="#org5b28cd9">1.2. SQL commands</a></li>
+<li><a href="#orga155579">1.1. SQL and relational algebra</a></li>
+<li><a href="#org9898a02">1.2. SQL commands</a></li>
 </ul>
 </li>
-<li><a href="#orgf8c217f">2. SQL syntax</a>
+<li><a href="#org0c4d6d4">2. SQL syntax</a>
 <ul>
-<li><a href="#orgee091df">2.1. Join</a></li>
-<li><a href="#org452ec55">2.2. Aggregation function</a></li>
-<li><a href="#orgdf14d0d">2.3. String operation</a></li>
-<li><a href="#orgac555a7">2.4. Date and time</a></li>
-<li><a href="#org75cb8c8">2.5. Output redirection</a></li>
-<li><a href="#org4e6aed2">2.6. Output control</a></li>
-<li><a href="#org94f486f">2.7. Nested queries</a></li>
-<li><a href="#orgeba7448">2.8. Window functions</a></li>
-<li><a href="#org1728602">2.9. Common Table Expressions (CTE)</a></li>
+<li><a href="#org193e007">2.1. Join</a></li>
+<li><a href="#org22362a9">2.2. Aggregation function</a></li>
+<li><a href="#orge8c3af2">2.3. String operation</a></li>
+<li><a href="#org1f4e46e">2.4. Date and time</a></li>
+<li><a href="#org880c51d">2.5. Output redirection</a></li>
+<li><a href="#org56e2575">2.6. Output control</a></li>
+<li><a href="#org5b1a4a6">2.7. Nested queries</a></li>
+<li><a href="#org8b416d7">2.8. Window functions</a></li>
+<li><a href="#orga063d65">2.9. Common Table Expressions (CTE)</a></li>
 </ul>
 </li>
 </ul>
@@ -66,12 +66,12 @@
 <p>
 This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall2022/notes/02-modernsql.pdf">CMU 15-445 L2 notes</a>, along with some SQL command explained by <a href="https://claude.ai/chat/a2f07962-eb31-4f76-9a31-5e408722894b">Claude.ai</a>.
 </p>
-<div id="outline-container-org8ba4a82" class="outline-2">
-<h2 id="org8ba4a82"><span class="section-number-2">1.</span> Terminology</h2>
+<div id="outline-container-orge66fbe4" class="outline-2">
+<h2 id="orge66fbe4"><span class="section-number-2">1.</span> Terminology</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org3f0d751" class="outline-3">
-<h3 id="org3f0d751"><span class="section-number-3">1.1.</span> SQL and relational algebra</h3>
+<div id="outline-container-orga155579" class="outline-3">
+<h3 id="orga155579"><span class="section-number-3">1.1.</span> SQL and relational algebra</h3>
 <div class="outline-text-3" id="text-1-1">
 <ul class="org-ul">
 <li>Relational algebra is based on sets (unordered, no duplicates); SQL is based on bags (unordered, allows duplicates).</li>
@@ -79,8 +79,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </ul>
 </div>
 </div>
-<div id="outline-container-org5b28cd9" class="outline-3">
-<h3 id="org5b28cd9"><span class="section-number-3">1.2.</span> SQL commands</h3>
+<div id="outline-container-org9898a02" class="outline-3">
+<h3 id="org9898a02"><span class="section-number-3">1.2.</span> SQL commands</h3>
 <div class="outline-text-3" id="text-1-2">
 <ul class="org-ul">
 <li>Data manipulation language (DML): <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>.</li>
@@ -88,44 +88,44 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 Data definition language (DDL): <code>CREATE</code>.
 </p>
 <div class="org-src-container">
-<pre class="src src-sql"><span style="color: #51afef;">CREATE</span> TABLR student (
+<pre class="src src-sql"><code><span style="color: #51afef;">CREATE</span> TABLR student (
     sid <span style="color: #ECBE7B;">INT</span> <span style="color: #51afef;">PRIMARY</span> <span style="color: #51afef;">KEY</span>,
-    <span style="color: #51afef;">name</span> <span style="color: #ECBE7B;">VARCHAR</span>(<span style="color: #da8548; font-weight: bold;">16</span>),
-    login <span style="color: #ECBE7B;">VARCHAR</span>(<span style="color: #da8548; font-weight: bold;">32</span>) <span style="color: #51afef;">UNIQUE</span>,
+    <span style="color: #51afef;">name</span> <span style="color: #ECBE7B;">VARCHAR</span>(16),
+    login <span style="color: #ECBE7B;">VARCHAR</span>(32) <span style="color: #51afef;">UNIQUE</span>,
     age <span style="color: #ECBE7B;">SMALLINT</span>,
     gpa <span style="color: #ECBE7B;">FLOAT</span>
 );
-</pre>
+</code></pre>
 </div></li>
 <li>Data control language (DCL): security, access control.</li>
 </ul>
 </div>
 </div>
 </div>
-<div id="outline-container-orgf8c217f" class="outline-2">
-<h2 id="orgf8c217f"><span class="section-number-2">2.</span> SQL syntax</h2>
+<div id="outline-container-org0c4d6d4" class="outline-2">
+<h2 id="org0c4d6d4"><span class="section-number-2">2.</span> SQL syntax</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-orgee091df" class="outline-3">
-<h3 id="orgee091df"><span class="section-number-3">2.1.</span> Join</h3>
+<div id="outline-container-org193e007" class="outline-3">
+<h3 id="org193e007"><span class="section-number-3">2.1.</span> Join</h3>
 <div class="outline-text-3" id="text-2-1">
 <ul class="org-ul">
 <li><p>
 Combine columns from one or more tables and produces a new table.
 </p>
 <div class="org-src-container">
-<pre class="src src-sql"><span style="color: #5B6268;">-- </span><span style="color: #5B6268;">All students that get an A in 15-721</span>
-<span style="color: #51afef;">SELECT</span> s.<span style="color: #51afef;">name</span>
+<pre class="src src-sql"><code><span style="color: #5B6268;">-- </span><span style="color: #5B6268;">All students that get an A in 15-721
+</span><span style="color: #51afef;">SELECT</span> s.<span style="color: #51afef;">name</span>
     <span style="color: #51afef;">FROM</span> enrolled <span style="color: #51afef;">AS</span> e, student <span style="color: #51afef;">AS</span> s
 <span style="color: #51afef;">WHERE</span> e.grade = <span style="color: #98be65;">'A'</span> <span style="color: #51afef;">AND</span> e.cid = <span style="color: #98be65;">'15-721'</span>
     <span style="color: #51afef;">AND</span> e.sid = s.sid
-</pre>
+</code></pre>
 </div></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org452ec55" class="outline-3">
-<h3 id="org452ec55"><span class="section-number-3">2.2.</span> Aggregation function</h3>
+<div id="outline-container-org22362a9" class="outline-3">
+<h3 id="org22362a9"><span class="section-number-3">2.2.</span> Aggregation function</h3>
 <div class="outline-text-3" id="text-2-2">
 <ul class="org-ul">
 <li><code>AVG(COL)</code>, <code>MIN(COL)</code>, <code>MAX(COL)</code>, <code>COUNT(COL)</code>.</li>
@@ -133,39 +133,39 @@ Combine columns from one or more tables and produces a new table.
 Take as input a bag of tuples and produce a single scalar value.
 </p>
 <div class="org-src-container">
-<pre class="src src-sql"><span style="color: #5B6268;">-- </span><span style="color: #5B6268;">Get number of students and their average GPA with a '@cs' login</span>
-<span style="color: #51afef;">SELECT</span> <span style="color: #c678dd;">AVG</span>(gpa), <span style="color: #c678dd;">COUNT</span>(sid) <span style="color: #51afef;">FROM</span> student <span style="color: #51afef;">WHERE</span> login <span style="color: #51afef;">LIKE</span> <span style="color: #98be65;">'@cs'</span>;
-<span style="color: #5B6268;">-- </span><span style="color: #5B6268;">Get the unique students</span>
-<span style="color: #51afef;">SELECT</span> <span style="color: #c678dd;">COUNT</span>(<span style="color: #51afef;">DISTINCT</span> login) <span style="color: #51afef;">FROM</span> student <span style="color: #51afef;">WHERE</span> login <span style="color: #51afef;">LIKE</span> <span style="color: #98be65;">'@cs'</span>;
-</pre>
+<pre class="src src-sql"><code><span style="color: #5B6268;">-- </span><span style="color: #5B6268;">Get number of students and their average GPA with a '@cs' login
+</span><span style="color: #51afef;">SELECT</span> <span style="color: #c678dd;">AVG</span>(gpa), <span style="color: #c678dd;">COUNT</span>(sid) <span style="color: #51afef;">FROM</span> student <span style="color: #51afef;">WHERE</span> login <span style="color: #51afef;">LIKE</span> <span style="color: #98be65;">'@cs'</span>;
+<span style="color: #5B6268;">-- </span><span style="color: #5B6268;">Get the unique students
+</span><span style="color: #51afef;">SELECT</span> <span style="color: #c678dd;">COUNT</span>(<span style="color: #51afef;">DISTINCT</span> login) <span style="color: #51afef;">FROM</span> student <span style="color: #51afef;">WHERE</span> login <span style="color: #51afef;">LIKE</span> <span style="color: #98be65;">'@cs'</span>;
+</code></pre>
 </div></li>
 <li><p>
 Non-aggregated values in <code>SELECT</code> output must appear in <code>GROUP BY</code>.
 </p>
 <div class="org-src-container">
-<pre class="src src-sql"><span style="color: #5B6268;">-- </span><span style="color: #5B6268;">Get the average GPA in each course</span>
-<span style="color: #51afef;">SELECT</span> <span style="color: #c678dd;">AVG</span>(s.gpa), e.cid
+<pre class="src src-sql"><code><span style="color: #5B6268;">-- </span><span style="color: #5B6268;">Get the average GPA in each course
+</span><span style="color: #51afef;">SELECT</span> <span style="color: #c678dd;">AVG</span>(s.gpa), e.cid
     <span style="color: #51afef;">FROM</span> enrolled <span style="color: #51afef;">AS</span> e, student <span style="color: #51afef;">AS</span> s
 <span style="color: #51afef;">WHERE</span> e.sid = s.sid
 <span style="color: #51afef;">GROUP</span> <span style="color: #51afef;">BY</span> e.cid;
-</pre>
+</code></pre>
 </div></li>
 <li><p>
 <code>HAVING</code>: filter output results based on aggregation computation.
 </p>
 <div class="org-src-container">
-<pre class="src src-sql"><span style="color: #51afef;">SELECT</span> <span style="color: #c678dd;">AVG</span>(s.gpa), e.cid
+<pre class="src src-sql"><code><span style="color: #51afef;">SELECT</span> <span style="color: #c678dd;">AVG</span>(s.gpa), e.cid
     <span style="color: #51afef;">FROM</span> enrolled <span style="color: #51afef;">AS</span> e, student <span style="color: #51afef;">AS</span> s
 <span style="color: #51afef;">WHERE</span> e.sid = s.sid
 <span style="color: #51afef;">GROUP</span> <span style="color: #51afef;">BY</span> e.cid
-<span style="color: #51afef;">HAVING</span> <span style="color: #c678dd;">AVG</span>(s.gpa) &gt; <span style="color: #da8548; font-weight: bold;">3.9</span>;
-</pre>
+<span style="color: #51afef;">HAVING</span> <span style="color: #c678dd;">AVG</span>(s.gpa) &gt; 3.9;
+</code></pre>
 </div></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgdf14d0d" class="outline-3">
-<h3 id="orgdf14d0d"><span class="section-number-3">2.3.</span> String operation</h3>
+<div id="outline-container-orge8c3af2" class="outline-3">
+<h3 id="orge8c3af2"><span class="section-number-3">2.3.</span> String operation</h3>
 <div class="outline-text-3" id="text-2-3">
 <ul class="org-ul">
 <li>Strings are case sensitive and single-quotes only in the SQL standard.</li>
@@ -179,8 +179,8 @@ Non-aggregated values in <code>SELECT</code> output must appear in <code>GROUP B
 </ul>
 </div>
 </div>
-<div id="outline-container-orgac555a7" class="outline-3">
-<h3 id="orgac555a7"><span class="section-number-3">2.4.</span> Date and time</h3>
+<div id="outline-container-org1f4e46e" class="outline-3">
+<h3 id="org1f4e46e"><span class="section-number-3">2.4.</span> Date and time</h3>
 <div class="outline-text-3" id="text-2-4">
 <ul class="org-ul">
 <li>Attributes: <code>DATE</code>, <code>TIME</code>.</li>
@@ -188,26 +188,26 @@ Non-aggregated values in <code>SELECT</code> output must appear in <code>GROUP B
 </ul>
 </div>
 </div>
-<div id="outline-container-org75cb8c8" class="outline-3">
-<h3 id="org75cb8c8"><span class="section-number-3">2.5.</span> Output redirection</h3>
+<div id="outline-container-org880c51d" class="outline-3">
+<h3 id="org880c51d"><span class="section-number-3">2.5.</span> Output redirection</h3>
 <div class="outline-text-3" id="text-2-5">
 <ul class="org-ul">
 <li><p>
 One can store the results into another table
 </p>
 <div class="org-src-container">
-<pre class="src src-sql"><span style="color: #5B6268;">-- </span><span style="color: #5B6268;">output to a non-existing table</span>
-<span style="color: #51afef;">SELECT</span> <span style="color: #51afef;">DISTINCT</span> cis <span style="color: #51afef;">INTO</span> CourseIds <span style="color: #51afef;">FROM</span> enrolled;
-<span style="color: #5B6268;">-- </span><span style="color: #5B6268;">output to an existing table with the same number of columns and column type</span>
-<span style="color: #5B6268;">-- </span><span style="color: #5B6268;">but the names do not matter</span>
-<span style="color: #51afef;">INSERT</span> <span style="color: #51afef;">INTO</span> CourseIds (<span style="color: #51afef;">SELECT</span> <span style="color: #51afef;">DISTINCT</span> cid <span style="color: #51afef;">FROM</span> enrolled);
-</pre>
+<pre class="src src-sql"><code><span style="color: #5B6268;">-- </span><span style="color: #5B6268;">output to a non-existing table
+</span><span style="color: #51afef;">SELECT</span> <span style="color: #51afef;">DISTINCT</span> cis <span style="color: #51afef;">INTO</span> CourseIds <span style="color: #51afef;">FROM</span> enrolled;
+<span style="color: #5B6268;">-- </span><span style="color: #5B6268;">output to an existing table with the same number of columns and column type
+</span><span style="color: #5B6268;">-- </span><span style="color: #5B6268;">but the names do not matter
+</span><span style="color: #51afef;">INSERT</span> <span style="color: #51afef;">INTO</span> CourseIds (<span style="color: #51afef;">SELECT</span> <span style="color: #51afef;">DISTINCT</span> cid <span style="color: #51afef;">FROM</span> enrolled);
+</code></pre>
 </div></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org4e6aed2" class="outline-3">
-<h3 id="org4e6aed2"><span class="section-number-3">2.6.</span> Output control</h3>
+<div id="outline-container-org56e2575" class="outline-3">
+<h3 id="org56e2575"><span class="section-number-3">2.6.</span> Output control</h3>
 <div class="outline-text-3" id="text-2-6">
 <ul class="org-ul">
 <li>Use <code>ORDER</code>, <code>ASC</code> and <code>DESC</code> to sort the output tuples; otherwise the output could have different order every time.</li>
@@ -215,16 +215,16 @@ One can store the results into another table
 Use <code>LIMIT</code>, <code>OFFSET</code> to restrict the output number.
 </p>
 <div class="org-src-container">
-<pre class="src src-sql"><span style="color: #51afef;">SELECT</span> sid <span style="color: #51afef;">FROM</span> enrolled <span style="color: #51afef;">WHERE</span> cid = <span style="color: #98be65;">'15-721'</span>
-<span style="color: #51afef;">ORDER</span> <span style="color: #51afef;">BY</span> <span style="color: #c678dd;">UPPER</span>(grade) <span style="color: #51afef;">DESC</span>, sid + <span style="color: #da8548; font-weight: bold;">1</span> <span style="color: #51afef;">ASC</span>;
-    <span style="color: #51afef;">LIMIT</span> <span style="color: #da8548; font-weight: bold;">10</span> OFFSET <span style="color: #da8548; font-weight: bold;">10</span>;  <span style="color: #5B6268;">-- </span><span style="color: #5B6268;">output 10 tuples, starting from the 11th tuple</span>
-</pre>
+<pre class="src src-sql"><code><span style="color: #51afef;">SELECT</span> sid <span style="color: #51afef;">FROM</span> enrolled <span style="color: #51afef;">WHERE</span> cid = <span style="color: #98be65;">'15-721'</span>
+<span style="color: #51afef;">ORDER</span> <span style="color: #51afef;">BY</span> <span style="color: #c678dd;">UPPER</span>(grade) <span style="color: #51afef;">DESC</span>, sid + 1 <span style="color: #51afef;">ASC</span>;
+    <span style="color: #51afef;">LIMIT</span> 10 OFFSET 10;  <span style="color: #5B6268;">-- </span><span style="color: #5B6268;">output 10 tuples, starting from the 11th tuple</span>
+</code></pre>
 </div></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org94f486f" class="outline-3">
-<h3 id="org94f486f"><span class="section-number-3">2.7.</span> Nested queries</h3>
+<div id="outline-container-org5b1a4a6" class="outline-3">
+<h3 id="org5b1a4a6"><span class="section-number-3">2.7.</span> Nested queries</h3>
 <div class="outline-text-3" id="text-2-7">
 <ul class="org-ul">
 <li>Nested queries are often difficult to optimize.</li>
@@ -233,31 +233,31 @@ Use <code>LIMIT</code>, <code>OFFSET</code> to restrict the output number.
 Inner queries can appear anywhere.
 </p>
 <div class="org-src-container">
-<pre class="src src-sql"><span style="color: #5B6268;">-- </span><span style="color: #5B6268;">Output a column 'one' with 1s, the number of 1s</span>
-<span style="color: #5B6268;">-- </span><span style="color: #5B6268;">equals to the number of rows in 'student'</span>
-<span style="color: #51afef;">SELECT</span> (<span style="color: #51afef;">SELECT</span> <span style="color: #da8548; font-weight: bold;">1</span>) <span style="color: #51afef;">AS</span> one <span style="color: #51afef;">FROM</span> student;
+<pre class="src src-sql"><code><span style="color: #5B6268;">-- </span><span style="color: #5B6268;">Output a column 'one' with 1s, the number of 1s
+</span><span style="color: #5B6268;">-- </span><span style="color: #5B6268;">equals to the number of rows in 'student'
+</span><span style="color: #51afef;">SELECT</span> (<span style="color: #51afef;">SELECT</span> 1) <span style="color: #51afef;">AS</span> one <span style="color: #51afef;">FROM</span> student;
 
-<span style="color: #5B6268;">-- </span><span style="color: #5B6268;">Get the names of students that are enrolled in '15-445'</span>
-<span style="color: #51afef;">SELECT</span> <span style="color: #51afef;">name</span> <span style="color: #51afef;">FROM</span> students
+<span style="color: #5B6268;">-- </span><span style="color: #5B6268;">Get the names of students that are enrolled in '15-445'
+</span><span style="color: #51afef;">SELECT</span> <span style="color: #51afef;">name</span> <span style="color: #51afef;">FROM</span> students
     <span style="color: #51afef;">WHERE</span> sid <span style="color: #51afef;">IN</span> (
         <span style="color: #51afef;">SELECT</span> sid <span style="color: #51afef;">FROM</span> enrolled
         <span style="color: #51afef;">WHERE</span> cid = <span style="color: #98be65;">'15-445'</span>
 );
 
-<span style="color: #5B6268;">-- </span><span style="color: #5B6268;">Get student record with the highest id</span>
-<span style="color: #5B6268;">-- </span><span style="color: #5B6268;">that is enrolled in at least one course.</span>
-<span style="color: #51afef;">SELECT</span> student.sid, <span style="color: #51afef;">name</span>
+<span style="color: #5B6268;">-- </span><span style="color: #5B6268;">Get student record with the highest id
+</span><span style="color: #5B6268;">-- </span><span style="color: #5B6268;">that is enrolled in at least one course.
+</span><span style="color: #51afef;">SELECT</span> student.sid, <span style="color: #51afef;">name</span>
     <span style="color: #51afef;">FROM</span> student
-    <span style="color: #5B6268;">-- </span><span style="color: #5B6268;">the intermediate output is aliases as max_e</span>
-    <span style="color: #51afef;">JOIN</span> (<span style="color: #51afef;">SELECT</span> <span style="color: #c678dd;">MAX</span>(sid) <span style="color: #51afef;">AS</span> sid <span style="color: #51afef;">FROM</span> enrolled) <span style="color: #51afef;">AS</span> max_e
-    <span style="color: #5B6268;">-- </span><span style="color: #5B6268;">only select student who has the max_e</span>
-    <span style="color: #51afef;">ON</span> student.sid = max_e.sid;
+    <span style="color: #5B6268;">-- </span><span style="color: #5B6268;">the intermediate output is aliases as max_e
+</span>    <span style="color: #51afef;">JOIN</span> (<span style="color: #51afef;">SELECT</span> <span style="color: #c678dd;">MAX</span>(sid) <span style="color: #51afef;">AS</span> sid <span style="color: #51afef;">FROM</span> enrolled) <span style="color: #51afef;">AS</span> max_e
+    <span style="color: #5B6268;">-- </span><span style="color: #5B6268;">only select student who has the max_e
+</span>    <span style="color: #51afef;">ON</span> student.sid = max_e.sid;
 
-<span style="color: #5B6268;">-- </span><span style="color: #5B6268;">the above is same as below, but `join` syntax is more preferred</span>
-<span style="color: #51afef;">SELECT</span> student.sid, <span style="color: #51afef;">name</span>
+<span style="color: #5B6268;">-- </span><span style="color: #5B6268;">the above is same as below, but `join` syntax is more preferred
+</span><span style="color: #51afef;">SELECT</span> student.sid, <span style="color: #51afef;">name</span>
 <span style="color: #51afef;">FROM</span> student <span style="color: #51afef;">AS</span> s, (<span style="color: #51afef;">SELECT</span> <span style="color: #c678dd;">MAX</span>(sid) <span style="color: #51afef;">AS</span> sid <span style="color: #51afef;">FROM</span> enrolled) <span style="color: #51afef;">AS</span> max_e
 <span style="color: #51afef;">WHERE</span> s.sid = max_e.sid;
-</pre>
+</code></pre>
 </div></li>
 
 <li>Nested query results expression:
@@ -268,16 +268,16 @@ Inner queries can appear anywhere.
 <code>EXISTS</code>: at least one row is returned.
 </p>
 <div class="org-src-container">
-<pre class="src src-sql"><span style="color: #5B6268;">-- </span><span style="color: #5B6268;">Get all courses with no students enrolled in</span>
-<span style="color: #51afef;">SELECT</span> * <span style="color: #51afef;">FROM</span> course
+<pre class="src src-sql"><code><span style="color: #5B6268;">-- </span><span style="color: #5B6268;">Get all courses with no students enrolled in
+</span><span style="color: #51afef;">SELECT</span> * <span style="color: #51afef;">FROM</span> course
     <span style="color: #51afef;">WHERE</span> <span style="color: #51afef;">NOT</span> <span style="color: #51afef;">EXISTS</span>(
         <span style="color: #51afef;">SELECT</span> * <span style="color: #51afef;">FROM</span> enrolled
             <span style="color: #51afef;">WHERE</span> course.cid = enrolled.cid
 )
 
-<span style="color: #5B6268;">-- </span><span style="color: #5B6268;">Get students whose gpa is larget than the highest score in '15-712'</span>
-<span style="color: #5B6268;">-- </span><span style="color: #5B6268;">and the login has a level &gt; 3</span>
-<span style="color: #51afef;">SELECT</span> student.sid, <span style="color: #51afef;">name</span>
+<span style="color: #5B6268;">-- </span><span style="color: #5B6268;">Get students whose gpa is larget than the highest score in '15-712'
+</span><span style="color: #5B6268;">-- </span><span style="color: #5B6268;">and the login has a level &gt; 3
+</span><span style="color: #51afef;">SELECT</span> student.sid, <span style="color: #51afef;">name</span>
     <span style="color: #51afef;">FROM</span> student <span style="color: #51afef;">AS</span> S
 <span style="color: #51afef;">WHERE</span> s.gpa &gt; <span style="color: #51afef;">ALL</span> (
     <span style="color: #51afef;">SELECT</span> course.score <span style="color: #51afef;">FROM</span> course
@@ -285,24 +285,24 @@ Inner queries can appear anywhere.
 )
 <span style="color: #51afef;">AND</span> student.login <span style="color: #51afef;">IN</span> (
     <span style="color: #51afef;">SELECT</span> login <span style="color: #51afef;">FROM</span> enrolled
-    <span style="color: #51afef;">WHERE</span> <span style="color: #51afef;">level</span> &gt; <span style="color: #da8548; font-weight: bold;">3</span>
+    <span style="color: #51afef;">WHERE</span> <span style="color: #51afef;">level</span> &gt; 3
 );
-</pre>
+</code></pre>
 </div></li>
 </ul></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgeba7448" class="outline-3">
-<h3 id="orgeba7448"><span class="section-number-3">2.8.</span> Window functions</h3>
+<div id="outline-container-org8b416d7" class="outline-3">
+<h3 id="org8b416d7"><span class="section-number-3">2.8.</span> Window functions</h3>
 <div class="outline-text-3" id="text-2-8">
 <ul class="org-ul">
 <li>Perform sliding calculation across a set of tuples.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org1728602" class="outline-3">
-<h3 id="org1728602"><span class="section-number-3">2.9.</span> Common Table Expressions (CTE)</h3>
+<div id="outline-container-orga063d65" class="outline-3">
+<h3 id="orga063d65"><span class="section-number-3">2.9.</span> Common Table Expressions (CTE)</h3>
 <div class="outline-text-3" id="text-2-9">
 <ul class="org-ul">
 <li>An alternative to windows or nested queries when writing more complex queries.</li>
@@ -310,29 +310,22 @@ Inner queries can appear anywhere.
 CTEs use <code>WITH</code> to bind the output of an inner query to a temporary table.
 </p>
 <div class="org-src-container">
-<pre class="src src-sql"><span style="color: #51afef;">WITH</span> cteName (col1, col2) <span style="color: #51afef;">AS</span> (
-    <span style="color: #51afef;">SELECT</span> <span style="color: #da8548; font-weight: bold;">1</span>, <span style="color: #da8548; font-weight: bold;">2</span>
+<pre class="src src-sql"><code><span style="color: #51afef;">WITH</span> cteName (col1, col2) <span style="color: #51afef;">AS</span> (
+    <span style="color: #51afef;">SELECT</span> 1, 2
 )
 <span style="color: #51afef;">SELECT</span> col1 + col2 <span style="color: #51afef;">FROM</span> cteName;
-</pre>
+</code></pre>
 </div></li>
 </ul>
 </div>
 </div>
 </div>
-<div class="taglist"><a href="https://chenyo.me/tags.html">Tags</a>: <a href="https://chenyo.me/tag-study.html">study</a> <a href="https://chenyo.me/tag-database.html">database</a> <a href="https://chenyo.me/tag-cmu.html">cmu</a> </div></div>
+<div class="taglist"><a href="https://chenyo.me/tags.html"><span class="tag-label">Tags</span></a><span class="tag-separator">: </span><span class="taglist__tags"><a href="https://chenyo.me/tag-study.html" class="tag" data-tag="study" data-index="0">study</a> <a href="https://chenyo.me/tag-database.html" class="tag" data-tag="database" data-index="1">database</a> <a href="https://chenyo.me/tag-cmu.html" class="tag" data-tag="cmu" data-index="2">cmu</a> </span></div></div>
 <div id="postamble" class="status"><div id="search-results"></div>
       <footer>
-        <div class="footer-content">
-        <div class="footer-left">
-        <p>© 2024 chenyo. Some rights reserved.</p>
-        <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">
-        <img alt="Creative Commons License" style="border-width: 0"
-        src="https://i.creativecommons.org/l/by-nc/4.0/88x31.png"/>
-        </a>
-        </div>
+        <p>© 2025 chenyo. Some rights reserved.</p>
         <div class="social-links">
-          <a href="https://t.me/chenyo17" target="_blank" rel="noopener noreferrer">
+          <a href="https://t.me/feihuadawangjiushiwo" target="_blank" rel="noopener noreferrer">
           <i class="fab fa-telegram"></i>
           </a>
           <a href="https://github.com/chenyo-17" target="_blank" rel="noopener noreferrer">

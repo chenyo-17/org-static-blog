@@ -41,26 +41,26 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org62935f2">1. References</a></li>
-<li><a href="#org87fc779">2. Reference and lifetime</a></li>
-<li><a href="#orgebad419">3. Traits</a>
+<li><a href="#orgeb50f98">1. References</a></li>
+<li><a href="#org4af038c">2. Reference and lifetime</a></li>
+<li><a href="#org04db9df">3. Traits</a>
 <ul>
-<li><a href="#org89b3bea">3.1. Associated types</a></li>
-<li><a href="#org5c10eb1">3.2. Static/Dynamic dispatch</a></li>
-<li><a href="#orgca620aa">3.3. Trait bounds</a></li>
-<li><a href="#org48a674d">3.4. Existential types</a></li>
+<li><a href="#orgabfdb0a">3.1. Associated types</a></li>
+<li><a href="#org9794419">3.2. Static/Dynamic dispatch</a></li>
+<li><a href="#orgb993125">3.3. Trait bounds</a></li>
+<li><a href="#org889f6a2">3.4. Existential types</a></li>
 </ul>
 </li>
-<li><a href="#org83f62fb">4. Linked-list</a>
+<li><a href="#org4ac72c8">4. Linked-list</a>
 <ul>
-<li><a href="#orge5d18c5">4.1. Leetcode 146: LRU cache</a></li>
+<li><a href="#org8565c4e">4.1. Leetcode 146: LRU cache</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org62935f2" class="outline-2">
-<h2 id="org62935f2"><span class="section-number-2">1.</span> References</h2>
+<div id="outline-container-orgeb50f98" class="outline-2">
+<h2 id="orgeb50f98"><span class="section-number-2">1.</span> References</h2>
 <div class="outline-text-2" id="text-1">
 <ul class="org-ul">
 <li><a href="https://rust-for-rustaceans.com/">Rust for Rustaceans</a></li>
@@ -70,16 +70,16 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org87fc779" class="outline-2">
-<h2 id="org87fc779"><span class="section-number-2">2.</span> Reference and lifetime</h2>
+<div id="outline-container-org4af038c" class="outline-2">
+<h2 id="org4af038c"><span class="section-number-2">2.</span> Reference and lifetime</h2>
 <div class="outline-text-2" id="text-2">
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">x</span>;
-x = <span style="color: #da8548; font-weight: bold;">42</span>;
+<pre class="src src-rust"><code><span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">x</span>;
+x = 42;
 <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">y</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>x;
-x = <span style="color: #da8548; font-weight: bold;">43</span>;
-<span style="color: #51afef; font-weight: bold;">assert_eq!</span><span style="color: #51afef;">(</span>*y, <span style="color: #da8548; font-weight: bold;">42</span><span style="color: #51afef;">)</span>;
-</pre>
+x = 43;
+<span style="color: #51afef; font-weight: bold;">assert_eq!</span>(*y, 42);
+</code></pre>
 </div>
 
 <p>
@@ -87,13 +87,13 @@ The above code will cause compiler error at <code>x=43</code> since <code>x</cod
 </p>
 
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">x</span> = <span style="color: #ECBE7B;">Vec</span>::new<span style="color: #51afef;">()</span>;
+<pre class="src src-rust"><code><span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">x</span> = <span style="color: #ECBE7B;">Vec</span>::new();
 <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">y</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> x;
 <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">z</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> x;
-y.push<span style="color: #51afef;">(</span><span style="color: #da8548; font-weight: bold;">42</span><span style="color: #51afef;">)</span>;
-z.push<span style="color: #51afef;">(</span><span style="color: #da8548; font-weight: bold;">13</span><span style="color: #51afef;">)</span>;
-<span style="color: #51afef; font-weight: bold;">assert_eq!</span><span style="color: #51afef;">(</span>x, <span style="color: #c678dd;">[</span><span style="color: #da8548; font-weight: bold;">42</span>, <span style="color: #da8548; font-weight: bold;">13</span><span style="color: #c678dd;">]</span><span style="color: #51afef;">)</span>;
-</pre>
+y.push(42);
+z.push(13);
+<span style="color: #51afef; font-weight: bold;">assert_eq!</span>(x, [42, 13]);
+</code></pre>
 </div>
 
 <p>
@@ -105,16 +105,16 @@ The compiler accepts the following code. In <code>*x = 84</code>, the borrow che
 </p>
 
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">x</span> = <span style="color: #ECBE7B;">Box</span>::new<span style="color: #51afef;">(</span><span style="color: #da8548; font-weight: bold;">42</span><span style="color: #51afef;">)</span>;
-<span style="color: #51afef;">let</span> <span style="color: #dcaeea;">r</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>x; <span style="color: #5B6268;">// </span><span style="color: #5B6268;">lifetime 'a starts</span>
-<span style="color: #51afef;">if</span> rand<span style="color: #51afef;">()</span> &gt; <span style="color: #da8548; font-weight: bold;">0.5</span> <span style="color: #51afef;">{</span>
-    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">deref a Box returns a shared or a mutable reference</span>
-    *x = <span style="color: #da8548; font-weight: bold;">84</span>;
-<span style="color: #51afef;">}</span> <span style="color: #51afef;">else</span> <span style="color: #51afef;">{</span>
-    <span style="color: #c678dd;">println!</span><span style="color: #c678dd;">(</span><span style="color: #98be65;">"</span><span style="color: #98be65; font-style: italic;">{z}</span><span style="color: #98be65;">"</span><span style="color: #c678dd;">)</span>;
-<span style="color: #51afef;">}</span>
+<pre class="src src-rust"><code><span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">x</span> = <span style="color: #ECBE7B;">Box</span>::new(42);
+<span style="color: #51afef;">let</span> <span style="color: #dcaeea;">r</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>x; <span style="color: #5B6268;">// </span><span style="color: #5B6268;">lifetime 'a starts
+</span><span style="color: #51afef;">if</span> rand() &gt; 0.5 {
+    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">deref a Box returns a shared or a mutable reference
+</span>    *x = 84;
+} <span style="color: #51afef;">else</span> {
+    <span style="color: #c678dd;">println!</span>(<span style="color: #98be65;">"</span><span style="color: #98be65; font-style: italic;">{z}</span><span style="color: #98be65;">"</span>);
+}
 <span style="color: #5B6268;">// </span><span style="color: #5B6268;">println!("{z}");  // this will cause the compiler error</span>
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -122,15 +122,15 @@ The following code also compiles, even when the lifetime is intermittently inval
 </p>
 
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">x</span> = <span style="color: #ECBE7B;">Box</span>::new<span style="color: #51afef;">(</span><span style="color: #da8548; font-weight: bold;">42</span><span style="color: #51afef;">)</span>;
-<span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">z</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>x;  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">liefttime 'a starts</span>
-<span style="color: #51afef;">for</span> <span style="color: #dcaeea;">i</span> <span style="color: #51afef;">in</span> <span style="color: #da8548; font-weight: bold;">0</span>..<span style="color: #da8548; font-weight: bold;">100</span> <span style="color: #51afef;">{</span>
-    <span style="color: #c678dd;">println!</span><span style="color: #c678dd;">(</span><span style="color: #98be65;">{</span><span style="color: #98be65;">"z"</span><span style="color: #98be65;">}</span><span style="color: #c678dd;">)</span>;  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">lifetime 'a ends here</span>
-    x = <span style="color: #ECBE7B;">Box</span>::new<span style="color: #c678dd;">(</span>i<span style="color: #c678dd;">)</span>;  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">x is moved</span>
-    z = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>x;  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">restart lifetime 'a</span>
-<span style="color: #51afef;">}</span>
-<span style="color: #c678dd;">println!</span><span style="color: #51afef;">(</span><span style="color: #98be65;">"</span><span style="color: #98be65; font-style: italic;">{z}</span><span style="color: #98be65;">"</span><span style="color: #51afef;">)</span>;  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">'a ends here</span>
-</pre>
+<pre class="src src-rust"><code><span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">x</span> = <span style="color: #ECBE7B;">Box</span>::new(42);
+<span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">z</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>x;  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">liefttime 'a starts
+</span><span style="color: #51afef;">for</span> <span style="color: #dcaeea;">i</span> <span style="color: #51afef;">in</span> 0..100 {
+    <span style="color: #c678dd;">println!</span>({<span style="color: #98be65;">"z"</span>});  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">lifetime 'a ends here
+</span>    x = <span style="color: #ECBE7B;">Box</span>::new(i);  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">x is moved
+</span>    z = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>x;  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">restart lifetime 'a
+</span>}
+<span style="color: #c678dd;">println!</span>(<span style="color: #98be65;">"</span><span style="color: #98be65; font-style: italic;">{z}</span><span style="color: #98be65;">"</span>);  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">'a ends here</span>
+</code></pre>
 </div>
 
 <p>
@@ -138,14 +138,14 @@ In the following code, we have to use two generic lifetime annotations:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">MutStr</span><span style="color: #51afef;">&lt;</span>'<span style="color: #dcaeea;">a</span>, '<span style="color: #dcaeea;">b</span><span style="color: #51afef;">&gt;</span> <span style="color: #51afef;">{</span>
+<pre class="src src-rust"><code><span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">MutStr</span>&lt;'<span style="color: #dcaeea;">a</span>, '<span style="color: #dcaeea;">b</span>&gt; {
     <span style="color: #dcaeea;">_s</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #51afef;">mut</span> <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">b</span> <span style="color: #ECBE7B;">str</span>
-<span style="color: #51afef;">}</span>
+}
 
-<span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">s</span> = <span style="color: #98be65;">"hello"</span>;  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">creates a 'static lifetime to "hello"</span>
-*<span style="color: #ECBE7B;">MutStr</span> <span style="color: #51afef;">{</span><span style="color: #dcaeea;">_s</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> s<span style="color: #51afef;">}</span>._s = <span style="color: #98be65;">"world"</span>;  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">creates a mutable reference to s</span>
-<span style="color: #c678dd;">println!</span><span style="color: #51afef;">(</span><span style="color: #98be65;">"</span><span style="color: #98be65; font-style: italic;">{s}</span><span style="color: #98be65;">"</span><span style="color: #51afef;">)</span>;  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">creates a shared reference to s, now s is "world"</span>
-</pre>
+<span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">s</span> = <span style="color: #98be65;">"hello"</span>;  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">creates a 'static lifetime to "hello"
+</span>*<span style="color: #ECBE7B;">MutStr</span> {<span style="color: #dcaeea;">_s</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> s}._s = <span style="color: #98be65;">"world"</span>;  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">creates a mutable reference to s
+</span><span style="color: #c678dd;">println!</span>(<span style="color: #98be65;">"</span><span style="color: #98be65; font-style: italic;">{s}</span><span style="color: #98be65;">"</span>);  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">creates a shared reference to s, now s is "world"</span>
+</code></pre>
 </div>
 
 <p>
@@ -158,20 +158,20 @@ Lifetimes are required when there exists mutable references in the function para
 </p>
 
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">insert_value</span><span style="color: #51afef;">&lt;</span>'<span style="color: #dcaeea;">vector</span>, '<span style="color: #dcaeea;">content</span><span style="color: #51afef;">&gt;(</span><span style="color: #dcaeea;">my_vec</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">vector</span> <span style="color: #51afef;">mut</span> <span style="color: #ECBE7B;">Vec</span><span style="color: #c678dd;">&lt;</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">content</span> <span style="color: #ECBE7B;">i32</span><span style="color: #c678dd;">&gt;</span>, <span style="color: #dcaeea;">value</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">content</span> <span style="color: #ECBE7B;">i32</span><span style="color: #51afef;">)</span> <span style="color: #51afef;">{</span>
-    my_vec.push<span style="color: #c678dd;">(</span>value<span style="color: #c678dd;">)</span>; <span style="color: #5B6268;">// </span><span style="color: #5B6268;">value needs to live for as long as the contents of my_vec, aka my_vec</span>
-<span style="color: #51afef;">}</span>
+<pre class="src src-rust"><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">insert_value</span>&lt;'<span style="color: #dcaeea;">vector</span>, '<span style="color: #dcaeea;">content</span>&gt;(<span style="color: #dcaeea;">my_vec</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">vector</span> <span style="color: #51afef;">mut</span> <span style="color: #ECBE7B;">Vec</span>&lt;<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">content</span> <span style="color: #ECBE7B;">i32</span>&gt;, <span style="color: #dcaeea;">value</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">content</span> <span style="color: #ECBE7B;">i32</span>) {
+    my_vec.push(value); <span style="color: #5B6268;">// </span><span style="color: #5B6268;">value needs to live for as long as the contents of my_vec, aka my_vec
+</span>}
 
-<span style="color: #51afef;">fn</span> <span style="color: #c678dd;">main</span><span style="color: #51afef;">()</span> <span style="color: #51afef;">{</span>
-    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">x</span> = <span style="color: #da8548; font-weight: bold;">1</span>;
-    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">my_vec</span> = <span style="color: #51afef; font-weight: bold;">vec!</span><span style="color: #c678dd;">[</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>x<span style="color: #c678dd;">]</span>;
-    <span style="color: #c678dd;">{</span>
-        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">y</span> = <span style="color: #da8548; font-weight: bold;">2</span>;
-        insert_value<span style="color: #98be65;">(</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> my_vec, <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>y<span style="color: #98be65;">)</span>;
-    <span style="color: #c678dd;">}</span>
-    <span style="color: #c678dd;">println!</span><span style="color: #c678dd;">(</span><span style="color: #98be65;">"</span><span style="color: #98be65; font-style: italic;">{my_vec:?}</span><span style="color: #98be65;">"</span><span style="color: #c678dd;">)</span>;
-<span style="color: #51afef;">}</span>
-</pre>
+<span style="color: #51afef;">fn</span> <span style="color: #c678dd;">main</span>() {
+    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">x</span> = 1;
+    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">my_vec</span> = <span style="color: #51afef; font-weight: bold;">vec!</span>[<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>x];
+    {
+        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">y</span> = 2;
+        insert_value(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> my_vec, <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>y);
+    }
+    <span style="color: #c678dd;">println!</span>(<span style="color: #98be65;">"</span><span style="color: #98be65; font-style: italic;">{my_vec:?}</span><span style="color: #98be65;">"</span>);
+}
+</code></pre>
 </div>
 
 <p>
@@ -179,19 +179,19 @@ It&rsquo;s important to note that the single lifetime does not work, see the usa
 </p>
 
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">insert_value</span><span style="color: #51afef;">&lt;</span>'<span style="color: #dcaeea;">a</span><span style="color: #51afef;">&gt;(</span><span style="color: #dcaeea;">my_vec</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #51afef;">mut</span> <span style="color: #ECBE7B;">Vec</span><span style="color: #c678dd;">&lt;</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">i32</span><span style="color: #c678dd;">&gt;</span>, <span style="color: #dcaeea;">value</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">i32</span><span style="color: #51afef;">)</span> <span style="color: #51afef;">{</span>
-    my_vec.push<span style="color: #c678dd;">(</span>value<span style="color: #c678dd;">)</span>;
-<span style="color: #51afef;">}</span>
-<span style="color: #51afef;">fn</span> <span style="color: #c678dd;">main</span><span style="color: #51afef;">()</span> <span style="color: #51afef;">{</span>
-    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">my_vec</span>: <span style="color: #ECBE7B;">Vec</span><span style="color: #c678dd;">&lt;</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">i32</span><span style="color: #c678dd;">&gt;</span> = <span style="color: #51afef; font-weight: bold;">vec!</span><span style="color: #c678dd;">[]</span>;
-    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">val1</span> = <span style="color: #da8548; font-weight: bold;">1</span>;
-    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">val2</span> = <span style="color: #da8548; font-weight: bold;">2</span>;
-    insert_value<span style="color: #c678dd;">(</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> my_vec, <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>val1<span style="color: #c678dd;">)</span>; <span style="color: #5B6268;">// </span><span style="color: #5B6268;">&amp;val1 needs to live until the vector is dropped</span>
-                                      <span style="color: #5B6268;">// </span><span style="color: #5B6268;">so is &amp;mut my_vec now</span>
-    insert_value<span style="color: #c678dd;">(</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> my_vec, <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>val2<span style="color: #c678dd;">)</span>; <span style="color: #5B6268;">// </span><span style="color: #5B6268;">the last &amp;mut my_vec is still valid!</span>
-    <span style="color: #c678dd;">println!</span><span style="color: #c678dd;">(</span><span style="color: #98be65;">"</span><span style="color: #98be65; font-style: italic;">{my_vec:?}</span><span style="color: #98be65;">"</span><span style="color: #c678dd;">)</span>;
-<span style="color: #51afef;">}</span>
-</pre>
+<pre class="src src-rust"><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">insert_value</span>&lt;'<span style="color: #dcaeea;">a</span>&gt;(<span style="color: #dcaeea;">my_vec</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #51afef;">mut</span> <span style="color: #ECBE7B;">Vec</span>&lt;<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">i32</span>&gt;, <span style="color: #dcaeea;">value</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">i32</span>) {
+    my_vec.push(value);
+}
+<span style="color: #51afef;">fn</span> <span style="color: #c678dd;">main</span>() {
+    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">my_vec</span>: <span style="color: #ECBE7B;">Vec</span>&lt;<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">i32</span>&gt; = <span style="color: #51afef; font-weight: bold;">vec!</span>[];
+    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">val1</span> = 1;
+    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">val2</span> = 2;
+    insert_value(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> my_vec, <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>val1); <span style="color: #5B6268;">// </span><span style="color: #5B6268;">&amp;val1 needs to live until the vector is dropped
+</span>                                      <span style="color: #5B6268;">// </span><span style="color: #5B6268;">so is &amp;mut my_vec now
+</span>    insert_value(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> my_vec, <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>val2); <span style="color: #5B6268;">// </span><span style="color: #5B6268;">the last &amp;mut my_vec is still valid!
+</span>    <span style="color: #c678dd;">println!</span>(<span style="color: #98be65;">"</span><span style="color: #98be65; font-style: italic;">{my_vec:?}</span><span style="color: #98be65;">"</span>);
+}
+</code></pre>
 </div>
 
 <p>
@@ -199,27 +199,27 @@ We need to explicitly annotate the lifetime in the structs and its implementatio
 </p>
 
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">WordIterator</span><span style="color: #51afef;">&lt;</span>'<span style="color: #dcaeea;">s</span><span style="color: #51afef;">&gt;</span> <span style="color: #51afef;">{</span>
+<pre class="src src-rust"><code><span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">WordIterator</span>&lt;'<span style="color: #dcaeea;">s</span>&gt; {
     <span style="color: #dcaeea;">position</span>: <span style="color: #ECBE7B;">usize</span>,
     <span style="color: #dcaeea;">string</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">s</span> <span style="color: #ECBE7B;">str</span>,
-<span style="color: #51afef;">}</span>
+}
 
-<span style="color: #5B6268;">// </span><span style="color: #5B6268;">impl&lt;'a&gt; defines a lifetime</span>
-<span style="color: #5B6268;">// </span><span style="color: #5B6268;">WordIterator&lt;'a&gt; says the references in WordIterator must live for 'a</span>
-<span style="color: #51afef;">impl</span><span style="color: #51afef;">&lt;</span>'<span style="color: #dcaeea;">a</span><span style="color: #51afef;">&gt;</span> <span style="color: #ECBE7B;">WordIterator</span><span style="color: #51afef;">&lt;</span>'<span style="color: #dcaeea;">a</span><span style="color: #51afef;">&gt;</span> <span style="color: #51afef;">{</span>
-    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">new</span><span style="color: #c678dd;">(</span><span style="color: #dcaeea;">string</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">str</span><span style="color: #c678dd;">)</span> -&gt; <span style="color: #ECBE7B;">WordIterator</span><span style="color: #c678dd;">&lt;</span>'<span style="color: #dcaeea;">a</span><span style="color: #c678dd;">&gt;</span> <span style="color: #c678dd;">{</span>
-        <span style="color: #ECBE7B;">WordIterator</span> <span style="color: #98be65;">{</span>
-            <span style="color: #dcaeea;">position</span>: <span style="color: #da8548; font-weight: bold;">0</span>,
+<span style="color: #5B6268;">// </span><span style="color: #5B6268;">impl&lt;'a&gt; defines a lifetime
+</span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">WordIterator&lt;'a&gt; says the references in WordIterator must live for 'a
+</span><span style="color: #51afef;">impl</span>&lt;'<span style="color: #dcaeea;">a</span>&gt; <span style="color: #ECBE7B;">WordIterator</span>&lt;'<span style="color: #dcaeea;">a</span>&gt; {
+    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">new</span>(<span style="color: #dcaeea;">string</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">WordIterator</span>&lt;'<span style="color: #dcaeea;">a</span>&gt; {
+        <span style="color: #ECBE7B;">WordIterator</span> {
+            <span style="color: #dcaeea;">position</span>: 0,
             string,
-        <span style="color: #98be65;">}</span>
-    <span style="color: #c678dd;">}</span>
+        }
+    }
 
-    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Gives the next word, None if there is no word left</span>
-    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">next_word</span><span style="color: #c678dd;">(</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">b</span> <span style="color: #51afef;">mut</span> <span style="color: #51afef;">self</span><span style="color: #c678dd;">)</span> -&gt; <span style="color: #ECBE7B;">Option</span><span style="color: #c678dd;">&lt;</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">str</span><span style="color: #c678dd;">&gt;</span> <span style="color: #c678dd;">{</span>
-        <span style="color: #51afef; font-weight: bold;">todo!</span><span style="color: #98be65;">()</span>
-    <span style="color: #c678dd;">}</span>
-<span style="color: #51afef;">}</span>
-</pre>
+    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Gives the next word, None if there is no word left
+</span>    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">next_word</span>(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">b</span> <span style="color: #51afef;">mut</span> <span style="color: #51afef;">self</span>) -&gt; <span style="color: #ECBE7B;">Option</span>&lt;<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">str</span>&gt; {
+        <span style="color: #51afef; font-weight: bold;">todo!</span>()
+    }
+}
+</code></pre>
 </div>
 
 <p>
@@ -227,82 +227,82 @@ We can also use lifetime bounds to specify <code>'a</code> should outlives, i.e.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">f</span><span style="color: #51afef;">&lt;</span>'<span style="color: #dcaeea;">a</span>, '<span style="color: #dcaeea;">b</span><span style="color: #51afef;">&gt;(</span><span style="color: #dcaeea;">x</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">i32</span>, <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">y</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">b</span> <span style="color: #ECBE7B;">i32</span><span style="color: #51afef;">)</span>
+<pre class="src src-rust"><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">f</span>&lt;'<span style="color: #dcaeea;">a</span>, '<span style="color: #dcaeea;">b</span>&gt;(<span style="color: #dcaeea;">x</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">i32</span>, <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">y</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">b</span> <span style="color: #ECBE7B;">i32</span>)
 <span style="color: #51afef;">where</span>
     '<span style="color: #dcaeea;">a</span>: '<span style="color: #dcaeea;">b</span>,
-<span style="color: #51afef;">{</span>
-    y = x; <span style="color: #5B6268;">// </span><span style="color: #5B6268;">&amp;'a i32 is a subtype of &amp;'b</span>
-    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">r</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">b</span> <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">i32</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;&amp;</span><span style="color: #da8548; font-weight: bold;">0</span>; <span style="color: #5B6268;">// </span><span style="color: #5B6268;">&amp;'b is never dangling</span>
-<span style="color: #51afef;">}</span>
-</pre>
+{
+    y = x; <span style="color: #5B6268;">// </span><span style="color: #5B6268;">&amp;'a i32 is a subtype of &amp;'b
+</span>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">r</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">b</span> <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">i32</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;&amp;</span>0; <span style="color: #5B6268;">// </span><span style="color: #5B6268;">&amp;'b is never dangling
+</span>}
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orgebad419" class="outline-2">
-<h2 id="orgebad419"><span class="section-number-2">3.</span> Traits</h2>
+<div id="outline-container-org04db9df" class="outline-2">
+<h2 id="org04db9df"><span class="section-number-2">3.</span> Traits</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-org89b3bea" class="outline-3">
-<h3 id="org89b3bea"><span class="section-number-3">3.1.</span> Associated types</h3>
+<div id="outline-container-orgabfdb0a" class="outline-3">
+<h3 id="orgabfdb0a"><span class="section-number-3">3.1.</span> Associated types</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 One should use associated types instead of generic type parameters in a trait if there should only exist one trait implementation for any type. For instance, for any given type, the <code>Item</code> type should be unambiguous even if type contains generic parameters.
 </p>
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #5B6268;">/* </span><span style="color: #5B6268;">standard trait</span>
-<span style="color: #5B6268;">trait Iterator {</span>
-<span style="color: #5B6268;">    type Item;</span>
-<span style="color: #5B6268;">    fn next(&amp;mut self) -&gt; Option&lt;Self::Item&gt;;</span>
-<span style="color: #5B6268;">}</span>
-<span style="color: #5B6268;">*/</span>
+<pre class="src src-rust"><code><span style="color: #5B6268;">/* </span><span style="color: #5B6268;">standard trait
+trait Iterator {
+    type Item;
+    fn next(&amp;mut self) -&gt; Option&lt;Self::Item&gt;;
+}
+*/</span>
 
-<span style="color: #51afef; font-weight: bold;">#</span><span style="color: #51afef; font-weight: bold;">[</span><span style="color: #51afef; font-weight: bold;">derive</span><span style="color: #c678dd; font-weight: bold;">(</span><span style="color: #51afef; font-weight: bold;">Default</span><span style="color: #c678dd; font-weight: bold;">)</span><span style="color: #51afef; font-weight: bold;">]</span>
-<span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">MyVec</span><span style="color: #51afef;">&lt;</span><span style="color: #ECBE7B;">T</span><span style="color: #51afef;">&gt;</span> <span style="color: #51afef;">{</span>  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">we cannot directly implement Iterator for MyVec&lt;T&gt; as it does not store internal states.</span>
-    <span style="color: #dcaeea;">vec</span>: <span style="color: #ECBE7B;">Vec</span><span style="color: #c678dd;">&lt;</span><span style="color: #ECBE7B;">T</span><span style="color: #c678dd;">&gt;</span>
-<span style="color: #51afef;">}</span>
+<span style="color: #51afef; font-weight: bold;">#[derive(Default)]</span>
+<span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">MyVec</span>&lt;<span style="color: #ECBE7B;">T</span>&gt; {  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">we cannot directly implement Iterator for MyVec&lt;T&gt; as it does not store internal states.
+</span>    <span style="color: #dcaeea;">vec</span>: <span style="color: #ECBE7B;">Vec</span>&lt;<span style="color: #ECBE7B;">T</span>&gt;
+}
 
-<span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">MyVecIter</span><span style="color: #51afef;">&lt;</span>'<span style="color: #dcaeea;">a</span>, <span style="color: #ECBE7B;">T</span><span style="color: #51afef;">&gt;</span> <span style="color: #51afef;">{</span>
-    <span style="color: #dcaeea;">vec</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">Vec</span><span style="color: #c678dd;">&lt;</span><span style="color: #ECBE7B;">T</span><span style="color: #c678dd;">&gt;</span>,
+<span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">MyVecIter</span>&lt;'<span style="color: #dcaeea;">a</span>, <span style="color: #ECBE7B;">T</span>&gt; {
+    <span style="color: #dcaeea;">vec</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">Vec</span>&lt;<span style="color: #ECBE7B;">T</span>&gt;,
     <span style="color: #dcaeea;">position</span>: <span style="color: #ECBE7B;">usize</span>,
-<span style="color: #51afef;">}</span>
+}
 
-<span style="color: #51afef;">impl</span><span style="color: #51afef;">&lt;</span>'<span style="color: #dcaeea;">a</span>, <span style="color: #ECBE7B;">T</span><span style="color: #51afef;">&gt;</span> <span style="color: #ECBE7B;">Iterator</span> <span style="color: #51afef;">for</span> <span style="color: #ECBE7B;">MyVecIter</span><span style="color: #51afef;">&lt;</span>'<span style="color: #dcaeea;">a</span>, <span style="color: #ECBE7B;">T</span><span style="color: #51afef;">&gt;</span> <span style="color: #51afef;">{</span>
+<span style="color: #51afef;">impl</span>&lt;'<span style="color: #dcaeea;">a</span>, <span style="color: #ECBE7B;">T</span>&gt; <span style="color: #ECBE7B;">Iterator</span> <span style="color: #51afef;">for</span> <span style="color: #ECBE7B;">MyVecIter</span>&lt;'<span style="color: #dcaeea;">a</span>, <span style="color: #ECBE7B;">T</span>&gt; {
     <span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">Item</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">T</span>;
 
-    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">next</span><span style="color: #c678dd;">(</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> <span style="color: #51afef;">self</span><span style="color: #c678dd;">)</span> -&gt; <span style="color: #ECBE7B;">Option</span><span style="color: #c678dd;">&lt;</span><span style="color: #ECBE7B;">Self</span>::<span style="color: #ECBE7B;">Item</span><span style="color: #c678dd;">&gt;</span> <span style="color: #c678dd;">{</span>
-        <span style="color: #51afef;">if</span> <span style="color: #51afef;">self</span>.position &lt; <span style="color: #51afef;">self</span>.vec.len<span style="color: #98be65;">()</span> <span style="color: #98be65;">{</span>
-            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">item</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">self</span>.vec<span style="color: #a9a1e1;">[</span><span style="color: #51afef;">self</span>.position<span style="color: #a9a1e1;">]</span>;
-            <span style="color: #51afef;">self</span>.position += <span style="color: #da8548; font-weight: bold;">1</span>;
-            <span style="color: #ECBE7B;">Some</span><span style="color: #a9a1e1;">(</span>item<span style="color: #a9a1e1;">)</span>
-        <span style="color: #98be65;">}</span> <span style="color: #51afef;">else</span> <span style="color: #98be65;">{</span>
+    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">next</span>(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> <span style="color: #51afef;">self</span>) -&gt; <span style="color: #ECBE7B;">Option</span>&lt;<span style="color: #ECBE7B;">Self</span>::<span style="color: #ECBE7B;">Item</span>&gt; {
+        <span style="color: #51afef;">if</span> <span style="color: #51afef;">self</span>.position &lt; <span style="color: #51afef;">self</span>.vec.len() {
+            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">item</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">self</span>.vec[<span style="color: #51afef;">self</span>.position];
+            <span style="color: #51afef;">self</span>.position += 1;
+            <span style="color: #ECBE7B;">Some</span>(item)
+        } <span style="color: #51afef;">else</span> {
             <span style="color: #ECBE7B;">None</span>
-        <span style="color: #98be65;">}</span>
-    <span style="color: #c678dd;">}</span>
-<span style="color: #51afef;">}</span>
+        }
+    }
+}
 
-<span style="color: #51afef;">impl</span><span style="color: #51afef;">&lt;</span><span style="color: #ECBE7B;">T</span><span style="color: #51afef;">&gt;</span> <span style="color: #ECBE7B;">MyVec</span><span style="color: #51afef;">&lt;</span><span style="color: #ECBE7B;">T</span><span style="color: #51afef;">&gt;</span> <span style="color: #51afef;">{</span>
-    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">iter</span><span style="color: #c678dd;">(</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">self</span><span style="color: #c678dd;">)</span> -&gt; <span style="color: #ECBE7B;">MyVecIter</span><span style="color: #c678dd;">&lt;</span>'<span style="color: #dcaeea;">_</span>, <span style="color: #ECBE7B;">T</span><span style="color: #c678dd;">&gt;</span> <span style="color: #c678dd;">{</span>  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">this does not consume MyIter</span>
-        <span style="color: #ECBE7B;">MyVecIter</span> <span style="color: #98be65;">{</span>
+<span style="color: #51afef;">impl</span>&lt;<span style="color: #ECBE7B;">T</span>&gt; <span style="color: #ECBE7B;">MyVec</span>&lt;<span style="color: #ECBE7B;">T</span>&gt; {
+    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">iter</span>(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">self</span>) -&gt; <span style="color: #ECBE7B;">MyVecIter</span>&lt;'<span style="color: #dcaeea;">_</span>, <span style="color: #ECBE7B;">T</span>&gt; {  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">this does not consume MyIter
+</span>        <span style="color: #ECBE7B;">MyVecIter</span> {
             <span style="color: #dcaeea;">vec</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">self</span>.vec,
-            <span style="color: #dcaeea;">position</span>: <span style="color: #da8548; font-weight: bold;">0</span>,
-        <span style="color: #98be65;">}</span>
-    <span style="color: #c678dd;">}</span>
-<span style="color: #51afef;">}</span>
+            <span style="color: #dcaeea;">position</span>: 0,
+        }
+    }
+}
 
-<span style="color: #51afef;">impl</span><span style="color: #51afef;">&lt;</span>'<span style="color: #dcaeea;">a</span>, <span style="color: #ECBE7B;">T</span><span style="color: #51afef;">&gt;</span> <span style="color: #ECBE7B;">IntoIterator</span> <span style="color: #51afef;">for</span> <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">MyVec</span><span style="color: #51afef;">&lt;</span><span style="color: #ECBE7B;">T</span><span style="color: #51afef;">&gt;</span> <span style="color: #51afef;">{</span>  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">this consumes MyIter</span>
-    <span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">Item</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">T</span>;
-    <span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">IntoIter</span> = <span style="color: #ECBE7B;">MyVecIter</span><span style="color: #c678dd;">&lt;</span>'<span style="color: #dcaeea;">a</span>, <span style="color: #ECBE7B;">T</span><span style="color: #c678dd;">&gt;</span>;
+<span style="color: #51afef;">impl</span>&lt;'<span style="color: #dcaeea;">a</span>, <span style="color: #ECBE7B;">T</span>&gt; <span style="color: #ECBE7B;">IntoIterator</span> <span style="color: #51afef;">for</span> <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">MyVec</span>&lt;<span style="color: #ECBE7B;">T</span>&gt; {  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">this consumes MyIter
+</span>    <span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">Item</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">T</span>;
+    <span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">IntoIter</span> = <span style="color: #ECBE7B;">MyVecIter</span>&lt;'<span style="color: #dcaeea;">a</span>, <span style="color: #ECBE7B;">T</span>&gt;;
 
-    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">into_iter</span><span style="color: #c678dd;">(</span><span style="color: #51afef;">self</span><span style="color: #c678dd;">)</span> -&gt; <span style="color: #ECBE7B;">Self</span>::<span style="color: #ECBE7B;">IntoIter</span> <span style="color: #c678dd;">{</span>
-        <span style="color: #51afef;">self</span>.iter<span style="color: #98be65;">()</span>
-    <span style="color: #c678dd;">}</span>
-<span style="color: #51afef;">}</span>
+    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">into_iter</span>(<span style="color: #51afef;">self</span>) -&gt; <span style="color: #ECBE7B;">Self</span>::<span style="color: #ECBE7B;">IntoIter</span> {
+        <span style="color: #51afef;">self</span>.iter()
+    }
+}
 
-<span style="color: #5B6268;">// </span><span style="color: #5B6268;">usage</span>
-<span style="color: #51afef;">let</span> <span style="color: #dcaeea;">my_vec</span> = <span style="color: #ECBE7B;">MyVec</span>::<span style="color: #51afef;">&lt;</span><span style="color: #ECBE7B;">i32</span><span style="color: #51afef;">&gt;</span>::default<span style="color: #51afef;">()</span>;
-<span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">my_vec_iter</span> = my_vec.into_iter<span style="color: #51afef;">()</span>;
-my_vec_iter.next<span style="color: #51afef;">()</span>;
-</pre>
+<span style="color: #5B6268;">// </span><span style="color: #5B6268;">usage
+</span><span style="color: #51afef;">let</span> <span style="color: #dcaeea;">my_vec</span> = <span style="color: #ECBE7B;">MyVec</span>::&lt;<span style="color: #ECBE7B;">i32</span>&gt;::default();
+<span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">my_vec_iter</span> = my_vec.into_iter();
+my_vec_iter.next();
+</code></pre>
 </div>
 
 <p>
@@ -310,29 +310,29 @@ On the other hands, sometimes we want multiple trait implementations for the giv
 </p>
 
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">From</span><span style="color: #51afef;">&lt;</span><span style="color: #ECBE7B;">i32</span><span style="color: #51afef;">&gt;</span> <span style="color: #51afef;">for</span> <span style="color: #ECBE7B;">MyType</span> <span style="color: #51afef;">{}</span>
+<pre class="src src-rust"><code><span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">From</span>&lt;<span style="color: #ECBE7B;">i32</span>&gt; <span style="color: #51afef;">for</span> <span style="color: #ECBE7B;">MyType</span> {}
 
-<span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">From</span><span style="color: #51afef;">&lt;</span><span style="color: #ECBE7B;">String</span><span style="color: #51afef;">&gt;</span> <span style="color: #51afef;">for</span> <span style="color: #ECBE7B;">MyType</span> <span style="color: #51afef;">{}</span>
+<span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">From</span>&lt;<span style="color: #ECBE7B;">String</span>&gt; <span style="color: #51afef;">for</span> <span style="color: #ECBE7B;">MyType</span> {}
 
-<span style="color: #51afef;">impl</span><span style="color: #51afef;">&lt;</span><span style="color: #ECBE7B;">T</span><span style="color: #51afef;">&gt;</span> <span style="color: #ECBE7B;">MyTrait</span> <span style="color: #51afef;">for</span> <span style="color: #ECBE7B;">Vec</span><span style="color: #51afef;">&lt;</span><span style="color: #ECBE7B;">T</span><span style="color: #51afef;">&gt;</span> <span style="color: #51afef;">where</span> <span style="color: #dcaeea;">T</span>: <span style="color: #ECBE7B;">Display</span> <span style="color: #51afef;">{}</span>
+<span style="color: #51afef;">impl</span>&lt;<span style="color: #ECBE7B;">T</span>&gt; <span style="color: #ECBE7B;">MyTrait</span> <span style="color: #51afef;">for</span> <span style="color: #ECBE7B;">Vec</span>&lt;<span style="color: #ECBE7B;">T</span>&gt; <span style="color: #51afef;">where</span> <span style="color: #dcaeea;">T</span>: <span style="color: #ECBE7B;">Display</span> {}
 
-<span style="color: #51afef;">impl</span><span style="color: #51afef;">&lt;</span><span style="color: #ECBE7B;">T</span><span style="color: #51afef;">&gt;</span> <span style="color: #ECBE7B;">MyTrait</span> <span style="color: #51afef;">for</span> <span style="color: #ECBE7B;">Vec</span><span style="color: #51afef;">&lt;</span><span style="color: #ECBE7B;">T</span><span style="color: #51afef;">&gt;</span> <span style="color: #51afef;">where</span> <span style="color: #dcaeea;">T</span>: <span style="color: #ECBE7B;">Debug</span> <span style="color: #51afef;">{}</span>
-</pre>
+<span style="color: #51afef;">impl</span>&lt;<span style="color: #ECBE7B;">T</span>&gt; <span style="color: #ECBE7B;">MyTrait</span> <span style="color: #51afef;">for</span> <span style="color: #ECBE7B;">Vec</span>&lt;<span style="color: #ECBE7B;">T</span>&gt; <span style="color: #51afef;">where</span> <span style="color: #dcaeea;">T</span>: <span style="color: #ECBE7B;">Debug</span> {}
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org5c10eb1" class="outline-3">
-<h3 id="org5c10eb1"><span class="section-number-3">3.2.</span> Static/Dynamic dispatch</h3>
+<div id="outline-container-org9794419" class="outline-3">
+<h3 id="org9794419"><span class="section-number-3">3.2.</span> Static/Dynamic dispatch</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 There are two ways to pass into a function a type that implements a trait: static dispatch and dynamic dispatch:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">static_dispatch</span><span style="color: #51afef;">(</span><span style="color: #dcaeea;">item</span>: <span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">MyTrait</span><span style="color: #51afef;">)</span> <span style="color: #51afef;">{}</span>  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">or static_dispatch&lt;T: MyTrait&gt;(item: T) {}</span>
-
-<span style="color: #51afef;">fn</span> <span style="color: #c678dd;">dynamic_dispatch</span><span style="color: #51afef;">(</span><span style="color: #dcaeea;">item</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">dyn</span> <span style="color: #ECBE7B;">MyTrait</span><span style="color: #51afef;">)</span> <span style="color: #51afef;">{}</span>
-</pre>
+<pre class="src src-rust"><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">static_dispatch</span>(<span style="color: #dcaeea;">item</span>: <span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">MyTrait</span>) {}  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">or static_dispatch&lt;T: MyTrait&gt;(item: T) {}
+</span>
+<span style="color: #51afef;">fn</span> <span style="color: #c678dd;">dynamic_dispatch</span>(<span style="color: #dcaeea;">item</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">dyn</span> <span style="color: #ECBE7B;">MyTrait</span>) {}
+</code></pre>
 </div>
 
 <p>
@@ -362,43 +362,43 @@ Broadly speaking, use static dispatch in a library, and dynamic dispatch in a bi
 </p>
 
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">pub</span> <span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">DynamicLogger</span> <span style="color: #51afef;">{</span>
-    <span style="color: #dcaeea;">writer</span>: <span style="color: #ECBE7B;">Box</span><span style="color: #c678dd;">&lt;</span><span style="color: #51afef;">dyn</span> <span style="color: #ECBE7B;">Write</span><span style="color: #c678dd;">&gt;</span>
-<span style="color: #51afef;">}</span>
+<pre class="src src-rust"><code><span style="color: #51afef;">pub</span> <span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">DynamicLogger</span> {
+    <span style="color: #dcaeea;">writer</span>: <span style="color: #ECBE7B;">Box</span>&lt;<span style="color: #51afef;">dyn</span> <span style="color: #ECBE7B;">Write</span>&gt;
+}
 
-<span style="color: #51afef;">pub</span> <span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">StaticLogger</span><span style="color: #51afef;">&lt;</span><span style="color: #dcaeea;">W</span>: <span style="color: #ECBE7B;">Write</span><span style="color: #51afef;">&gt;</span> <span style="color: #51afef;">{</span>
+<span style="color: #51afef;">pub</span> <span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">StaticLogger</span>&lt;<span style="color: #dcaeea;">W</span>: <span style="color: #ECBE7B;">Write</span>&gt; {
     <span style="color: #dcaeea;">writer</span>: <span style="color: #ECBE7B;">W</span>
-<span style="color: #51afef;">}</span>
+}
 
-<span style="color: #5B6268;">// </span><span style="color: #5B6268;">usage</span>
-<span style="color: #51afef;">let</span> <span style="color: #dcaeea;">file</span> = <span style="color: #ECBE7B;">File</span>::create<span style="color: #51afef;">(</span><span style="color: #98be65;">"dynamic_log.txt"</span><span style="color: #51afef;">)</span><span style="color: #c678dd; font-weight: bold;">?</span>;
-<span style="color: #51afef;">let</span> <span style="color: #dcaeea;">dynamic_logger</span> = <span style="color: #ECBE7B;">DynamicLogger</span> <span style="color: #51afef;">{</span> <span style="color: #dcaeea;">writer</span>: <span style="color: #ECBE7B;">Box</span>::new<span style="color: #c678dd;">(</span>file<span style="color: #c678dd;">)</span> <span style="color: #51afef;">}</span>;  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Users are forced to use dynamic dispatch</span>
+<span style="color: #5B6268;">// </span><span style="color: #5B6268;">usage
+</span><span style="color: #51afef;">let</span> <span style="color: #dcaeea;">file</span> = <span style="color: #ECBE7B;">File</span>::create(<span style="color: #98be65;">"dynamic_log.txt"</span>)<span style="color: #c678dd; font-weight: bold;">?</span>;
+<span style="color: #51afef;">let</span> <span style="color: #dcaeea;">dynamic_logger</span> = <span style="color: #ECBE7B;">DynamicLogger</span> { <span style="color: #dcaeea;">writer</span>: <span style="color: #ECBE7B;">Box</span>::new(file) };  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Users are forced to use dynamic dispatch
+</span>
+<span style="color: #5B6268;">// </span><span style="color: #5B6268;">Both works for static dispatch
+</span><span style="color: #51afef;">let</span> <span style="color: #dcaeea;">file</span> = <span style="color: #ECBE7B;">File</span>::create(<span style="color: #98be65;">"static_log.txt"</span>)<span style="color: #c678dd; font-weight: bold;">?</span>;
+<span style="color: #51afef;">let</span> <span style="color: #dcaeea;">logger</span> = <span style="color: #ECBE7B;">Logger</span> { <span style="color: #dcaeea;">writer</span>: file };
 
-<span style="color: #5B6268;">// </span><span style="color: #5B6268;">Both works for static dispatch</span>
-<span style="color: #51afef;">let</span> <span style="color: #dcaeea;">file</span> = <span style="color: #ECBE7B;">File</span>::create<span style="color: #51afef;">(</span><span style="color: #98be65;">"static_log.txt"</span><span style="color: #51afef;">)</span><span style="color: #c678dd; font-weight: bold;">?</span>;
-<span style="color: #51afef;">let</span> <span style="color: #dcaeea;">logger</span> = <span style="color: #ECBE7B;">Logger</span> <span style="color: #51afef;">{</span> <span style="color: #dcaeea;">writer</span>: file <span style="color: #51afef;">}</span>;
-
-<span style="color: #51afef;">let</span> <span style="color: #dcaeea;">file</span>: <span style="color: #ECBE7B;">Box</span><span style="color: #51afef;">&lt;</span><span style="color: #51afef;">dyn</span> <span style="color: #ECBE7B;">Write</span><span style="color: #51afef;">&gt;</span> = <span style="color: #ECBE7B;">Box</span>::new<span style="color: #51afef;">(</span><span style="color: #ECBE7B;">File</span>::create<span style="color: #c678dd;">(</span><span style="color: #98be65;">"static_log.txt"</span><span style="color: #c678dd;">)</span><span style="color: #c678dd; font-weight: bold;">?</span><span style="color: #51afef;">)</span>;
-<span style="color: #51afef;">let</span> <span style="color: #dcaeea;">logger</span> = <span style="color: #ECBE7B;">Logger</span> <span style="color: #51afef;">{</span> <span style="color: #dcaeea;">writer</span>: file <span style="color: #51afef;">}</span>;
-</pre>
+<span style="color: #51afef;">let</span> <span style="color: #dcaeea;">file</span>: <span style="color: #ECBE7B;">Box</span>&lt;<span style="color: #51afef;">dyn</span> <span style="color: #ECBE7B;">Write</span>&gt; = <span style="color: #ECBE7B;">Box</span>::new(<span style="color: #ECBE7B;">File</span>::create(<span style="color: #98be65;">"static_log.txt"</span>)<span style="color: #c678dd; font-weight: bold;">?</span>);
+<span style="color: #51afef;">let</span> <span style="color: #dcaeea;">logger</span> = <span style="color: #ECBE7B;">Logger</span> { <span style="color: #dcaeea;">writer</span>: file };
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orgca620aa" class="outline-3">
-<h3 id="orgca620aa"><span class="section-number-3">3.3.</span> Trait bounds</h3>
+<div id="outline-container-orgb993125" class="outline-3">
+<h3 id="orgb993125"><span class="section-number-3">3.3.</span> Trait bounds</h3>
 <div class="outline-text-3" id="text-3-3">
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">collect_to_map</span><span style="color: #51afef;">&lt;</span><span style="color: #ECBE7B;">T</span>, <span style="color: #ECBE7B;">S</span><span style="color: #51afef;">&gt;(</span><span style="color: #dcaeea;">items</span>: <span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">IntoIterator</span><span style="color: #c678dd;">&lt;</span><span style="color: #ECBE7B;">Item</span> = <span style="color: #ECBE7B;">T</span><span style="color: #c678dd;">&gt;</span><span style="color: #51afef;">)</span> -&gt; <span style="color: #ECBE7B;">HashMap</span><span style="color: #51afef;">&lt;</span><span style="color: #ECBE7B;">T</span>, <span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">S</span><span style="color: #51afef;">&gt;</span>
+<pre class="src src-rust"><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">collect_to_map</span>&lt;<span style="color: #ECBE7B;">T</span>, <span style="color: #ECBE7B;">S</span>&gt;(<span style="color: #dcaeea;">items</span>: <span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">IntoIterator</span>&lt;<span style="color: #ECBE7B;">Item</span> = <span style="color: #ECBE7B;">T</span>&gt;) -&gt; <span style="color: #ECBE7B;">HashMap</span>&lt;<span style="color: #ECBE7B;">T</span>, <span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">S</span>&gt;
 <span style="color: #51afef;">where</span>
-   <span style="color: #ECBE7B;">HashMap</span><span style="color: #51afef;">&lt;</span><span style="color: #ECBE7B;">T</span>, <span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">S</span><span style="color: #51afef;">&gt;</span>: <span style="color: #ECBE7B;">FromIterator</span><span style="color: #51afef;">&lt;</span><span style="color: #c678dd;">(</span><span style="color: #ECBE7B;">T</span>, <span style="color: #ECBE7B;">usize</span><span style="color: #c678dd;">)</span><span style="color: #51afef;">&gt;</span>
-<span style="color: #51afef;">{</span>
+   <span style="color: #ECBE7B;">HashMap</span>&lt;<span style="color: #ECBE7B;">T</span>, <span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">S</span>&gt;: <span style="color: #ECBE7B;">FromIterator</span>&lt;(<span style="color: #ECBE7B;">T</span>, <span style="color: #ECBE7B;">usize</span>)&gt;
+{
    items
-       .into_iter<span style="color: #c678dd;">()</span>
-       .enumerate<span style="color: #c678dd;">()</span>
-       .map<span style="color: #c678dd;">(</span>|<span style="color: #98be65;">(</span>i, item<span style="color: #98be65;">)</span>| <span style="color: #98be65;">(</span>item, i<span style="color: #98be65;">)</span><span style="color: #c678dd;">)</span>
-       .collect<span style="color: #c678dd;">()</span>
-<span style="color: #51afef;">}</span>
-</pre>
+       .into_iter()
+       .enumerate()
+       .map(|(i, item)| (item, i))
+       .collect()
+}
+</code></pre>
 </div>
 
 <p>
@@ -406,23 +406,23 @@ The trait above is better than explicitly writing <code>T: Hash + Eq</code> and 
 </p>
 
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">Debug</span> <span style="color: #51afef;">for</span> <span style="color: #ECBE7B;">AnyIterable</span>
+<pre class="src src-rust"><code><span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">Debug</span> <span style="color: #51afef;">for</span> <span style="color: #ECBE7B;">AnyIterable</span>
 <span style="color: #51afef;">where</span>
-    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">the reference to Self implements IntoIterator for any lifetime 'a</span>
-    <span style="color: #51afef;">for</span><span style="color: #51afef;">&lt;</span>'<span style="color: #dcaeea;">a</span><span style="color: #51afef;">&gt;</span> <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #dcaeea;">Self</span>: <span style="color: #ECBE7B;">IntoIterator</span>,
-    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">the item (associated type in Self) produced by iterating over the reference to Self implement Debug</span>
-    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">We cannnot write &lt;&amp;'a Self&gt;::Item because the associated type Item only exists in IntoIterator</span>
-    <span style="color: #51afef;">for</span><span style="color: #51afef;">&lt;</span>'<span style="color: #dcaeea;">a</span><span style="color: #51afef;">&gt;</span> &lt;<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">Self</span> <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">IntoIterator</span>&gt;::<span style="color: #dcaeea;">Item</span>: <span style="color: #ECBE7B;">Debug</span>,
-<span style="color: #51afef;">{</span>
-    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">since fmt signature does not allow lifetime annotation,</span>
-    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">we need to specify "the reference implements the trait for any lifetime"</span>
-    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">fmt</span><span style="color: #c678dd;">(</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">self</span>, <span style="color: #dcaeea;">f</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> <span style="color: #ECBE7B;">Formatter</span><span style="color: #c678dd;">)</span> -&gt; <span style="color: #ECBE7B;">Result</span><span style="color: #c678dd;">&lt;</span><span style="color: #98be65;">()</span>, <span style="color: #ECBE7B;">Error</span><span style="color: #c678dd;">&gt;</span> <span style="color: #c678dd;">{</span>
-        f.debug_list<span style="color: #98be65;">()</span>  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">formats items, e.g., [item1, item2]</span>
-            .entries<span style="color: #98be65;">(</span><span style="color: #51afef;">self</span><span style="color: #98be65;">)</span> <span style="color: #5B6268;">// </span><span style="color: #5B6268;">iterates over self and debug-formatted each item</span>
-            .finish<span style="color: #98be65;">()</span>
-    <span style="color: #c678dd;">}</span>
-<span style="color: #51afef;">}</span>
-</pre>
+    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">the reference to Self implements IntoIterator for any lifetime 'a
+</span>    <span style="color: #51afef;">for</span>&lt;'<span style="color: #dcaeea;">a</span>&gt; <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #dcaeea;">Self</span>: <span style="color: #ECBE7B;">IntoIterator</span>,
+    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">the item (associated type in Self) produced by iterating over the reference to Self implement Debug
+</span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">We cannnot write &lt;&amp;'a Self&gt;::Item because the associated type Item only exists in IntoIterator
+</span>    <span style="color: #51afef;">for</span>&lt;'<span style="color: #dcaeea;">a</span>&gt; &lt;<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>'<span style="color: #dcaeea;">a</span> <span style="color: #ECBE7B;">Self</span> <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">IntoIterator</span>&gt;::<span style="color: #dcaeea;">Item</span>: <span style="color: #ECBE7B;">Debug</span>,
+{
+    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">since fmt signature does not allow lifetime annotation,
+</span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">we need to specify "the reference implements the trait for any lifetime"
+</span>    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">fmt</span>(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">self</span>, <span style="color: #dcaeea;">f</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> <span style="color: #ECBE7B;">Formatter</span>) -&gt; <span style="color: #ECBE7B;">Result</span>&lt;(), <span style="color: #ECBE7B;">Error</span>&gt; {
+        f.debug_list()  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">formats items, e.g., [item1, item2]
+</span>            .entries(<span style="color: #51afef;">self</span>) <span style="color: #5B6268;">// </span><span style="color: #5B6268;">iterates over self and debug-formatted each item
+</span>            .finish()
+    }
+}
+</code></pre>
 </div>
 
 <p>
@@ -430,40 +430,40 @@ The code above adds trait bounds for both outer type and the inner associated ty
 </p>
 </div>
 </div>
-<div id="outline-container-org48a674d" class="outline-3">
-<h3 id="org48a674d"><span class="section-number-3">3.4.</span> Existential types</h3>
+<div id="outline-container-org889f6a2" class="outline-3">
+<h3 id="org889f6a2"><span class="section-number-3">3.4.</span> Existential types</h3>
 <div class="outline-text-3" id="text-3-4">
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef; font-weight: bold;">#!</span><span style="color: #51afef; font-weight: bold;">[</span><span style="color: #51afef; font-weight: bold;">feature</span><span style="color: #c678dd; font-weight: bold;">(</span><span style="color: #51afef; font-weight: bold;">impl_trait_in_assoc_type</span><span style="color: #c678dd; font-weight: bold;">)</span><span style="color: #51afef; font-weight: bold;">]</span> <span style="color: #5B6268;">// </span><span style="color: #5B6268;">require nightly</span>
+<pre class="src src-rust"><code><span style="color: #51afef; font-weight: bold;">#![feature(impl_trait_in_assoc_type)]</span> <span style="color: #5B6268;">// </span><span style="color: #5B6268;">require nightly
+</span>
+<span style="color: #51afef; font-weight: bold;">#[derive(Default)]</span>
+<span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">MyVec</span>&lt;<span style="color: #ECBE7B;">T</span>&gt; {
+    <span style="color: #dcaeea;">vec</span>: <span style="color: #ECBE7B;">Vec</span>&lt;<span style="color: #ECBE7B;">T</span>&gt;,
+}
 
-<span style="color: #51afef; font-weight: bold;">#</span><span style="color: #51afef; font-weight: bold;">[</span><span style="color: #51afef; font-weight: bold;">derive</span><span style="color: #c678dd; font-weight: bold;">(</span><span style="color: #51afef; font-weight: bold;">Default</span><span style="color: #c678dd; font-weight: bold;">)</span><span style="color: #51afef; font-weight: bold;">]</span>
-<span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">MyVec</span><span style="color: #51afef;">&lt;</span><span style="color: #ECBE7B;">T</span><span style="color: #51afef;">&gt;</span> <span style="color: #51afef;">{</span>
-    <span style="color: #dcaeea;">vec</span>: <span style="color: #ECBE7B;">Vec</span><span style="color: #c678dd;">&lt;</span><span style="color: #ECBE7B;">T</span><span style="color: #c678dd;">&gt;</span>,
-<span style="color: #51afef;">}</span>
-
-<span style="color: #51afef;">impl</span><span style="color: #51afef;">&lt;</span><span style="color: #ECBE7B;">T</span><span style="color: #51afef;">&gt;</span> <span style="color: #ECBE7B;">IntoIterator</span> <span style="color: #51afef;">for</span> <span style="color: #ECBE7B;">MyVec</span><span style="color: #51afef;">&lt;</span><span style="color: #ECBE7B;">T</span><span style="color: #51afef;">&gt;</span> <span style="color: #51afef;">{</span>
+<span style="color: #51afef;">impl</span>&lt;<span style="color: #ECBE7B;">T</span>&gt; <span style="color: #ECBE7B;">IntoIterator</span> <span style="color: #51afef;">for</span> <span style="color: #ECBE7B;">MyVec</span>&lt;<span style="color: #ECBE7B;">T</span>&gt; {
     <span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">Item</span> = <span style="color: #ECBE7B;">T</span>;
-    <span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">IntoIter</span> = <span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">Iterator</span><span style="color: #c678dd;">&lt;</span><span style="color: #ECBE7B;">Item</span> = <span style="color: #ECBE7B;">Self</span>::<span style="color: #ECBE7B;">Item</span><span style="color: #c678dd;">&gt;</span>; <span style="color: #5B6268;">// </span><span style="color: #5B6268;">existential type</span>
-
-    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">into_iter</span><span style="color: #c678dd;">(</span><span style="color: #51afef;">self</span><span style="color: #c678dd;">)</span> -&gt; <span style="color: #ECBE7B;">Self</span>::<span style="color: #ECBE7B;">IntoIter</span> <span style="color: #c678dd;">{</span>
+    <span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">IntoIter</span> = <span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">Iterator</span>&lt;<span style="color: #ECBE7B;">Item</span> = <span style="color: #ECBE7B;">Self</span>::<span style="color: #ECBE7B;">Item</span>&gt;; <span style="color: #5B6268;">// </span><span style="color: #5B6268;">existential type
+</span>
+    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">into_iter</span>(<span style="color: #51afef;">self</span>) -&gt; <span style="color: #ECBE7B;">Self</span>::<span style="color: #ECBE7B;">IntoIter</span> {
         <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">vec</span> = <span style="color: #51afef;">self</span>.vec;
-        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">position</span> = <span style="color: #da8548; font-weight: bold;">0</span>;
-        <span style="color: #a9a1e1;">std</span>::<span style="color: #a9a1e1;">iter</span>::from_fn<span style="color: #98be65;">(</span><span style="color: #51afef;">move</span> || <span style="color: #a9a1e1;">{</span>
-            <span style="color: #51afef;">if</span> position &lt; vec.len<span style="color: #51afef;">()</span> <span style="color: #51afef;">{</span>
-                <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">item</span> = vec.remove<span style="color: #c678dd;">(</span>position<span style="color: #c678dd;">)</span>; <span style="color: #5B6268;">// </span><span style="color: #5B6268;">consume vec</span>
-                <span style="color: #ECBE7B;">Some</span><span style="color: #c678dd;">(</span>item<span style="color: #c678dd;">)</span>
-            <span style="color: #51afef;">}</span> <span style="color: #51afef;">else</span> <span style="color: #51afef;">{</span>
+        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">position</span> = 0;
+        <span style="color: #a9a1e1;">std</span>::<span style="color: #a9a1e1;">iter</span>::from_fn(<span style="color: #51afef;">move</span> || {
+            <span style="color: #51afef;">if</span> position &lt; vec.len() {
+                <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">item</span> = vec.remove(position); <span style="color: #5B6268;">// </span><span style="color: #5B6268;">consume vec
+</span>                <span style="color: #ECBE7B;">Some</span>(item)
+            } <span style="color: #51afef;">else</span> {
                 <span style="color: #ECBE7B;">None</span>
-            <span style="color: #51afef;">}</span>
-        <span style="color: #a9a1e1;">}</span><span style="color: #98be65;">)</span>
-    <span style="color: #c678dd;">}</span>
-<span style="color: #51afef;">}</span>
+            }
+        })
+    }
+}
 
-<span style="color: #51afef;">fn</span> <span style="color: #c678dd;">main</span><span style="color: #51afef;">()</span> <span style="color: #51afef;">{</span>
-    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">my_vec</span> = <span style="color: #ECBE7B;">MyVec</span>::<span style="color: #c678dd;">&lt;</span><span style="color: #ECBE7B;">i32</span><span style="color: #c678dd;">&gt;</span>::default<span style="color: #c678dd;">()</span>.into_iter<span style="color: #c678dd;">()</span>;
-    <span style="color: #c678dd;">println!</span><span style="color: #c678dd;">(</span><span style="color: #98be65;">"</span><span style="color: #98be65; font-style: italic;">{:?}</span><span style="color: #98be65;">"</span>, my_vec.next<span style="color: #98be65;">()</span><span style="color: #c678dd;">)</span>;
-<span style="color: #51afef;">}</span>
-</pre>
+<span style="color: #51afef;">fn</span> <span style="color: #c678dd;">main</span>() {
+    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">my_vec</span> = <span style="color: #ECBE7B;">MyVec</span>::&lt;<span style="color: #ECBE7B;">i32</span>&gt;::default().into_iter();
+    <span style="color: #c678dd;">println!</span>(<span style="color: #98be65;">"</span><span style="color: #98be65; font-style: italic;">{:?}</span><span style="color: #98be65;">"</span>, my_vec.next());
+}
+</code></pre>
 </div>
 
 <p>
@@ -472,150 +472,143 @@ The code above uses existential types in the associated types to avoid creating 
 </div>
 </div>
 </div>
-<div id="outline-container-org83f62fb" class="outline-2">
-<h2 id="org83f62fb"><span class="section-number-2">4.</span> Linked-list</h2>
+<div id="outline-container-org4ac72c8" class="outline-2">
+<h2 id="org4ac72c8"><span class="section-number-2">4.</span> Linked-list</h2>
 <div class="outline-text-2" id="text-4">
 </div>
-<div id="outline-container-orge5d18c5" class="outline-3">
-<h3 id="orge5d18c5"><span class="section-number-3">4.1.</span> <a href="https://leetcode.com/problems/lru-cache/description/">Leetcode 146: LRU cache</a></h3>
+<div id="outline-container-org8565c4e" class="outline-3">
+<h3 id="org8565c4e"><span class="section-number-3">4.1.</span> <a href="https://leetcode.com/problems/lru-cache/description/">Leetcode 146: LRU cache</a></h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 Below is my personal solution for the problem, while it was accepted, there is space to improve it and I may come back when I have another idea.
 </p>
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">use</span> <span style="color: #a9a1e1;">std</span>::<span style="color: #51afef;">{</span><span style="color: #a9a1e1;">cell</span>::<span style="color: #ECBE7B;">RefCell</span>, <span style="color: #a9a1e1;">collections</span>::<span style="color: #ECBE7B;">HashMap</span>, <span style="color: #a9a1e1;">rc</span>::<span style="color: #ECBE7B;">Rc</span><span style="color: #51afef;">}</span>;
+<pre class="src src-rust"><code><span style="color: #51afef;">use</span> <span style="color: #a9a1e1;">std</span>::{<span style="color: #a9a1e1;">cell</span>::<span style="color: #ECBE7B;">RefCell</span>, <span style="color: #a9a1e1;">collections</span>::<span style="color: #ECBE7B;">HashMap</span>, <span style="color: #a9a1e1;">rc</span>::<span style="color: #ECBE7B;">Rc</span>};
 
-<span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">List</span> = <span style="color: #ECBE7B;">Option</span><span style="color: #51afef;">&lt;</span><span style="color: #ECBE7B;">Rc</span><span style="color: #c678dd;">&lt;</span><span style="color: #ECBE7B;">RefCell</span><span style="color: #98be65;">&lt;</span><span style="color: #ECBE7B;">ListNode</span><span style="color: #98be65;">&gt;</span><span style="color: #c678dd;">&gt;</span><span style="color: #51afef;">&gt;</span>;
+<span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">List</span> = <span style="color: #ECBE7B;">Option</span>&lt;<span style="color: #ECBE7B;">Rc</span>&lt;<span style="color: #ECBE7B;">RefCell</span>&lt;<span style="color: #ECBE7B;">ListNode</span>&gt;&gt;&gt;;
 
-<span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">ListNode</span> <span style="color: #51afef;">{</span>
+<span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">ListNode</span> {
     <span style="color: #dcaeea;">key</span>: <span style="color: #ECBE7B;">i32</span>,
     <span style="color: #dcaeea;">value</span>: <span style="color: #ECBE7B;">i32</span>,
     <span style="color: #dcaeea;">prev</span>: <span style="color: #ECBE7B;">List</span>,
     <span style="color: #dcaeea;">next</span>: <span style="color: #ECBE7B;">List</span>,
-<span style="color: #51afef;">}</span>
+}
 
-<span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">LRUCache</span> <span style="color: #51afef;">{</span>
+<span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">LRUCache</span> {
     <span style="color: #dcaeea;">head</span>: <span style="color: #ECBE7B;">List</span>,
     <span style="color: #dcaeea;">tail</span>: <span style="color: #ECBE7B;">List</span>,
-    <span style="color: #dcaeea;">data</span>: <span style="color: #ECBE7B;">HashMap</span><span style="color: #c678dd;">&lt;</span><span style="color: #ECBE7B;">i32</span>, <span style="color: #ECBE7B;">Rc</span><span style="color: #98be65;">&lt;</span><span style="color: #ECBE7B;">RefCell</span><span style="color: #a9a1e1;">&lt;</span><span style="color: #ECBE7B;">ListNode</span><span style="color: #a9a1e1;">&gt;</span><span style="color: #98be65;">&gt;</span><span style="color: #c678dd;">&gt;</span>,
+    <span style="color: #dcaeea;">data</span>: <span style="color: #ECBE7B;">HashMap</span>&lt;<span style="color: #ECBE7B;">i32</span>, <span style="color: #ECBE7B;">Rc</span>&lt;<span style="color: #ECBE7B;">RefCell</span>&lt;<span style="color: #ECBE7B;">ListNode</span>&gt;&gt;&gt;,
     <span style="color: #dcaeea;">capacity</span>: <span style="color: #ECBE7B;">usize</span>,
-<span style="color: #51afef;">}</span>
+}
 
-<span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">LRUCache</span> <span style="color: #51afef;">{</span>
-    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">new</span><span style="color: #c678dd;">(</span><span style="color: #dcaeea;">capacity</span>: <span style="color: #ECBE7B;">i32</span><span style="color: #c678dd;">)</span> -&gt; <span style="color: #ECBE7B;">Self</span> <span style="color: #c678dd;">{</span>
-        <span style="color: #ECBE7B;">Self</span> <span style="color: #98be65;">{</span>
+<span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">LRUCache</span> {
+    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">new</span>(<span style="color: #dcaeea;">capacity</span>: <span style="color: #ECBE7B;">i32</span>) -&gt; <span style="color: #ECBE7B;">Self</span> {
+        <span style="color: #ECBE7B;">Self</span> {
             <span style="color: #dcaeea;">head</span>: <span style="color: #ECBE7B;">None</span>,
             <span style="color: #dcaeea;">tail</span>: <span style="color: #ECBE7B;">None</span>,
-            <span style="color: #dcaeea;">data</span>: <span style="color: #ECBE7B;">HashMap</span>::new<span style="color: #a9a1e1;">()</span>,
+            <span style="color: #dcaeea;">data</span>: <span style="color: #ECBE7B;">HashMap</span>::new(),
             <span style="color: #dcaeea;">capacity</span>: capacity <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">usize</span>,
-        <span style="color: #98be65;">}</span>
-    <span style="color: #c678dd;">}</span>
+        }
+    }
 
-    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">move_to_front</span><span style="color: #c678dd;">(</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> <span style="color: #51afef;">self</span>, <span style="color: #dcaeea;">node</span>: <span style="color: #ECBE7B;">Rc</span><span style="color: #98be65;">&lt;</span><span style="color: #ECBE7B;">RefCell</span><span style="color: #a9a1e1;">&lt;</span><span style="color: #ECBE7B;">ListNode</span><span style="color: #a9a1e1;">&gt;</span><span style="color: #98be65;">&gt;</span><span style="color: #c678dd;">)</span> <span style="color: #c678dd;">{</span>
-        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">early return if the node is already the head</span>
-        <span style="color: #51afef;">if</span> <span style="color: #51afef;">let</span> <span style="color: #ECBE7B;">Some</span><span style="color: #98be65;">(</span>head<span style="color: #98be65;">)</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">self</span>.head <span style="color: #98be65;">{</span>
-            <span style="color: #51afef;">if</span> <span style="color: #ECBE7B;">Rc</span>::ptr_eq<span style="color: #a9a1e1;">(</span>head, <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>node<span style="color: #a9a1e1;">)</span> <span style="color: #a9a1e1;">{</span>
+    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">move_to_front</span>(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> <span style="color: #51afef;">self</span>, <span style="color: #dcaeea;">node</span>: <span style="color: #ECBE7B;">Rc</span>&lt;<span style="color: #ECBE7B;">RefCell</span>&lt;<span style="color: #ECBE7B;">ListNode</span>&gt;&gt;) {
+        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">early return if the node is already the head
+</span>        <span style="color: #51afef;">if</span> <span style="color: #51afef;">let</span> <span style="color: #ECBE7B;">Some</span>(head) = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">self</span>.head {
+            <span style="color: #51afef;">if</span> <span style="color: #ECBE7B;">Rc</span>::ptr_eq(head, <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>node) {
                 <span style="color: #51afef;">return</span>;
-            <span style="color: #a9a1e1;">}</span>
-        <span style="color: #98be65;">}</span>
+            }
+        }
 
-        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">prev</span> = node.borrow<span style="color: #98be65;">()</span>.prev.clone<span style="color: #98be65;">()</span>;
-        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">next</span> = node.borrow<span style="color: #98be65;">()</span>.next.clone<span style="color: #98be65;">()</span>;
+        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">prev</span> = node.borrow().prev.clone();
+        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">next</span> = node.borrow().next.clone();
 
-        <span style="color: #51afef;">match</span> <span style="color: #98be65;">(</span>prev.as_ref<span style="color: #a9a1e1;">()</span>, next.as_ref<span style="color: #a9a1e1;">()</span><span style="color: #98be65;">)</span> <span style="color: #98be65;">{</span>
-            <span style="color: #a9a1e1;">(</span><span style="color: #ECBE7B;">None</span>, <span style="color: #ECBE7B;">None</span><span style="color: #a9a1e1;">)</span> =&gt; <span style="color: #a9a1e1;">{</span>
-                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">insert a new node only modifies the head,</span>
-                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">the rest of the list is untouched.</span>
-            <span style="color: #a9a1e1;">}</span>
-            <span style="color: #a9a1e1;">(</span><span style="color: #ECBE7B;">Some</span><span style="color: #51afef;">(</span>prev<span style="color: #51afef;">)</span>, <span style="color: #ECBE7B;">None</span><span style="color: #a9a1e1;">)</span> =&gt; <span style="color: #a9a1e1;">{</span>
-                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">get the tail node</span>
-                prev.borrow_mut<span style="color: #51afef;">()</span>.next = <span style="color: #ECBE7B;">None</span>;
-                <span style="color: #51afef;">self</span>.tail = <span style="color: #ECBE7B;">Some</span><span style="color: #51afef;">(</span><span style="color: #ECBE7B;">Rc</span>::clone<span style="color: #c678dd;">(</span>prev<span style="color: #c678dd;">)</span><span style="color: #51afef;">)</span>;
-            <span style="color: #a9a1e1;">}</span>
-            <span style="color: #a9a1e1;">(</span><span style="color: #ECBE7B;">None</span>, <span style="color: #ECBE7B;">Some</span><span style="color: #51afef;">(</span>_<span style="color: #51afef;">)</span><span style="color: #a9a1e1;">)</span> =&gt; <span style="color: #a9a1e1;">{</span>
-                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">get the head node is already handled</span>
-                <span style="color: #51afef;">return</span>;
-            <span style="color: #a9a1e1;">}</span>
-            <span style="color: #a9a1e1;">(</span><span style="color: #ECBE7B;">Some</span><span style="color: #51afef;">(</span>prev<span style="color: #51afef;">)</span>, <span style="color: #ECBE7B;">Some</span><span style="color: #51afef;">(</span>next<span style="color: #51afef;">)</span><span style="color: #a9a1e1;">)</span> =&gt; <span style="color: #a9a1e1;">{</span>
-                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">get a node in the middle of a list,</span>
-                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">connect its prev and next</span>
-                prev.borrow_mut<span style="color: #51afef;">()</span>.next = <span style="color: #ECBE7B;">Some</span><span style="color: #51afef;">(</span><span style="color: #ECBE7B;">Rc</span>::clone<span style="color: #c678dd;">(</span>next<span style="color: #c678dd;">)</span><span style="color: #51afef;">)</span>;
-                next.borrow_mut<span style="color: #51afef;">()</span>.prev = <span style="color: #ECBE7B;">Some</span><span style="color: #51afef;">(</span><span style="color: #ECBE7B;">Rc</span>::clone<span style="color: #c678dd;">(</span>prev<span style="color: #c678dd;">)</span><span style="color: #51afef;">)</span>;
-            <span style="color: #a9a1e1;">}</span>
-        <span style="color: #98be65;">}</span>
+        <span style="color: #51afef;">match</span> (prev.as_ref(), next.as_ref()) {
+            (<span style="color: #ECBE7B;">None</span>, <span style="color: #ECBE7B;">None</span>) =&gt; {
+                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">insert a new node only modifies the head,
+</span>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">the rest of the list is untouched.
+</span>            }
+            (<span style="color: #ECBE7B;">Some</span>(prev), <span style="color: #ECBE7B;">None</span>) =&gt; {
+                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">get the tail node
+</span>                prev.borrow_mut().next = <span style="color: #ECBE7B;">None</span>;
+                <span style="color: #51afef;">self</span>.tail = <span style="color: #ECBE7B;">Some</span>(<span style="color: #ECBE7B;">Rc</span>::clone(prev));
+            }
+            (<span style="color: #ECBE7B;">None</span>, <span style="color: #ECBE7B;">Some</span>(_)) =&gt; {
+                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">get the head node is already handled
+</span>                <span style="color: #51afef;">return</span>;
+            }
+            (<span style="color: #ECBE7B;">Some</span>(prev), <span style="color: #ECBE7B;">Some</span>(next)) =&gt; {
+                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">get a node in the middle of a list,
+</span>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">connect its prev and next
+</span>                prev.borrow_mut().next = <span style="color: #ECBE7B;">Some</span>(<span style="color: #ECBE7B;">Rc</span>::clone(next));
+                next.borrow_mut().prev = <span style="color: #ECBE7B;">Some</span>(<span style="color: #ECBE7B;">Rc</span>::clone(prev));
+            }
+        }
 
-        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">update node to be the new head</span>
-        <span style="color: #51afef;">if</span> <span style="color: #51afef;">let</span> <span style="color: #ECBE7B;">Some</span><span style="color: #98be65;">(</span>old_head<span style="color: #98be65;">)</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">self</span>.head <span style="color: #98be65;">{</span>
-            node.borrow_mut<span style="color: #a9a1e1;">()</span>.next = <span style="color: #ECBE7B;">Some</span><span style="color: #a9a1e1;">(</span><span style="color: #ECBE7B;">Rc</span>::clone<span style="color: #51afef;">(</span>old_head<span style="color: #51afef;">)</span><span style="color: #a9a1e1;">)</span>;
-            old_head.borrow_mut<span style="color: #a9a1e1;">()</span>.prev = <span style="color: #ECBE7B;">Some</span><span style="color: #a9a1e1;">(</span><span style="color: #ECBE7B;">Rc</span>::clone<span style="color: #51afef;">(</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>node<span style="color: #51afef;">)</span><span style="color: #a9a1e1;">)</span>;
-        <span style="color: #98be65;">}</span> <span style="color: #51afef;">else</span> <span style="color: #98be65;">{</span>
-            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">insert a node to the empty list</span>
-            <span style="color: #51afef;">self</span>.tail = <span style="color: #ECBE7B;">Some</span><span style="color: #a9a1e1;">(</span><span style="color: #ECBE7B;">Rc</span>::clone<span style="color: #51afef;">(</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>node<span style="color: #51afef;">)</span><span style="color: #a9a1e1;">)</span>;
-        <span style="color: #98be65;">}</span>
-        node.borrow_mut<span style="color: #98be65;">()</span>.prev = <span style="color: #ECBE7B;">None</span>;
-        <span style="color: #51afef;">self</span>.head = <span style="color: #ECBE7B;">Some</span><span style="color: #98be65;">(</span>node<span style="color: #98be65;">)</span>;
-    <span style="color: #c678dd;">}</span>
+        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">update node to be the new head
+</span>        <span style="color: #51afef;">if</span> <span style="color: #51afef;">let</span> <span style="color: #ECBE7B;">Some</span>(old_head) = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">self</span>.head {
+            node.borrow_mut().next = <span style="color: #ECBE7B;">Some</span>(<span style="color: #ECBE7B;">Rc</span>::clone(old_head));
+            old_head.borrow_mut().prev = <span style="color: #ECBE7B;">Some</span>(<span style="color: #ECBE7B;">Rc</span>::clone(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>node));
+        } <span style="color: #51afef;">else</span> {
+            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">insert a node to the empty list
+</span>            <span style="color: #51afef;">self</span>.tail = <span style="color: #ECBE7B;">Some</span>(<span style="color: #ECBE7B;">Rc</span>::clone(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>node));
+        }
+        node.borrow_mut().prev = <span style="color: #ECBE7B;">None</span>;
+        <span style="color: #51afef;">self</span>.head = <span style="color: #ECBE7B;">Some</span>(node);
+    }
 
-    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">get</span><span style="color: #c678dd;">(</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> <span style="color: #51afef;">self</span>, <span style="color: #dcaeea;">key</span>: <span style="color: #ECBE7B;">i32</span><span style="color: #c678dd;">)</span> -&gt; <span style="color: #ECBE7B;">i32</span> <span style="color: #c678dd;">{</span>
-        <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">result</span> = -<span style="color: #da8548; font-weight: bold;">1</span>;
-        <span style="color: #51afef;">if</span> <span style="color: #51afef;">let</span> <span style="color: #ECBE7B;">Some</span><span style="color: #98be65;">(</span>node<span style="color: #98be65;">)</span> = <span style="color: #51afef;">self</span>.data.get<span style="color: #98be65;">(</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>key<span style="color: #98be65;">)</span> <span style="color: #98be65;">{</span>
-            result = node.borrow<span style="color: #a9a1e1;">()</span>.value;
-            <span style="color: #51afef;">self</span>.move_to_front<span style="color: #a9a1e1;">(</span><span style="color: #ECBE7B;">Rc</span>::clone<span style="color: #51afef;">(</span>node<span style="color: #51afef;">)</span><span style="color: #a9a1e1;">)</span>;
-        <span style="color: #98be65;">}</span>
+    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">get</span>(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> <span style="color: #51afef;">self</span>, <span style="color: #dcaeea;">key</span>: <span style="color: #ECBE7B;">i32</span>) -&gt; <span style="color: #ECBE7B;">i32</span> {
+        <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">result</span> = -1;
+        <span style="color: #51afef;">if</span> <span style="color: #51afef;">let</span> <span style="color: #ECBE7B;">Some</span>(node) = <span style="color: #51afef;">self</span>.data.get(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>key) {
+            result = node.borrow().value;
+            <span style="color: #51afef;">self</span>.move_to_front(<span style="color: #ECBE7B;">Rc</span>::clone(node));
+        }
         result
-    <span style="color: #c678dd;">}</span>
+    }
 
-    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">put</span><span style="color: #c678dd;">(</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> <span style="color: #51afef;">self</span>, <span style="color: #dcaeea;">key</span>: <span style="color: #ECBE7B;">i32</span>, <span style="color: #dcaeea;">value</span>: <span style="color: #ECBE7B;">i32</span><span style="color: #c678dd;">)</span> <span style="color: #c678dd;">{</span>
-        <span style="color: #51afef;">if</span> <span style="color: #51afef;">let</span> <span style="color: #ECBE7B;">Some</span><span style="color: #98be65;">(</span>node<span style="color: #98be65;">)</span> = <span style="color: #51afef;">self</span>.data.get<span style="color: #98be65;">(</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>key<span style="color: #98be65;">)</span> <span style="color: #98be65;">{</span>
-            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">node</span> = <span style="color: #ECBE7B;">Rc</span>::clone<span style="color: #a9a1e1;">(</span>node<span style="color: #a9a1e1;">)</span>;
-            node.borrow_mut<span style="color: #a9a1e1;">()</span>.value = value;
-            <span style="color: #51afef;">self</span>.move_to_front<span style="color: #a9a1e1;">(</span>node<span style="color: #a9a1e1;">)</span>;
-        <span style="color: #98be65;">}</span> <span style="color: #51afef;">else</span> <span style="color: #98be65;">{</span>
-            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">new_node</span> = <span style="color: #ECBE7B;">Rc</span>::new<span style="color: #a9a1e1;">(</span><span style="color: #ECBE7B;">RefCell</span>::new<span style="color: #51afef;">(</span><span style="color: #ECBE7B;">ListNode</span> <span style="color: #c678dd;">{</span>
+    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">put</span>(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> <span style="color: #51afef;">self</span>, <span style="color: #dcaeea;">key</span>: <span style="color: #ECBE7B;">i32</span>, <span style="color: #dcaeea;">value</span>: <span style="color: #ECBE7B;">i32</span>) {
+        <span style="color: #51afef;">if</span> <span style="color: #51afef;">let</span> <span style="color: #ECBE7B;">Some</span>(node) = <span style="color: #51afef;">self</span>.data.get(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>key) {
+            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">node</span> = <span style="color: #ECBE7B;">Rc</span>::clone(node);
+            node.borrow_mut().value = value;
+            <span style="color: #51afef;">self</span>.move_to_front(node);
+        } <span style="color: #51afef;">else</span> {
+            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">new_node</span> = <span style="color: #ECBE7B;">Rc</span>::new(<span style="color: #ECBE7B;">RefCell</span>::new(<span style="color: #ECBE7B;">ListNode</span> {
                 key,
                 value,
                 <span style="color: #dcaeea;">prev</span>: <span style="color: #ECBE7B;">None</span>,
                 <span style="color: #dcaeea;">next</span>: <span style="color: #ECBE7B;">None</span>,
-            <span style="color: #c678dd;">}</span><span style="color: #51afef;">)</span><span style="color: #a9a1e1;">)</span>;
-            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">evict the tail node</span>
-            <span style="color: #51afef;">if</span> <span style="color: #51afef;">self</span>.data.len<span style="color: #a9a1e1;">()</span> &gt;= <span style="color: #51afef;">self</span>.capacity <span style="color: #a9a1e1;">{</span>
-                <span style="color: #51afef;">if</span> <span style="color: #51afef;">let</span> <span style="color: #ECBE7B;">Some</span><span style="color: #51afef;">(</span>tail<span style="color: #51afef;">)</span> = <span style="color: #51afef;">self</span>.tail.take<span style="color: #51afef;">()</span> <span style="color: #51afef;">{</span>
-                    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">cannot simply take the prev as it breaks the list?</span>
-                    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">prev</span> = tail.borrow<span style="color: #c678dd;">()</span>.prev.clone<span style="color: #c678dd;">()</span>;
-                    <span style="color: #51afef;">self</span>.data.remove<span style="color: #c678dd;">(</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>tail.borrow<span style="color: #98be65;">()</span>.key<span style="color: #c678dd;">)</span>;
-                    <span style="color: #51afef;">if</span> <span style="color: #51afef;">let</span> <span style="color: #ECBE7B;">Some</span><span style="color: #c678dd;">(</span>prev<span style="color: #c678dd;">)</span> = prev <span style="color: #c678dd;">{</span>
-                        prev.borrow_mut<span style="color: #98be65;">()</span>.next = <span style="color: #ECBE7B;">None</span>;
-                        <span style="color: #51afef;">self</span>.tail = <span style="color: #ECBE7B;">Some</span><span style="color: #98be65;">(</span>prev<span style="color: #98be65;">)</span>;
-                    <span style="color: #c678dd;">}</span> <span style="color: #51afef;">else</span> <span style="color: #c678dd;">{</span>
+            }));
+            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">evict the tail node
+</span>            <span style="color: #51afef;">if</span> <span style="color: #51afef;">self</span>.data.len() &gt;= <span style="color: #51afef;">self</span>.capacity {
+                <span style="color: #51afef;">if</span> <span style="color: #51afef;">let</span> <span style="color: #ECBE7B;">Some</span>(tail) = <span style="color: #51afef;">self</span>.tail.take() {
+                    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">cannot simply take the prev as it breaks the list?
+</span>                    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">prev</span> = tail.borrow().prev.clone();
+                    <span style="color: #51afef;">self</span>.data.remove(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>tail.borrow().key);
+                    <span style="color: #51afef;">if</span> <span style="color: #51afef;">let</span> <span style="color: #ECBE7B;">Some</span>(prev) = prev {
+                        prev.borrow_mut().next = <span style="color: #ECBE7B;">None</span>;
+                        <span style="color: #51afef;">self</span>.tail = <span style="color: #ECBE7B;">Some</span>(prev);
+                    } <span style="color: #51afef;">else</span> {
                         <span style="color: #51afef;">self</span>.head = <span style="color: #ECBE7B;">None</span>;
                         <span style="color: #51afef;">self</span>.tail = <span style="color: #ECBE7B;">None</span>;
-                    <span style="color: #c678dd;">}</span>
-                <span style="color: #51afef;">}</span>
-            <span style="color: #a9a1e1;">}</span>
-            <span style="color: #51afef;">self</span>.data.insert<span style="color: #a9a1e1;">(</span>key, <span style="color: #ECBE7B;">Rc</span>::clone<span style="color: #51afef;">(</span><span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>new_node<span style="color: #51afef;">)</span><span style="color: #a9a1e1;">)</span>;
-            <span style="color: #51afef;">self</span>.move_to_front<span style="color: #a9a1e1;">(</span>new_node<span style="color: #a9a1e1;">)</span>;
-        <span style="color: #98be65;">}</span>
-    <span style="color: #c678dd;">}</span>
-<span style="color: #51afef;">}</span>
+                    }
+                }
+            }
+            <span style="color: #51afef;">self</span>.data.insert(key, <span style="color: #ECBE7B;">Rc</span>::clone(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>new_node));
+            <span style="color: #51afef;">self</span>.move_to_front(new_node);
+        }
+    }
+}
 
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
 </div>
-<div class="taglist"><a href="https://chenyo.me/tags.html">Tags</a>: <a href="https://chenyo.me/tag-rust.html">rust</a> <a href="https://chenyo.me/tag-program.html">program</a> </div></div>
+<div class="taglist"><a href="https://chenyo.me/tags.html"><span class="tag-label">Tags</span></a><span class="tag-separator">: </span><span class="taglist__tags"><a href="https://chenyo.me/tag-rust.html" class="tag" data-tag="rust" data-index="0">rust</a> <a href="https://chenyo.me/tag-program.html" class="tag" data-tag="program" data-index="1">program</a> </span></div></div>
 <div id="postamble" class="status"><div id="search-results"></div>
       <footer>
-        <div class="footer-content">
-        <div class="footer-left">
-        <p>© 2024 chenyo. Some rights reserved.</p>
-        <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">
-        <img alt="Creative Commons License" style="border-width: 0"
-        src="https://i.creativecommons.org/l/by-nc/4.0/88x31.png"/>
-        </a>
-        </div>
+        <p>© 2025 chenyo. Some rights reserved.</p>
         <div class="social-links">
-          <a href="https://t.me/chenyo17" target="_blank" rel="noopener noreferrer">
+          <a href="https://t.me/feihuadawangjiushiwo" target="_blank" rel="noopener noreferrer">
           <i class="fab fa-telegram"></i>
           </a>
           <a href="https://github.com/chenyo-17" target="_blank" rel="noopener noreferrer">

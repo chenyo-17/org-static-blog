@@ -41,36 +41,36 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgd334dd4">1. Channel</a>
+<li><a href="#orge5f877e">1. Channel</a>
 <ul>
-<li><a href="#org41de397">1.1. Mutex-based channel implementation</a></li>
-<li><a href="#org1b3e13f">1.2. Rust crossbeam channel implementation</a></li>
+<li><a href="#org561edfc">1.1. Mutex-based channel implementation</a></li>
+<li><a href="#org4446911">1.2. Rust crossbeam channel implementation</a></li>
 </ul>
 </li>
-<li><a href="#orga78e457">2. Networking systems</a>
+<li><a href="#org0b59b58">2. Networking systems</a>
 <ul>
-<li><a href="#org07da297">2.1. System</a>
+<li><a href="#orgf7a5206">2.1. System</a>
 <ul>
-<li><a href="#org6827dc5">2.1.1. File system</a></li>
-<li><a href="#org4d30174">2.1.2. Start a server</a></li>
-<li><a href="#org09d4a4b">2.1.3. Connect to a server (ignore networking details)</a></li>
+<li><a href="#orgb242635">2.1.1. File system</a></li>
+<li><a href="#org6f0313e">2.1.2. Start a server</a></li>
+<li><a href="#orgcb3cc5c">2.1.3. Connect to a server (ignore networking details)</a></li>
 </ul>
 </li>
-<li><a href="#orge4156d8">2.2. Scalability and avilability</a>
+<li><a href="#org74e2663">2.2. Scalability and avilability</a>
 <ul>
-<li><a href="#orga346693">2.2.1. Load balancers</a></li>
+<li><a href="#orgb7fab48">2.2.1. Load balancers</a></li>
 </ul>
 </li>
-<li><a href="#org423b813">2.3. Security</a></li>
+<li><a href="#orgb4224ec">2.3. Security</a></li>
 </ul>
 </li>
-<li><a href="#org3081613">3. Event-driven programming</a>
+<li><a href="#org51070e7">3. Event-driven programming</a>
 <ul>
-<li><a href="#orgb6048c3">3.1. Rust future</a>
+<li><a href="#orgf8cc244">3.1. Rust future</a>
 <ul>
-<li><a href="#org9fb7399">3.1.1. Executor</a></li>
-<li><a href="#org7fe885f">3.1.2. Tokio</a></li>
-<li><a href="#org6c2af8e">3.1.3. Compilation</a></li>
+<li><a href="#org8f2e5be">3.1.1. Executor</a></li>
+<li><a href="#org36a0170">3.1.2. Tokio</a></li>
+<li><a href="#orgbe0f757">3.1.3. Compilation</a></li>
 </ul>
 </li>
 </ul>
@@ -80,14 +80,14 @@
 </nav>
 <p>
 Notes for CS110L Safety in Systems Programming.
-Mostly follow <a href="https://reberhardt.com/cs110l/spring-2020/">Spring 2020</a>, also include <a href="https://reberhardt.com/cs110l/spring-2021/">Spring 2021</a>.
+Mostly follow <a href="https://reberhardt.com/cs110l/spring-2020/">Spring 2020</a>, also include <a href="https://reberhardt.com/cs110l/spring-2021/">Spring 2021</a>. 
 </p>
 
 <p>
 Not complete, only started taking notes since Lec 10 (2020).
 </p>
-<div id="outline-container-orgd334dd4" class="outline-2">
-<h2 id="orgd334dd4"><span class="section-number-2">1.</span> Channel</h2>
+<div id="outline-container-orge5f877e" class="outline-2">
+<h2 id="orge5f877e"><span class="section-number-2">1.</span> Channel</h2>
 <div class="outline-text-2" id="text-1">
 <ul class="org-ul">
 <li>Golang: Do not communicate by sharing memory; instead, share memory by communicating.</li>
@@ -100,11 +100,11 @@ Not complete, only started taking notes since Lec 10 (2020).
 <li>An ideal channel: MPMC (multi-producer, multi-consumer).</li>
 </ul>
 </div>
-<div id="outline-container-org41de397" class="outline-3">
-<h3 id="org41de397"><span class="section-number-3">1.1.</span> Mutex-based channel implementation</h3>
+<div id="outline-container-org561edfc" class="outline-3">
+<h3 id="org561edfc"><span class="section-number-3">1.1.</span> Mutex-based channel implementation</h3>
 <div class="outline-text-3" id="text-1-1">
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">pub</span> <span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">SemaPlusPlus</span>&lt;<span style="color: #ECBE7B;">T</span>&gt; {
+<pre class="src src-rust"><code><span style="color: #51afef;">pub</span> <span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">SemaPlusPlus</span>&lt;<span style="color: #ECBE7B;">T</span>&gt; {
     <span style="color: #dcaeea;">queue_and_cv</span>: <span style="color: #ECBE7B;">Arc</span>&lt;(<span style="color: #ECBE7B;">Mutex</span>&lt;<span style="color: #ECBE7B;">VecDeque</span>&lt;<span style="color: #ECBE7B;">T</span>&gt;&gt;, <span style="color: #ECBE7B;">Condvar</span>)&gt;,
 }
 
@@ -114,19 +114,19 @@ Not complete, only started taking notes since Lec 10 (2020).
         <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">queue</span> = queue_lock.lock().unwrap();
         <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">queue_was_empty</span> = queue.is_empty();
         queue.push_back(message);
-        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">if a queue is not empty, then another thread must have notified and main()</span>
-        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">must be awake</span>
-        <span style="color: #51afef;">if</span> queue_was_empty {
+        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">if a queue is not empty, then another thread must have notified and main()
+</span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">must be awake
+</span>        <span style="color: #51afef;">if</span> queue_was_empty {
             cv.notify_all();
         }
     }
 
     <span style="color: #51afef;">pub</span> <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">recv</span>(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">self</span>) -&gt; <span style="color: #ECBE7B;">T</span> {
         <span style="color: #51afef;">let</span> (queue_lock, cv) = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>*<span style="color: #51afef;">self</span>.queue_and_cv;
-        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">wait_while dereferences the guard and pass the protected data to the closure,</span>
-        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">when the condition is true, it releases the lock and sleep until another thread</span>
-        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">notify_all</span>
-        <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">queue</span> = cv
+        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">wait_while dereferences the guard and pass the protected data to the closure,
+</span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">when the condition is true, it releases the lock and sleep until another thread
+</span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">notify_all
+</span>        <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">queue</span> = cv
             .wait_while(queue_lock.lock().unwrap(), |queue| queue.is_empty())
             .unwrap();
         queue.pop_front().unwrap()
@@ -144,10 +144,10 @@ Not complete, only started taking notes since Lec 10 (2020).
         });
         handlers.push(handle);
     }
-    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">main is the only consumer of the queue,</span>
-    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">it wakes up when some thread notify_all, locks the queue, consume the message</span>
-    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">and release the lock until it is notified again</span>
-    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">_</span> <span style="color: #51afef;">in</span> 0..<span style="color: #ECBE7B;">NUM_THREADS</span> {
+    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">main is the only consumer of the queue,
+</span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">it wakes up when some thread notify_all, locks the queue, consume the message
+</span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">and release the lock until it is notified again
+</span>    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">_</span> <span style="color: #51afef;">in</span> 0..<span style="color: #ECBE7B;">NUM_THREADS</span> {
         <span style="color: #c678dd;">println!</span>(<span style="color: #98be65;">"</span><span style="color: #98be65; font-style: italic;">{}</span><span style="color: #98be65;">"</span>, sem.recv())
     }
 
@@ -155,7 +155,7 @@ Not complete, only started taking notes since Lec 10 (2020).
         handle.join().unwrap();
     }
 }
-</pre>
+</code></pre>
 </div>
 <ul class="org-ul">
 <li>Mutex-based channel is inefficient:
@@ -167,8 +167,8 @@ Not complete, only started taking notes since Lec 10 (2020).
 </ul>
 </div>
 </div>
-<div id="outline-container-org1b3e13f" class="outline-3">
-<h3 id="org1b3e13f"><span class="section-number-3">1.2.</span> Rust <a href="https://docs.rs/crossbeam/latest/crossbeam/channel/index.html">crossbeam</a> channel implementation</h3>
+<div id="outline-container-org4446911" class="outline-3">
+<h3 id="org4446911"><span class="section-number-3">1.2.</span> Rust <a href="https://docs.rs/crossbeam/latest/crossbeam/channel/index.html">crossbeam</a> channel implementation</h3>
 <div class="outline-text-3" id="text-1-2">
 <ul class="org-ul">
 <li>Minimal lock usage.</li>
@@ -176,14 +176,14 @@ Not complete, only started taking notes since Lec 10 (2020).
 </ul>
 
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #83898d;">/// Factor the number while receiving numbers from stdin</span>
-<span style="color: #51afef;">fn</span> <span style="color: #c678dd;">main</span>() {
+<pre class="src src-rust"><code><span style="color: #83898d;">/// Factor the number while receiving numbers from stdin
+</span><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">main</span>() {
     <span style="color: #51afef;">let</span> (sender, receiver) = <span style="color: #a9a1e1;">crossbeam_channel</span>::unbounded();
     <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">threads</span> = <span style="color: #ECBE7B;">Vec</span>::new();
     <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">_</span> <span style="color: #51afef;">in</span> 0..<span style="color: #a9a1e1;">num_cpus</span>::get() {
-        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">The channel maintains a reference counter for senders and for receivers</span>
-        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">when receiver.clone(), the receiver counter increments.</span>
-        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">receiver</span> = receiver.clone();
+        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">The channel maintains a reference counter for senders and for receivers
+</span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">when receiver.clone(), the receiver counter increments.
+</span>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">receiver</span> = receiver.clone();
         threads.push(<span style="color: #a9a1e1;">thread</span>::spawn(<span style="color: #51afef;">move</span> || {
             <span style="color: #51afef;">while</span> <span style="color: #51afef;">let</span> <span style="color: #ECBE7B;">Ok</span>(next_num) = receiver.recv() {
                 factor_number(next_num);
@@ -197,28 +197,28 @@ Not complete, only started taking notes since Lec 10 (2020).
         sender.send(num).expect(<span style="color: #98be65;">"Cannot send to channel when there is no receiver"</span>);
     }
 
-    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">decrement the sender counter, when no sender, the channel is closed</span>
-    drop(sender);
+    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">decrement the sender counter, when no sender, the channel is closed
+</span>    drop(sender);
 
     <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">thread</span> <span style="color: #51afef;">in</span> threads {
         thread.join().expect(<span style="color: #98be65;">"panic"</span>);
     }
 }
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-orga78e457" class="outline-2">
-<h2 id="orga78e457"><span class="section-number-2">2.</span> Networking systems</h2>
+<div id="outline-container-org0b59b58" class="outline-2">
+<h2 id="org0b59b58"><span class="section-number-2">2.</span> Networking systems</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-org07da297" class="outline-3">
-<h3 id="org07da297"><span class="section-number-3">2.1.</span> System</h3>
+<div id="outline-container-orgf7a5206" class="outline-3">
+<h3 id="orgf7a5206"><span class="section-number-3">2.1.</span> System</h3>
 <div class="outline-text-3" id="text-2-1">
 </div>
-<div id="outline-container-org6827dc5" class="outline-4">
-<h4 id="org6827dc5"><span class="section-number-4">2.1.1.</span> File system</h4>
+<div id="outline-container-orgb242635" class="outline-4">
+<h4 id="orgb242635"><span class="section-number-4">2.1.1.</span> File system</h4>
 <div class="outline-text-4" id="text-2-1-1">
 <ul class="org-ul">
 <li>Open file (OF) table: system-wide table, stores file position, access mode (read/write) and reference count.</li>
@@ -227,8 +227,8 @@ Not complete, only started taking notes since Lec 10 (2020).
 </ul>
 </div>
 </div>
-<div id="outline-container-org4d30174" class="outline-4">
-<h4 id="org4d30174"><span class="section-number-4">2.1.2.</span> Start a server</h4>
+<div id="outline-container-org6f0313e" class="outline-4">
+<h4 id="org6f0313e"><span class="section-number-4">2.1.2.</span> Start a server</h4>
 <div class="outline-text-4" id="text-2-1-2">
 <ul class="org-ul">
 <li>A process creates a socket file descriptor with a queue for connection requests.</li>
@@ -237,8 +237,8 @@ Not complete, only started taking notes since Lec 10 (2020).
 </ul>
 </div>
 </div>
-<div id="outline-container-org09d4a4b" class="outline-4">
-<h4 id="org09d4a4b"><span class="section-number-4">2.1.3.</span> Connect to a server (ignore networking details)</h4>
+<div id="outline-container-orgcb3cc5c" class="outline-4">
+<h4 id="orgcb3cc5c"><span class="section-number-4">2.1.3.</span> Connect to a server (ignore networking details)</h4>
 <div class="outline-text-4" id="text-2-1-3">
 <ul class="org-ul">
 <li>The client creates a socket and send the socket address in the SYN packet.</li>
@@ -247,8 +247,8 @@ Not complete, only started taking notes since Lec 10 (2020).
 </div>
 </div>
 </div>
-<div id="outline-container-orge4156d8" class="outline-3">
-<h3 id="orge4156d8"><span class="section-number-3">2.2.</span> Scalability and avilability</h3>
+<div id="outline-container-org74e2663" class="outline-3">
+<h3 id="org74e2663"><span class="section-number-3">2.2.</span> Scalability and avilability</h3>
 <div class="outline-text-3" id="text-2-2">
 <ul class="org-ul">
 <li>Internet traffic has grown faster than hardware has increased in power.</li>
@@ -258,19 +258,19 @@ Not complete, only started taking notes since Lec 10 (2020).
 <li><a href="https://blog.codinghorror.com/working-with-the-chaos-monkey/">Chaos engineering</a>: intentionally introduce failures on production, e.g., randomly terminates an entire datacenter or even a region.</li>
 </ul>
 </div>
-<div id="outline-container-orga346693" class="outline-4">
-<h4 id="orga346693"><span class="section-number-4">2.2.1.</span> Load balancers</h4>
+<div id="outline-container-orgb7fab48" class="outline-4">
+<h4 id="orgb7fab48"><span class="section-number-4">2.2.1.</span> Load balancers</h4>
 <div class="outline-text-4" id="text-2-2-1">
 <ul class="org-ul">
 <li>Relay client requests to one compute node; health check each compute node.</li>
-<li>Load balancing load balancers:
+<li>Load balancing load balancers: 
 <ul class="org-ul">
 <li>Round-robin DNS; DNS return multiple IPs for the same hostname.
 <ul class="org-ul">
 <li>Hard to consistently rotate IPs if the DNS responses are cached.</li>
 <li>DNS has no idea of IP health.</li>
 </ul></li>
-<li>Geographic routing: DNS servers respond with the load balancer IP closest to the client.
+<li>Geographic routing: DNS servers respond with the load balancer IP closest to the client. 
 <ul class="org-ul">
 <li>If the cloest data center is done, availability is still broken.</li>
 </ul></li>
@@ -280,8 +280,8 @@ Not complete, only started taking notes since Lec 10 (2020).
 </div>
 </div>
 </div>
-<div id="outline-container-org423b813" class="outline-3">
-<h3 id="org423b813"><span class="section-number-3">2.3.</span> Security</h3>
+<div id="outline-container-orgb4224ec" class="outline-3">
+<h3 id="orgb4224ec"><span class="section-number-3">2.3.</span> Security</h3>
 <div class="outline-text-3" id="text-2-3">
 <ul class="org-ul">
 <li>Authentication: who are you? Authorization: are you allowed?</li>
@@ -295,8 +295,8 @@ Not complete, only started taking notes since Lec 10 (2020).
 </div>
 </div>
 </div>
-<div id="outline-container-org3081613" class="outline-2">
-<h2 id="org3081613"><span class="section-number-2">3.</span> Event-driven programming</h2>
+<div id="outline-container-org51070e7" class="outline-2">
+<h2 id="org51070e7"><span class="section-number-2">3.</span> Event-driven programming</h2>
 <div class="outline-text-2" id="text-3">
 <ul class="org-ul">
 <li>Threads: a lightweight process; has own stack, CPU registers, status; managed by OS scheduler, e.g., swap on and off the core.
@@ -316,8 +316,8 @@ Not complete, only started taking notes since Lec 10 (2020).
 </ul></li>
 </ul>
 </div>
-<div id="outline-container-orgb6048c3" class="outline-3">
-<h3 id="orgb6048c3"><span class="section-number-3">3.1.</span> Rust future</h3>
+<div id="outline-container-orgf8cc244" class="outline-3">
+<h3 id="orgf8cc244"><span class="section-number-3">3.1.</span> Rust future</h3>
 <div class="outline-text-3" id="text-3-1">
 <ul class="org-ul">
 <li>Fututres are single eventual values produced by asynchronous computations.</li>
@@ -325,21 +325,21 @@ Not complete, only started taking notes since Lec 10 (2020).
 </ul>
 
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #83898d;">/// A simplified version of Future definition</span>
-<span style="color: #51afef;">trait</span> <span style="color: #ECBE7B;">Future</span> {
+<pre class="src src-rust"><code><span style="color: #83898d;">/// A simplified version of Future definition
+</span><span style="color: #51afef;">trait</span> <span style="color: #ECBE7B;">Future</span> {
 <span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">Output</span>;
-<span style="color: #5B6268;">// </span><span style="color: #5B6268;">the executor thread calls poll() to start running until it cannot progress</span>
-<span style="color: #5B6268;">// </span><span style="color: #5B6268;">cx includes a wake() function so that the future wakes up the executor when it can progress again</span>
-<span style="color: #5B6268;">// </span><span style="color: #5B6268;">when wake() is called, the executor uses cx to identify the future that can make new progress</span>
-<span style="color: #51afef;">fn</span> <span style="color: #c678dd;">poll</span>(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> <span style="color: #51afef;">self</span>, <span style="color: #dcaeea;">cx</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> <span style="color: #ECBE7B;">Context</span>) -&gt; <span style="color: #ECBE7B;">Poll</span>&lt;<span style="color: #ECBE7B;">Self</span>::<span style="color: #ECBE7B;">Output</span>&gt;;
+<span style="color: #5B6268;">// </span><span style="color: #5B6268;">the executor thread calls poll() to start running until it cannot progress
+</span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">cx includes a wake() function so that the future wakes up the executor when it can progress again
+</span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">when wake() is called, the executor uses cx to identify the future that can make new progress
+</span><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">poll</span>(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> <span style="color: #51afef;">self</span>, <span style="color: #dcaeea;">cx</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> <span style="color: #ECBE7B;">Context</span>) -&gt; <span style="color: #ECBE7B;">Poll</span>&lt;<span style="color: #ECBE7B;">Self</span>::<span style="color: #ECBE7B;">Output</span>&gt;;
 }
 
 <span style="color: #51afef;">enum</span> <span style="color: #ECBE7B;">Poll</span>&lt;<span style="color: #ECBE7B;">T</span>&gt; {
 <span style="color: #ECBE7B;">Ready</span>(<span style="color: #ECBE7B;">T</span>),
-<span style="color: #83898d;">/// Allow the single thread to work on other future</span>
-<span style="color: #ECBE7B;">Pending</span>,
+<span style="color: #83898d;">/// Allow the single thread to work on other future
+</span><span style="color: #ECBE7B;">Pending</span>,
 }
-</pre>
+</code></pre>
 </div>
 
 <ul class="org-ul">
@@ -347,58 +347,58 @@ Not complete, only started taking notes since Lec 10 (2020).
 </ul>
 
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #5B6268;">// </span><span style="color: #5B6268;">This is just an example to show combinator,</span>
-<span style="color: #5B6268;">// </span><span style="color: #5B6268;">it is not real code, as this is hard to maintain when complexity increases</span>
-<span style="color: #5B6268;">// </span><span style="color: #5B6268;">and shared data must be propogated through the chain even if they are not always used</span>
-<span style="color: #51afef;">fn</span> <span style="color: #c678dd;">addToInbox</span>(<span style="color: #dcaeea;">email_id</span>: <span style="color: #ECBE7B;">u64</span>, <span style="color: #dcaeea;">recipient_id</span>: <span style="color: #ECBE7B;">u64</span>) -&gt; <span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">Future</span>&lt;<span style="color: #ECBE7B;">Output</span> = <span style="color: #ECBE7B;">Result</span>&lt;(), <span style="color: #ECBE7B;">Error</span>&gt;&gt; {  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">return type is tedious</span>
-    loadMessage(email_id)
-        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">message is needed in get_recipient, but later future needs</span>
-        .and_then(|message| get_recipient(message, recipient_id))
+<pre class="src src-rust"><code><span style="color: #5B6268;">// </span><span style="color: #5B6268;">This is just an example to show combinator,
+</span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">it is not real code, as this is hard to maintain when complexity increases
+</span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">and shared data must be propogated through the chain even if they are not always used
+</span><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">addToInbox</span>(<span style="color: #dcaeea;">email_id</span>: <span style="color: #ECBE7B;">u64</span>, <span style="color: #dcaeea;">recipient_id</span>: <span style="color: #ECBE7B;">u64</span>) -&gt; <span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">Future</span>&lt;<span style="color: #ECBE7B;">Output</span> = <span style="color: #ECBE7B;">Result</span>&lt;(), <span style="color: #ECBE7B;">Error</span>&gt;&gt; {  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">return type is tedious
+</span>    loadMessage(email_id)
+        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">message is needed in get_recipient, but later future needs
+</span>        .and_then(|message| get_recipient(message, recipient_id)) 
         .map(|(message, recipient)| recipient.verifyHasSpace(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>message))
         .and_then(|(message, recipient)| recipient.addToInbox(message))
 }
-</pre>
+</code></pre>
 </div>
 
 <ul class="org-ul">
 <li>Can write futures that depend on multiple concurrently-executing futures.</li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">let</span> <span style="color: #dcaeea;">cook_meal_future</span> = <span style="color: #a9a1e1;">futures</span>::<span style="color: #a9a1e1;">future</span>::join(
+<pre class="src src-rust"><code><span style="color: #51afef;">let</span> <span style="color: #dcaeea;">cook_meal_future</span> = <span style="color: #a9a1e1;">futures</span>::<span style="color: #a9a1e1;">future</span>::join(
     <span style="color: #51afef; font-weight: bold;">vec!</span>[
-        <span style="color: #ECBE7B;">CookMeatFuture</span>::new(),
-        <span style="color: #ECBE7B;">CookMeatFuture</span>::new(),
-        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">future may return Pending after complete 2 futures,</span>
-        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">the next time when the executor calls poll(), the state is restored</span>
-        <span style="color: #ECBE7B;">CookSoupFuture</span>::new(),
+        <span style="color: #ECBE7B;">CookMeatFuture</span>::new(), 
+        <span style="color: #ECBE7B;">CookMeatFuture</span>::new(), 
+        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">future may return Pending after complete 2 futures,
+</span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">the next time when the executor calls poll(), the state is restored
+</span>        <span style="color: #ECBE7B;">CookSoupFuture</span>::new(), 
         <span style="color: #ECBE7B;">BakeBreadFuture</span>::new()
     ]
 );
-</pre>
+</code></pre>
 </div>
 
 <ul class="org-ul">
 <li>Syntax suger: <code>async</code> and <code>await</code>.</li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #5B6268;">// </span><span style="color: #5B6268;">An async function is a function that returns future</span>
-<span style="color: #5B6268;">// </span><span style="color: #5B6268;">the compiler transform the code into Future with poll()</span>
-<span style="color: #51afef;">async</span> <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">addToInbox</span>(<span style="color: #dcaeea;">email_id</span>: <span style="color: #ECBE7B;">u64</span>, <span style="color: #dcaeea;">recipient_id</span>: <span style="color: #ECBE7B;">u64</span>) -&gt; <span style="color: #ECBE7B;">Result</span>&lt;(), <span style="color: #ECBE7B;">Error</span>&gt; {
-    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">.await waits for a future and gets its value</span>
-    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">message</span> = loadMessage(email_id).<span style="color: #51afef;">await</span><span style="color: #c678dd; font-weight: bold;">?</span>;
+<pre class="src src-rust"><code><span style="color: #5B6268;">// </span><span style="color: #5B6268;">An async function is a function that returns future
+</span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">the compiler transform the code into Future with poll()
+</span><span style="color: #51afef;">async</span> <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">addToInbox</span>(<span style="color: #dcaeea;">email_id</span>: <span style="color: #ECBE7B;">u64</span>, <span style="color: #dcaeea;">recipient_id</span>: <span style="color: #ECBE7B;">u64</span>) -&gt; <span style="color: #ECBE7B;">Result</span>&lt;(), <span style="color: #ECBE7B;">Error</span>&gt; {
+    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">.await waits for a future and gets its value
+</span>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">message</span> = loadMessage(email_id).<span style="color: #51afef;">await</span><span style="color: #c678dd; font-weight: bold;">?</span>; 
     <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">recipient</span> = get_recipient(recipient_id).<span style="color: #51afef;">await</span><span style="color: #c678dd; font-weight: bold;">?</span>;
-    recipient.verifyHasSpace(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>message)<span style="color: #c678dd; font-weight: bold;">?</span>;  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">this is a normal function</span>
-    recipient.addToInbox(message).<span style="color: #51afef;">await</span>
+    recipient.verifyHasSpace(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>message)<span style="color: #c678dd; font-weight: bold;">?</span>;  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">this is a normal function
+</span>    recipient.addToInbox(message).<span style="color: #51afef;">await</span>
 }
-</pre>
+</code></pre>
 </div>
 
 <ul class="org-ul">
 <li>An async function does not do anything when running it, its purpose is to produce a future that does the stuff written in the function.</li>
 </ul>
 </div>
-<div id="outline-container-org9fb7399" class="outline-4">
-<h4 id="org9fb7399"><span class="section-number-4">3.1.1.</span> Executor</h4>
+<div id="outline-container-org8f2e5be" class="outline-4">
+<h4 id="org8f2e5be"><span class="section-number-4">3.1.1.</span> Executor</h4>
 <div class="outline-text-4" id="text-3-1-1">
 <ul class="org-ul">
 <li>An executor loops over futures that can currently make progress and call <code>poll</code> on them; or go to sleep until some future calls <code>wake</code>.</li>
@@ -413,37 +413,37 @@ Not complete, only started taking notes since Lec 10 (2020).
 </ul>
 </div>
 </div>
-<div id="outline-container-org7fe885f" class="outline-4">
-<h4 id="org7fe885f"><span class="section-number-4">3.1.2.</span> Tokio</h4>
+<div id="outline-container-org36a0170" class="outline-4">
+<h4 id="org36a0170"><span class="section-number-4">3.1.2.</span> Tokio</h4>
 <div class="outline-text-4" id="text-3-1-2">
 <ul class="org-ul">
 <li>Convert blocking functions into async versions.</li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">use</span> <span style="color: #a9a1e1;">tokio</span>::<span style="color: #a9a1e1;">io</span>::{<span style="color: #ECBE7B;">AsyncReadExt</span>, <span style="color: #ECBE7B;">AsyncWriteExt</span>};
-<span style="color: #51afef;">use</span> <span style="color: #a9a1e1;">tokio</span>::<span style="color: #a9a1e1;">net</span>::<span style="color: #ECBE7B;">TcpListener</span>;  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">should not block in async code</span>
-
-<span style="color: #5B6268;">// </span><span style="color: #5B6268;">futures do not do anything until an executor executes them</span>
-<span style="color: #5B6268;">// </span><span style="color: #5B6268;">the macro generates a sync main which creates a runtime executor </span>
-<span style="color: #5B6268;">// </span><span style="color: #5B6268;">and submits the returned future to the executor</span>
-<span style="color: #51afef; font-weight: bold;">#[tokio::main]</span>
+<pre class="src src-rust"><code><span style="color: #51afef;">use</span> <span style="color: #a9a1e1;">tokio</span>::<span style="color: #a9a1e1;">io</span>::{<span style="color: #ECBE7B;">AsyncReadExt</span>, <span style="color: #ECBE7B;">AsyncWriteExt</span>};
+<span style="color: #51afef;">use</span> <span style="color: #a9a1e1;">tokio</span>::<span style="color: #a9a1e1;">net</span>::<span style="color: #ECBE7B;">TcpListener</span>;  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">should not block in async code
+</span>
+<span style="color: #5B6268;">// </span><span style="color: #5B6268;">futures do not do anything until an executor executes them
+</span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">the macro generates a sync main which creates a runtime executor 
+</span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">and submits the returned future to the executor
+</span><span style="color: #51afef; font-weight: bold;">#[tokio::main]</span>
 <span style="color: #51afef;">async</span> <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">main</span>() {
 <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">listener</span> = <span style="color: #ECBE7B;">TcpListener</span>::bind(<span style="color: #98be65;">"127.0.0.1:8080"</span>).<span style="color: #51afef;">await</span>.unwrap();
 <span style="color: #51afef;">loop</span> {
     <span style="color: #51afef;">let</span> (<span style="color: #51afef;">mut</span> socket, _) = listener.accept().<span style="color: #51afef;">await</span>.unwrap();
-    <span style="color: #a9a1e1;">tokio</span>::spawn(<span style="color: #51afef;">async</span> <span style="color: #51afef;">move</span> {  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">an async block</span>
-        <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">buf</span> = [0; 1024];
+    <span style="color: #a9a1e1;">tokio</span>::spawn(<span style="color: #51afef;">async</span> <span style="color: #51afef;">move</span> {  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">an async block
+</span>        <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">buf</span> = [0; 1024];
         <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">n</span> = socket.read(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> buf).<span style="color: #51afef;">await</span>.unwrap();
         socket.write_all(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>buf[0..n]).<span style="color: #51afef;">await</span>.unwrap();
     });
 }
 }
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org6c2af8e" class="outline-4">
-<h4 id="org6c2af8e"><span class="section-number-4">3.1.3.</span> Compilation</h4>
+<div id="outline-container-orgbe0f757" class="outline-4">
+<h4 id="orgbe0f757"><span class="section-number-4">3.1.3.</span> Compilation</h4>
 <div class="outline-text-4" id="text-3-1-3">
 <ul class="org-ul">
 <li>Normal (synchronous) code stores variables on the stack.
@@ -455,14 +455,14 @@ Not complete, only started taking notes since Lec 10 (2020).
 <li>The compiler transforms the async function into a state enum that implements <code>Future</code> and an implementation of <code>poll()</code>.</li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-rust"><span style="color: #51afef;">enum</span> <span style="color: #ECBE7B;">AddToInboxState</span> {
+<pre class="src src-rust"><code><span style="color: #51afef;">enum</span> <span style="color: #ECBE7B;">AddToInboxState</span> {
     <span style="color: #ECBE7B;">NotYetStarted</span> {
         <span style="color: #dcaeea;">email_id</span>: <span style="color: #ECBE7B;">u64</span>,
         <span style="color: #dcaeea;">recipient_id</span>: <span style="color: #ECBE7B;">u64</span>,
     },
     <span style="color: #ECBE7B;">WaitingLoadMessage</span> {
-        <span style="color: #dcaeea;">recipient_id</span>: <span style="color: #ECBE7B;">u64</span>, <span style="color: #5B6268;">// </span><span style="color: #5B6268;">the data is to be used in the next state</span>
-        <span style="color: #dcaeea;">state</span>: <span style="color: #ECBE7B;">LoadMessageFuture</span>,
+        <span style="color: #dcaeea;">recipient_id</span>: <span style="color: #ECBE7B;">u64</span>, <span style="color: #5B6268;">// </span><span style="color: #5B6268;">the data is to be used in the next state
+</span>        <span style="color: #dcaeea;">state</span>: <span style="color: #ECBE7B;">LoadMessageFuture</span>,
     },
     <span style="color: #ECBE7B;">WaitingGetRecipient</span> {
         <span style="color: #dcaeea;">message</span>: <span style="color: #ECBE7B;">Message</span>,
@@ -476,8 +476,8 @@ Not complete, only started taking notes since Lec 10 (2020).
     },
 }
 
-<span style="color: #5B6268;">// </span><span style="color: #5B6268;">this is only concept code, not real implementation</span>
-<span style="color: #51afef;">fn</span> <span style="color: #c678dd;">poll</span>() {
+<span style="color: #5B6268;">// </span><span style="color: #5B6268;">this is only concept code, not real implementation
+</span><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">poll</span>() {
     <span style="color: #51afef;">match</span> <span style="color: #51afef;">self</span>.state {
         <span style="color: #ECBE7B;">NotYetStarted</span>(email_id, recipient_id) =&gt; {
             <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">next_future</span> = load_message(email_id);
@@ -490,8 +490,8 @@ Not complete, only started taking notes since Lec 10 (2020).
             <span style="color: #51afef;">match</span> state.poll() {
                 <span style="color: #ECBE7B;">Ready</span>(message) =&gt; {
                     <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">next_future</span> = get_recipient(recipient_id);
-                    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">switch to WaitingGetRecipient state</span>
-                }
+                    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">switch to WaitingGetRecipient state
+</span>                }
                 <span style="color: #ECBE7B;">Pending</span> =&gt; <span style="color: #51afef;">return</span> <span style="color: #ECBE7B;">Pending</span>,
             }
         }
@@ -500,14 +500,14 @@ Not complete, only started taking notes since Lec 10 (2020).
                 <span style="color: #ECBE7B;">Ready</span>(recipient) =&gt; {
                     recipient.verifyHasSpace(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>message)<span style="color: #c678dd; font-weight: bold;">?</span>;
                     <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">next_future</span> = recipient.addToInbox(message);
-                    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">switch to WaitingAddToInbox state</span>
-                }
+                    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">switch to WaitingAddToInbox state
+</span>                }
                 <span style="color: #ECBE7B;">Pending</span> =&gt; <span style="color: #51afef;">return</span> <span style="color: #ECBE7B;">Pending</span>,
             }
         }
     }
 }
-</pre>
+</code></pre>
 </div>
 
 <ul class="org-ul">
@@ -522,16 +522,16 @@ Not complete, only started taking notes since Lec 10 (2020).
 </div>
 </div>
 </div>
-<div class="taglist"><a href="https://chenyo.me/tags.html">Tags</a>: <a href="https://chenyo.me/tag-study.html">study</a> <a href="https://chenyo.me/tag-rust.html">rust</a> <a href="https://chenyo.me/tag-stanford.html">stanford</a> </div></div>
+<div class="taglist"><a href="https://chenyo.me/tags.html"><span class="tag-label">Tags</span></a><span class="tag-separator">: </span><span class="taglist__tags"><a href="https://chenyo.me/tag-study.html" class="tag" data-tag="study" data-index="0">study</a> <a href="https://chenyo.me/tag-rust.html" class="tag" data-tag="rust" data-index="1">rust</a> <a href="https://chenyo.me/tag-stanford.html" class="tag" data-tag="stanford" data-index="2">stanford</a> </span></div></div>
 <div id="postamble" class="status"><div id="search-results"></div>
       <footer>
-        <div class="footer-content">
-        <div class="footer-left">
         <p>© 2025 chenyo. Some rights reserved.</p>
-        <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">
-        <img alt="Creative Commons License" style="border-width: 0"
-        src="https://i.creativecommons.org/l/by-nc/4.0/88x31.png"/>
-        </a>
+        <div class="social-links">
+          <a href="https://t.me/feihuadawangjiushiwo" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-telegram"></i>
+          </a>
+          <a href="https://github.com/chenyo-17" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github"></i>
       </a>
       </div>
       <script src="assets/toggle.js"></script>

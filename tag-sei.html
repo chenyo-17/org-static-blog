@@ -41,33 +41,33 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgd580020">1. Blockchain fundamentals</a>
+<li><a href="#org39c022f">1. Blockchain fundamentals</a>
 <ul>
-<li><a href="#org9a1bc99">1.1. Mainnet and Testnet</a></li>
-<li><a href="#orgc9b339e">1.2. Mainnet Alpha and Beta</a></li>
-<li><a href="#org9110ee1">1.3. Layer 1 and Layer 2</a></li>
-<li><a href="#org79e5c59">1.4. Rollups</a></li>
-<li><a href="#org8bde153">1.5. State channels</a></li>
-<li><a href="#orgb40a11e">1.6. Sidechains</a></li>
-<li><a href="#orge98c242">1.7. Ethereum and EVM</a></li>
-<li><a href="#orgdb58b0a">1.8. IAVL tree</a></li>
-<li><a href="#orgf1a73f6">1.9. CosmWasm contract</a></li>
-<li><a href="#org49c25da">1.10. Cosmos Ecosystem</a></li>
-<li><a href="#orgc830363">1.11. Blockchain layers</a></li>
-<li><a href="#orga9473ea">1.12. Optimistic parallelization</a></li>
-<li><a href="#org39a925e">1.13. Integrated and Modular blockchain</a></li>
-<li><a href="#org567c6e7">1.14. EVM Execution and storage layer</a></li>
-<li><a href="#org22b2962">1.15. Block time and finalize time</a></li>
-<li><a href="#org2ed880f">1.16. Blockchain audit</a></li>
+<li><a href="#orgba96aae">1.1. Mainnet and Testnet</a></li>
+<li><a href="#org4ca33e3">1.2. Mainnet Alpha and Beta</a></li>
+<li><a href="#orgd9932bf">1.3. Layer 1 and Layer 2</a></li>
+<li><a href="#org082ddd3">1.4. Rollups</a></li>
+<li><a href="#org59b60ca">1.5. State channels</a></li>
+<li><a href="#orgc882cac">1.6. Sidechains</a></li>
+<li><a href="#orgba6ab99">1.7. Ethereum and EVM</a></li>
+<li><a href="#org8105fc9">1.8. IAVL tree</a></li>
+<li><a href="#orge809562">1.9. CosmWasm contract</a></li>
+<li><a href="#orgc10cf16">1.10. Cosmos Ecosystem</a></li>
+<li><a href="#orgbc52203">1.11. Blockchain layers</a></li>
+<li><a href="#orgab30ac8">1.12. Optimistic parallelization</a></li>
+<li><a href="#orgb0693d2">1.13. Integrated and Modular blockchain</a></li>
+<li><a href="#orgae73e8c">1.14. EVM Execution and storage layer</a></li>
+<li><a href="#org383ed76">1.15. Block time and finalize time</a></li>
+<li><a href="#orgee6204b">1.16. Blockchain audit</a></li>
 </ul>
 </li>
-<li><a href="#org2e7fdd4">2. What is Sei</a></li>
-<li><a href="#orgaab69e4">3. What is Sei v2</a>
+<li><a href="#orgaa915b6">2. What is Sei</a></li>
+<li><a href="#org4da8fb3">3. What is Sei v2</a>
 <ul>
-<li><a href="#org22028d3">3.1. Backwards compatibility</a></li>
-<li><a href="#org61c8205">3.2. Optimistic parallelization</a></li>
-<li><a href="#orgdf127ef">3.3. SeiDB</a></li>
-<li><a href="#org3eccb8a">3.4. Interoperability</a></li>
+<li><a href="#org59ac35a">3.1. Backwards compatibility</a></li>
+<li><a href="#orge83fe41">3.2. Optimistic parallelization</a></li>
+<li><a href="#org6b4ddc7">3.3. SeiDB</a></li>
+<li><a href="#orgb9afaed">3.4. Interoperability</a></li>
 </ul>
 </li>
 </ul>
@@ -76,12 +76,12 @@
 <p>
 This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parallelized-evm/">Sei-v2-blog</a> as well as some terminology explained by <a href="https://chatgpt.com/g/g-TJq7kBEsX-evm-gpt">EVM GPT</a>.
 </p>
-<div id="outline-container-orgd580020" class="outline-2">
-<h2 id="orgd580020"><span class="section-number-2">1.</span> Blockchain fundamentals</h2>
+<div id="outline-container-org39c022f" class="outline-2">
+<h2 id="org39c022f"><span class="section-number-2">1.</span> Blockchain fundamentals</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org9a1bc99" class="outline-3">
-<h3 id="org9a1bc99"><span class="section-number-3">1.1.</span> Mainnet and Testnet</h3>
+<div id="outline-container-orgba96aae" class="outline-3">
+<h3 id="orgba96aae"><span class="section-number-3">1.1.</span> Mainnet and Testnet</h3>
 <div class="outline-text-3" id="text-1-1">
 <ul class="org-ul">
 <li>Mainnet: real transactions occur and have real-world value; any operation is final and irreversible.</li>
@@ -89,8 +89,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc9b339e" class="outline-3">
-<h3 id="orgc9b339e"><span class="section-number-3">1.2.</span> Mainnet Alpha and Beta</h3>
+<div id="outline-container-org4ca33e3" class="outline-3">
+<h3 id="org4ca33e3"><span class="section-number-3">1.2.</span> Mainnet Alpha and Beta</h3>
 <div class="outline-text-3" id="text-1-2">
 <ul class="org-ul">
 <li>Alpha: test core functionalities and gather initial feedback in live environment.</li>
@@ -98,8 +98,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </ul>
 </div>
 </div>
-<div id="outline-container-org9110ee1" class="outline-3">
-<h3 id="org9110ee1"><span class="section-number-3">1.3.</span> Layer 1 and Layer 2</h3>
+<div id="outline-container-orgd9932bf" class="outline-3">
+<h3 id="orgd9932bf"><span class="section-number-3">1.3.</span> Layer 1 and Layer 2</h3>
 <div class="outline-text-3" id="text-1-3">
 <ul class="org-ul">
 <li>L1: the main network where all transactions are processed and the primary chain is maintained.</li>
@@ -107,8 +107,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </ul>
 </div>
 </div>
-<div id="outline-container-org79e5c59" class="outline-3">
-<h3 id="org79e5c59"><span class="section-number-3">1.4.</span> Rollups</h3>
+<div id="outline-container-org082ddd3" class="outline-3">
+<h3 id="org082ddd3"><span class="section-number-3">1.4.</span> Rollups</h3>
 <div class="outline-text-3" id="text-1-4">
 <ul class="org-ul">
 <li>Processes transactions off-chain and periodically submits a summary (rollup) to L1.</li>
@@ -123,8 +123,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </ul>
 </div>
 </div>
-<div id="outline-container-org8bde153" class="outline-3">
-<h3 id="org8bde153"><span class="section-number-3">1.5.</span> State channels</h3>
+<div id="outline-container-org59b60ca" class="outline-3">
+<h3 id="org59b60ca"><span class="section-number-3">1.5.</span> State channels</h3>
 <div class="outline-text-3" id="text-1-5">
 <ul class="org-ul">
 <li>allow participants to conduct numerous off-chain transactions, with only the final state recorded on the L1.</li>
@@ -132,8 +132,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </ul>
 </div>
 </div>
-<div id="outline-container-orgb40a11e" class="outline-3">
-<h3 id="orgb40a11e"><span class="section-number-3">1.6.</span> Sidechains</h3>
+<div id="outline-container-orgc882cac" class="outline-3">
+<h3 id="orgc882cac"><span class="section-number-3">1.6.</span> Sidechains</h3>
 <div class="outline-text-3" id="text-1-6">
 <ul class="org-ul">
 <li>Independent blockchains running parallel to the main chain, with own consensus and security.</li>
@@ -141,8 +141,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </ul>
 </div>
 </div>
-<div id="outline-container-orge98c242" class="outline-3">
-<h3 id="orge98c242"><span class="section-number-3">1.7.</span> Ethereum and EVM</h3>
+<div id="outline-container-orgba6ab99" class="outline-3">
+<h3 id="orgba6ab99"><span class="section-number-3">1.7.</span> Ethereum and EVM</h3>
 <div class="outline-text-3" id="text-1-7">
 <ul class="org-ul">
 <li>Ethereum: a blockchain ecosystem, includes the blockchain, consensus mechanism, smart contracts, native cryptocurrency.</li>
@@ -150,8 +150,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </ul>
 </div>
 </div>
-<div id="outline-container-orgdb58b0a" class="outline-3">
-<h3 id="orgdb58b0a"><span class="section-number-3">1.8.</span> IAVL tree</h3>
+<div id="outline-container-org8105fc9" class="outline-3">
+<h3 id="org8105fc9"><span class="section-number-3">1.8.</span> IAVL tree</h3>
 <div class="outline-text-3" id="text-1-8">
 <ul class="org-ul">
 <li>AVL tree: self-balancing binary tree where the difference in heights between left and right subtrees of anynode is at most one.</li>
@@ -159,8 +159,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </ul>
 </div>
 </div>
-<div id="outline-container-orgf1a73f6" class="outline-3">
-<h3 id="orgf1a73f6"><span class="section-number-3">1.9.</span> CosmWasm contract</h3>
+<div id="outline-container-orge809562" class="outline-3">
+<h3 id="orge809562"><span class="section-number-3">1.9.</span> CosmWasm contract</h3>
 <div class="outline-text-3" id="text-1-9">
 <ul class="org-ul">
 <li>Allows developers to write fast and portable smart contracts in WebAssembly.</li>
@@ -168,8 +168,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </ul>
 </div>
 </div>
-<div id="outline-container-org49c25da" class="outline-3">
-<h3 id="org49c25da"><span class="section-number-3">1.10.</span> Cosmos Ecosystem</h3>
+<div id="outline-container-orgc10cf16" class="outline-3">
+<h3 id="orgc10cf16"><span class="section-number-3">1.10.</span> Cosmos Ecosystem</h3>
 <div class="outline-text-3" id="text-1-10">
 <ul class="org-ul">
 <li>A network of independent, interoperable blockchains designed to create an Internet of blockchain.</li>
@@ -179,8 +179,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc830363" class="outline-3">
-<h3 id="orgc830363"><span class="section-number-3">1.11.</span> Blockchain layers</h3>
+<div id="outline-container-orgbc52203" class="outline-3">
+<h3 id="orgbc52203"><span class="section-number-3">1.11.</span> Blockchain layers</h3>
 <div class="outline-text-3" id="text-1-11">
 <ul class="org-ul">
 <li>Infrastructure layer: the physical devices that support the network; and the underlying communication protocols for data transfer between nodes.</li>
@@ -193,8 +193,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </ul>
 </div>
 </div>
-<div id="outline-container-orga9473ea" class="outline-3">
-<h3 id="orga9473ea"><span class="section-number-3">1.12.</span> Optimistic parallelization</h3>
+<div id="outline-container-orgab30ac8" class="outline-3">
+<h3 id="orgab30ac8"><span class="section-number-3">1.12.</span> Optimistic parallelization</h3>
 <div class="outline-text-3" id="text-1-12">
 <ul class="org-ul">
 <li>Multiple transactions are processed in parallel under the assumption that they will conflict with each other; necessary corrections are made afterwards if conflicts are detected.</li>
@@ -202,8 +202,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </ul>
 </div>
 </div>
-<div id="outline-container-org39a925e" class="outline-3">
-<h3 id="org39a925e"><span class="section-number-3">1.13.</span> Integrated and Modular blockchain</h3>
+<div id="outline-container-orgb0693d2" class="outline-3">
+<h3 id="orgb0693d2"><span class="section-number-3">1.13.</span> Integrated and Modular blockchain</h3>
 <div class="outline-text-3" id="text-1-13">
 <ul class="org-ul">
 <li>Integrated: all components, e.g., execution layer, consensus mechanism, networking are tightly coupled; faster internal communication but lower flexibility and scalability.</li>
@@ -211,8 +211,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </ul>
 </div>
 </div>
-<div id="outline-container-org567c6e7" class="outline-3">
-<h3 id="org567c6e7"><span class="section-number-3">1.14.</span> EVM Execution and storage layer</h3>
+<div id="outline-container-orgae73e8c" class="outline-3">
+<h3 id="orgae73e8c"><span class="section-number-3">1.14.</span> EVM Execution and storage layer</h3>
 <div class="outline-text-3" id="text-1-14">
 <ul class="org-ul">
 <li>Execution: responsible for running smart contracts and processing transactions.</li>
@@ -220,8 +220,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </ul>
 </div>
 </div>
-<div id="outline-container-org22b2962" class="outline-3">
-<h3 id="org22b2962"><span class="section-number-3">1.15.</span> Block time and finalize time</h3>
+<div id="outline-container-org383ed76" class="outline-3">
+<h3 id="org383ed76"><span class="section-number-3">1.15.</span> Block time and finalize time</h3>
 <div class="outline-text-3" id="text-1-15">
 <ul class="org-ul">
 <li>Block: the average time for a new block to be added.</li>
@@ -230,8 +230,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </ul>
 </div>
 </div>
-<div id="outline-container-org2ed880f" class="outline-3">
-<h3 id="org2ed880f"><span class="section-number-3">1.16.</span> Blockchain audit</h3>
+<div id="outline-container-orgee6204b" class="outline-3">
+<h3 id="orgee6204b"><span class="section-number-3">1.16.</span> Blockchain audit</h3>
 <div class="outline-text-3" id="text-1-16">
 <ul class="org-ul">
 <li>A review of a blockchain to ensures its security and functionality.</li>
@@ -239,8 +239,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </div>
 </div>
 </div>
-<div id="outline-container-org2e7fdd4" class="outline-2">
-<h2 id="org2e7fdd4"><span class="section-number-2">2.</span> What is Sei</h2>
+<div id="outline-container-orgaa915b6" class="outline-2">
+<h2 id="orgaa915b6"><span class="section-number-2">2.</span> What is Sei</h2>
 <div class="outline-text-2" id="text-2">
 <ul class="org-ul">
 <li>On mainnet beta since August 2023.</li>
@@ -250,8 +250,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </ul>
 </div>
 </div>
-<div id="outline-container-orgaab69e4" class="outline-2">
-<h2 id="orgaab69e4"><span class="section-number-2">3.</span> What is Sei v2</h2>
+<div id="outline-container-org4da8fb3" class="outline-2">
+<h2 id="org4da8fb3"><span class="section-number-2">3.</span> What is Sei v2</h2>
 <div class="outline-text-2" id="text-3">
 <ul class="org-ul">
 <li>The first fully parallelized EVM.</li>
@@ -263,8 +263,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 <li>Once audits are complete, the upgrade is released in a public testnet in Q1 2024, and deployed to mainnet in H1 2024.</li>
 </ul>
 </div>
-<div id="outline-container-org22028d3" class="outline-3">
-<h3 id="org22028d3"><span class="section-number-3">3.1.</span> Backwards compatibility</h3>
+<div id="outline-container-org59ac35a" class="outline-3">
+<h3 id="org59ac35a"><span class="section-number-3">3.1.</span> Backwards compatibility</h3>
 <div class="outline-text-3" id="text-3-1">
 <ul class="org-ul">
 <li>Ethereum contracts can be seamlessly deployed on Sei v2 with no code changes.</li>
@@ -273,8 +273,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </ul>
 </div>
 </div>
-<div id="outline-container-org61c8205" class="outline-3">
-<h3 id="org61c8205"><span class="section-number-3">3.2.</span> Optimistic parallelization</h3>
+<div id="outline-container-orge83fe41" class="outline-3">
+<h3 id="orge83fe41"><span class="section-number-3">3.2.</span> Optimistic parallelization</h3>
 <div class="outline-text-3" id="text-3-2">
 <ul class="org-ul">
 <li>Sei requires smart contract developers to optionally define the state that smart contracts are using, Sei v2 removes this need.</li>
@@ -285,8 +285,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </ul>
 </div>
 </div>
-<div id="outline-container-orgdf127ef" class="outline-3">
-<h3 id="orgdf127ef"><span class="section-number-3">3.3.</span> SeiDB</h3>
+<div id="outline-container-org6b4ddc7" class="outline-3">
+<h3 id="org6b4ddc7"><span class="section-number-3">3.3.</span> SeiDB</h3>
 <div class="outline-text-3" id="text-3-3">
 <ul class="org-ul">
 <li>Sei uses a vanilla database layer composed of an IAVL tree, which is less efficient in terms of storage and latency.</li>
@@ -299,8 +299,8 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </ul>
 </div>
 </div>
-<div id="outline-container-org3eccb8a" class="outline-3">
-<h3 id="org3eccb8a"><span class="section-number-3">3.4.</span> Interoperability</h3>
+<div id="outline-container-orgb9afaed" class="outline-3">
+<h3 id="orgb9afaed"><span class="section-number-3">3.4.</span> Interoperability</h3>
 <div class="outline-text-3" id="text-3-4">
 <ul class="org-ul">
 <li>Sei v2 processes different transactions, e.g., Cosmwasm, EVM in a uniformed way, and then forwards them to different storage sections.</li>
@@ -308,19 +308,19 @@ This is a personal note for <a href="https://blog.sei.io/sei-v2-the-first-parall
 </div>
 </div>
 </div>
-<div class="taglist"><a href="https://chenyo.me/tags.html">Tags</a>: <a href="https://chenyo.me/tag-evm.html">evm</a> <a href="https://chenyo.me/tag-parallel-evm.html">parallel-evm</a> <a href="https://chenyo.me/tag-sei.html">sei</a> </div><div id="archive">
+<div class="taglist"><a href="https://chenyo.me/tags.html"><span class="tag-label">Tags</span></a><span class="tag-separator">: </span><span class="taglist__tags"><a href="https://chenyo.me/tag-evm.html" class="tag" data-tag="evm" data-index="0">evm</a> <a href="https://chenyo.me/tag-parallel-evm.html" class="tag" data-tag="parallel-evm" data-index="1">parallel-evm</a> <a href="https://chenyo.me/tag-sei.html" class="tag" data-tag="sei" data-index="2">sei</a> </span></div><div id="archive">
 <a href="https://chenyo.me/archive.html">Other posts</a>
 </div>
 </div>
 <div id="postamble" class="status"><div id="search-results"></div>
       <footer>
-        <div class="footer-content">
-        <div class="footer-left">
-        <p>© 2026 chenyo. Some rights reserved.</p>
-        <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">
-        <img alt="Creative Commons License" style="border-width: 0"
-        src="https://i.creativecommons.org/l/by-nc/4.0/88x31.png"/>
-        </a>
+        <p>© 2025 chenyo. Some rights reserved.</p>
+        <div class="social-links">
+          <a href="https://t.me/feihuadawangjiushiwo" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-telegram"></i>
+          </a>
+          <a href="https://github.com/chenyo-17" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github"></i>
       </a>
       </div>
       <script src="assets/toggle.js"></script>

@@ -40,29 +40,29 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org96df500">1. Blockchain fundamentals</a>
+<li><a href="#orge3f4d05">1. Blockchain fundamentals</a>
 <ul>
-<li><a href="#orgdc45558">1.1. RLP (Recursive Length Prefix)</a></li>
-<li><a href="#org48d9faf">1.2. Merkle tree</a>
+<li><a href="#org83a41b1">1.1. RLP (Recursive Length Prefix)</a></li>
+<li><a href="#orgf4ecd79">1.2. Merkle tree</a>
 <ul>
-<li><a href="#org0a936db">1.2.1. Complexity for \(N\) items.</a></li>
+<li><a href="#orgb52e381">1.2.1. Complexity for \(N\) items.</a></li>
 </ul>
 </li>
-<li><a href="#org4f18754">1.3. Patricia tree</a></li>
-<li><a href="#orgcb1f482">1.4. Merkle Patricia Tree (MPT)</a>
+<li><a href="#orgfe6f979">1.3. Patricia tree</a></li>
+<li><a href="#org33a31f9">1.4. Merkle Patricia Tree (MPT)</a>
 <ul>
-<li><a href="#org6678635">1.4.1. Prefix byte</a></li>
-<li><a href="#org16b7883">1.4.2. Complexity for \(N\) items and key length \(K\)</a></li>
+<li><a href="#orgf373982">1.4.1. Prefix byte</a></li>
+<li><a href="#org69b5b43">1.4.2. Complexity for \(N\) items and key length \(K\)</a></li>
 </ul>
 </li>
-<li><a href="#org919c8bd">1.5. Rollup state tree</a></li>
-<li><a href="#orga5579af">1.6. PoI for Verkle tree (see MegaETH post for details)</a></li>
-<li><a href="#orga757831">1.7. Polynomial/KZG commitment</a></li>
+<li><a href="#org558b072">1.5. Rollup state tree</a></li>
+<li><a href="#org1832cdf">1.6. PoI for Verkle tree (see MegaETH post for details)</a></li>
+<li><a href="#org4f2d538">1.7. Polynomial/KZG commitment</a></li>
 </ul>
 </li>
-<li><a href="#orgbddde28">2. Ethereum MPT data structure</a></li>
-<li><a href="#org9d30c50">3. Ethereum MPT Functionality</a></li>
-<li><a href="#orga8bf675">4. Proof of inclusion</a></li>
+<li><a href="#org666c68c">2. Ethereum MPT data structure</a></li>
+<li><a href="#org6d35814">3. Ethereum MPT Functionality</a></li>
+<li><a href="#org5f9cc9e">4. Proof of inclusion</a></li>
 </ul>
 </div>
 </nav>
@@ -74,12 +74,12 @@ This is a personal note of Ethereum Merkle Patricia Trie (MPT), resources are fr
 <li><a href="https://www.youtube.com/watch?v=Qn6sFmo8xGo">Blockchain trees Youtube (2022)</a></li>
 <li><a href="https://claude.ai/chat/a3ee5b1f-4d83-46c1-b681-d2d7b170c7e1">Claude.ai</a></li>
 </ul>
-<div id="outline-container-org96df500" class="outline-2">
-<h2 id="org96df500"><span class="section-number-2">1.</span> Blockchain fundamentals</h2>
+<div id="outline-container-orge3f4d05" class="outline-2">
+<h2 id="orge3f4d05"><span class="section-number-2">1.</span> Blockchain fundamentals</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-orgdc45558" class="outline-3">
-<h3 id="orgdc45558"><span class="section-number-3">1.1.</span> RLP (Recursive Length Prefix)</h3>
+<div id="outline-container-org83a41b1" class="outline-3">
+<h3 id="org83a41b1"><span class="section-number-3">1.1.</span> RLP (Recursive Length Prefix)</h3>
 <div class="outline-text-3" id="text-1-1">
 <ul class="org-ul">
 <li>A serialization method to encode arbitrarily nested arrays of binary data.</li>
@@ -87,8 +87,8 @@ This is a personal note of Ethereum Merkle Patricia Trie (MPT), resources are fr
 </ul>
 </div>
 </div>
-<div id="outline-container-org48d9faf" class="outline-3">
-<h3 id="org48d9faf"><span class="section-number-3">1.2.</span> Merkle tree</h3>
+<div id="outline-container-orgf4ecd79" class="outline-3">
+<h3 id="orgf4ecd79"><span class="section-number-3">1.2.</span> Merkle tree</h3>
 <div class="outline-text-3" id="text-1-2">
 <ul class="org-ul">
 <li>Used in Bitcoin to simplify proof of inclusion (PoI) of a transaction.</li>
@@ -99,8 +99,8 @@ This is a personal note of Ethereum Merkle Patricia Trie (MPT), resources are fr
 </ul></li>
 </ul>
 </div>
-<div id="outline-container-org0a936db" class="outline-4">
-<h4 id="org0a936db"><span class="section-number-4">1.2.1.</span> Complexity for \(N\) items.</h4>
+<div id="outline-container-orgb52e381" class="outline-4">
+<h4 id="orgb52e381"><span class="section-number-4">1.2.1.</span> Complexity for \(N\) items.</h4>
 <div class="outline-text-4" id="text-1-2-1">
 <ul class="org-ul">
 <li>Construction: \(O(2n)\) time and space.</li>
@@ -112,7 +112,7 @@ This is a personal note of Ethereum Merkle Patricia Trie (MPT), resources are fr
 </ul>
 
 
-<figure id="org70b3fc7">
+<figure id="org11c86b5">
 <img src="https://blockonomi.com/wp-content/uploads/2018/06/merkle-tree.jpg" alt="merkle-tree.jpg" align="center" width="500px">
 
 <figcaption><span class="figure-number">Figure 1: </span>Bitcoin Merkle Tree (<a href="https://blockonomi.com/wp-content/uploads/2018/06/merkle-tree.jpg">source</a>)</figcaption>
@@ -120,8 +120,8 @@ This is a personal note of Ethereum Merkle Patricia Trie (MPT), resources are fr
 </div>
 </div>
 </div>
-<div id="outline-container-org4f18754" class="outline-3">
-<h3 id="org4f18754"><span class="section-number-3">1.3.</span> Patricia tree</h3>
+<div id="outline-container-orgfe6f979" class="outline-3">
+<h3 id="orgfe6f979"><span class="section-number-3">1.3.</span> Patricia tree</h3>
 <div class="outline-text-3" id="text-1-3">
 <ul class="org-ul">
 <li>Trie: a data structure that stores key-value pair in a key&rsquo;s prefix tree.</li>
@@ -131,15 +131,15 @@ This is a personal note of Ethereum Merkle Patricia Trie (MPT), resources are fr
 </ul>
 
 
-<figure id="orga05f50e">
+<figure id="org4505e83">
 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Patricia_trie.svg/525px-Patricia_trie.svg.png" alt="525px-Patricia_trie.svg.png" align="center" width="400px">
 
 <figcaption><span class="figure-number">Figure 2: </span>Patricia Tree (<a href="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Patricia_trie.svg/525px-Patricia_trie.svg.png">source</a>)</figcaption>
 </figure>
 </div>
 </div>
-<div id="outline-container-orgcb1f482" class="outline-3">
-<h3 id="orgcb1f482"><span class="section-number-3">1.4.</span> Merkle Patricia Tree (MPT)</h3>
+<div id="outline-container-org33a31f9" class="outline-3">
+<h3 id="org33a31f9"><span class="section-number-3">1.4.</span> Merkle Patricia Tree (MPT)</h3>
 <div class="outline-text-3" id="text-1-4">
 <ul class="org-ul">
 <li>MPT is a hex-ary Merkle tree with an additional DB for hash lookup.</li>
@@ -156,14 +156,14 @@ This is a personal note of Ethereum Merkle Patricia Trie (MPT), resources are fr
 </ul>
 
 
-<figure id="orgc8f7bd8">
+<figure id="org2dc9f1e">
 <img src="https://github.com/zhangchiqing/merkle-patricia-trie/raw/master/diagrams/4_add_4th_tx_kv.png" alt="4_add_4th_tx_kv.png" align="center" width="400px">
 
 <figcaption><span class="figure-number">Figure 3: </span>MPT DB storage (<a href="https://github.com/zhangchiqing/merkle-patricia-trie/raw/master/diagrams/4_add_4th_tx_kv.png">source</a>)</figcaption>
 </figure>
 </div>
-<div id="outline-container-org6678635" class="outline-4">
-<h4 id="org6678635"><span class="section-number-4">1.4.1.</span> Prefix byte</h4>
+<div id="outline-container-orgf373982" class="outline-4">
+<h4 id="orgf373982"><span class="section-number-4">1.4.1.</span> Prefix byte</h4>
 <div class="outline-text-4" id="text-1-4-1">
 <ul class="org-ul">
 <li>Identify both the node type and the parity of the stored nibbles.</li>
@@ -172,8 +172,8 @@ This is a personal note of Ethereum Merkle Patricia Trie (MPT), resources are fr
 </ul>
 </div>
 </div>
-<div id="outline-container-org16b7883" class="outline-4">
-<h4 id="org16b7883"><span class="section-number-4">1.4.2.</span> Complexity for \(N\) items and key length \(K\)</h4>
+<div id="outline-container-org69b5b43" class="outline-4">
+<h4 id="org69b5b43"><span class="section-number-4">1.4.2.</span> Complexity for \(N\) items and key length \(K\)</h4>
 <div class="outline-text-4" id="text-1-4-2">
 <ul class="org-ul">
 <li>Construction:
@@ -192,7 +192,7 @@ This is a personal note of Ethereum Merkle Patricia Trie (MPT), resources are fr
 </ul>
 
 
-<figure id="orge104ac3">
+<figure id="orgfdbfa5e">
 <img src="https://i.sstatic.net/YZGxe.png" alt="YZGxe.png" align="center" width="600px">
 
 <figcaption><span class="figure-number">Figure 4: </span>Merkle Patricia Tree (<a href="https://i.sstatic.net/YZGxe.png">source</a>)</figcaption>
@@ -200,8 +200,8 @@ This is a personal note of Ethereum Merkle Patricia Trie (MPT), resources are fr
 </div>
 </div>
 </div>
-<div id="outline-container-org919c8bd" class="outline-3">
-<h3 id="org919c8bd"><span class="section-number-3">1.5.</span> Rollup state tree</h3>
+<div id="outline-container-org558b072" class="outline-3">
+<h3 id="org558b072"><span class="section-number-3">1.5.</span> Rollup state tree</h3>
 <div class="outline-text-3" id="text-1-5">
 <ul class="org-ul">
 <li>Rollup has a higher performance requirement for PoI.</li>
@@ -215,8 +215,8 @@ This is a personal note of Ethereum Merkle Patricia Trie (MPT), resources are fr
 </ul>
 </div>
 </div>
-<div id="outline-container-orga5579af" class="outline-3">
-<h3 id="orga5579af"><span class="section-number-3">1.6.</span> PoI for Verkle tree (see <a href="https://chenyo-17.github.io/org-static-blog/2024-07-04-parallel-evm:-megaeth.html">MegaETH post</a> for details)</h3>
+<div id="outline-container-org1832cdf" class="outline-3">
+<h3 id="org1832cdf"><span class="section-number-3">1.6.</span> PoI for Verkle tree (see <a href="https://chenyo-17.github.io/org-static-blog/2024-07-04-parallel-evm:-megaeth.html">MegaETH post</a> for details)</h3>
 <div class="outline-text-3" id="text-1-6">
 <ul class="org-ul">
 <li>Stateless light nodes get a witness along with the new block, the witness is a PoI for the state change in the block.</li>
@@ -224,8 +224,8 @@ This is a personal note of Ethereum Merkle Patricia Trie (MPT), resources are fr
 </ul>
 </div>
 </div>
-<div id="outline-container-orga757831" class="outline-3">
-<h3 id="orga757831"><span class="section-number-3">1.7.</span> Polynomial/KZG commitment</h3>
+<div id="outline-container-org4f2d538" class="outline-3">
+<h3 id="org4f2d538"><span class="section-number-3">1.7.</span> Polynomial/KZG commitment</h3>
 <div class="outline-text-3" id="text-1-7">
 <ul class="org-ul">
 <li>In MPT, PoI for a branch node requires the hash values of all branches.</li>
@@ -235,8 +235,8 @@ This is a personal note of Ethereum Merkle Patricia Trie (MPT), resources are fr
 </div>
 </div>
 </div>
-<div id="outline-container-orgbddde28" class="outline-2">
-<h2 id="orgbddde28"><span class="section-number-2">2.</span> Ethereum MPT data structure</h2>
+<div id="outline-container-org666c68c" class="outline-2">
+<h2 id="org666c68c"><span class="section-number-2">2.</span> Ethereum MPT data structure</h2>
 <div class="outline-text-2" id="text-2">
 <ul class="org-ul">
 <li>Essentially is a key-value mapping; it provides <code>Get</code>, <code>Put</code> and <code>Del</code> functions.</li>
@@ -253,8 +253,8 @@ This is a personal note of Ethereum Merkle Patricia Trie (MPT), resources are fr
 </ul>
 </div>
 </div>
-<div id="outline-container-org9d30c50" class="outline-2">
-<h2 id="org9d30c50"><span class="section-number-2">3.</span> Ethereum MPT Functionality</h2>
+<div id="outline-container-org6d35814" class="outline-2">
+<h2 id="org6d35814"><span class="section-number-2">3.</span> Ethereum MPT Functionality</h2>
 <div class="outline-text-2" id="text-3">
 <ul class="org-ul">
 <li>Allows to verify <b><b>data integrity</b></b> with the <code>Hash</code> function to compute the Merkle root hash.</li>
@@ -267,8 +267,8 @@ This is a personal note of Ethereum Merkle Patricia Trie (MPT), resources are fr
 </ul>
 </div>
 </div>
-<div id="outline-container-orga8bf675" class="outline-2">
-<h2 id="orga8bf675"><span class="section-number-2">4.</span> Proof of inclusion</h2>
+<div id="outline-container-org5f9cc9e" class="outline-2">
+<h2 id="org5f9cc9e"><span class="section-number-2">4.</span> Proof of inclusion</h2>
 <div class="outline-text-2" id="text-4">
 <ul class="org-ul">
 <li>Proof: the path from the root to the leaf node.</li>
@@ -276,19 +276,12 @@ This is a personal note of Ethereum Merkle Patricia Trie (MPT), resources are fr
 </ul>
 </div>
 </div>
-<div class="taglist"><a href="https://chenyo.me/tags.html">Tags</a>: <a href="https://chenyo.me/tag-evm.html">evm</a> <a href="https://chenyo.me/tag-trie.html">trie</a> </div></div>
+<div class="taglist"><a href="https://chenyo.me/tags.html"><span class="tag-label">Tags</span></a><span class="tag-separator">: </span><span class="taglist__tags"><a href="https://chenyo.me/tag-evm.html" class="tag" data-tag="evm" data-index="0">evm</a> <a href="https://chenyo.me/tag-trie.html" class="tag" data-tag="trie" data-index="1">trie</a> </span></div></div>
 <div id="postamble" class="status"><div id="search-results"></div>
       <footer>
-        <div class="footer-content">
-        <div class="footer-left">
-        <p>© 2024 chenyo. Some rights reserved.</p>
-        <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">
-        <img alt="Creative Commons License" style="border-width: 0"
-        src="https://i.creativecommons.org/l/by-nc/4.0/88x31.png"/>
-        </a>
-        </div>
+        <p>© 2025 chenyo. Some rights reserved.</p>
         <div class="social-links">
-          <a href="https://t.me/chenyo17" target="_blank" rel="noopener noreferrer">
+          <a href="https://t.me/feihuadawangjiushiwo" target="_blank" rel="noopener noreferrer">
           <i class="fab fa-telegram"></i>
           </a>
           <a href="https://github.com/chenyo-17" target="_blank" rel="noopener noreferrer">

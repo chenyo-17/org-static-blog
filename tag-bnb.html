@@ -41,18 +41,18 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orga5be66a">1. Blockchain fundamentals</a>
+<li><a href="#orgdf24446">1. Blockchain fundamentals</a>
 <ul>
-<li><a href="#org8275138">1.1. System contract</a></li>
-<li><a href="#org5ae8442">1.2. Transaction execution phases</a></li>
+<li><a href="#orgc112f42">1.1. System contract</a></li>
+<li><a href="#org67fdcde">1.2. Transaction execution phases</a></li>
 </ul>
 </li>
-<li><a href="#org1f3227a">2. Design principle</a></li>
-<li><a href="#orgc834b48">3. Workflow</a>
+<li><a href="#orgc995bd7">2. Design principle</a></li>
+<li><a href="#org7b39343">3. Workflow</a>
 <ul>
-<li><a href="#org6ae01a1">3.1. Dispatch factors</a></li>
-<li><a href="#org8468d3c">3.2. Slot execution stages</a></li>
-<li><a href="#orgf0e5853">3.3. Conflict detection</a></li>
+<li><a href="#orgcf118b2">3.1. Dispatch factors</a></li>
+<li><a href="#org0f76447">3.2. Slot execution stages</a></li>
+<li><a href="#org5252dbe">3.3. Conflict detection</a></li>
 </ul>
 </li>
 </ul>
@@ -62,12 +62,12 @@
 This is a personal note for <a href="https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP130.md">BEP-130</a>.
 BEP-130 is a proposal that introduces a parallel transaction execution mechanism on the BNB Smart Chain (BSC).
 </p>
-<div id="outline-container-orga5be66a" class="outline-2">
-<h2 id="orga5be66a"><span class="section-number-2">1.</span> Blockchain fundamentals</h2>
+<div id="outline-container-orgdf24446" class="outline-2">
+<h2 id="orgdf24446"><span class="section-number-2">1.</span> Blockchain fundamentals</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org8275138" class="outline-3">
-<h3 id="org8275138"><span class="section-number-3">1.1.</span> System contract</h3>
+<div id="outline-container-orgc112f42" class="outline-3">
+<h3 id="orgc112f42"><span class="section-number-3">1.1.</span> System contract</h3>
 <div class="outline-text-3" id="text-1-1">
 <ul class="org-ul">
 <li>Built-in contracts to perform system level operations, e,g., gas fee reward, cross chain communication.</li>
@@ -75,8 +75,8 @@ BEP-130 is a proposal that introduces a parallel transaction execution mechanism
 </ul>
 </div>
 </div>
-<div id="outline-container-org5ae8442" class="outline-3">
-<h3 id="org5ae8442"><span class="section-number-3">1.2.</span> Transaction execution phases</h3>
+<div id="outline-container-org67fdcde" class="outline-3">
+<h3 id="org67fdcde"><span class="section-number-3">1.2.</span> Transaction execution phases</h3>
 <div class="outline-text-3" id="text-1-2">
 <ul class="org-ul">
 <li>Block mining phase: received from the P2P transaction pool, could contain invalid transactions.</li>
@@ -85,8 +85,8 @@ BEP-130 is a proposal that introduces a parallel transaction execution mechanism
 </div>
 </div>
 </div>
-<div id="outline-container-org1f3227a" class="outline-2">
-<h2 id="org1f3227a"><span class="section-number-2">2.</span> Design principle</h2>
+<div id="outline-container-orgc995bd7" class="outline-2">
+<h2 id="orgc995bd7"><span class="section-number-2">2.</span> Design principle</h2>
 <div class="outline-text-2" id="text-2">
 <ul class="org-ul">
 <li>Should always produce the same result as the current sequential execution.</li>
@@ -96,12 +96,12 @@ BEP-130 is a proposal that introduces a parallel transaction execution mechanism
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc834b48" class="outline-2">
-<h2 id="orgc834b48"><span class="section-number-2">3.</span> Workflow</h2>
+<div id="outline-container-org7b39343" class="outline-2">
+<h2 id="org7b39343"><span class="section-number-2">3.</span> Workflow</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-org6ae01a1" class="outline-3">
-<h3 id="org6ae01a1"><span class="section-number-3">3.1.</span> Dispatch factors</h3>
+<div id="outline-container-orgcf118b2" class="outline-3">
+<h3 id="orgcf118b2"><span class="section-number-3">3.1.</span> Dispatch factors</h3>
 <div class="outline-text-3" id="text-3-1">
 <ul class="org-ul">
 <li>Is the slot idle or occupied?</li>
@@ -112,8 +112,8 @@ BEP-130 is a proposal that introduces a parallel transaction execution mechanism
 </ul>
 </div>
 </div>
-<div id="outline-container-org8468d3c" class="outline-3">
-<h3 id="org8468d3c"><span class="section-number-3">3.2.</span> Slot execution stages</h3>
+<div id="outline-container-org0f76447" class="outline-3">
+<h3 id="org0f76447"><span class="section-number-3">3.2.</span> Slot execution stages</h3>
 <div class="outline-text-3" id="text-3-2">
 <ol class="org-ol">
 <li>Execute the transaction \(Tx_i\)based on a specific worldstate, e.g., the state when the execution starts.</li>
@@ -128,8 +128,8 @@ BEP-130 is a proposal that introduces a parallel transaction execution mechanism
 </ol>
 </div>
 </div>
-<div id="outline-container-orgf0e5853" class="outline-3">
-<h3 id="orgf0e5853"><span class="section-number-3">3.3.</span> Conflict detection</h3>
+<div id="outline-container-org5252dbe" class="outline-3">
+<h3 id="org5252dbe"><span class="section-number-3">3.3.</span> Conflict detection</h3>
 <div class="outline-text-3" id="text-3-3">
 <ul class="org-ul">
 <li>Detection items: storage key/value pair; account balance; contract content and status.</li>
@@ -138,41 +138,41 @@ BEP-130 is a proposal that introduces a parallel transaction execution mechanism
 </div>
 </div>
 </div>
-<div class="taglist"><a href="https://chenyo.me/tags.html">Tags</a>: <a href="https://chenyo.me/tag-evm.html">evm</a> <a href="https://chenyo.me/tag-parallel-evm.html">parallel-evm</a> <a href="https://chenyo.me/tag-bnb.html">bnb</a> </div>
+<div class="taglist"><a href="https://chenyo.me/tags.html"><span class="tag-label">Tags</span></a><span class="tag-separator">: </span><span class="taglist__tags"><a href="https://chenyo.me/tag-evm.html" class="tag" data-tag="evm" data-index="0">evm</a> <a href="https://chenyo.me/tag-parallel-evm.html" class="tag" data-tag="parallel-evm" data-index="1">parallel-evm</a> <a href="https://chenyo.me/tag-bnb.html" class="tag" data-tag="bnb" data-index="2">bnb</a> </span></div>
 <div class="post-date">07 Jul 2024</div><h1 class="post-title"><a href="https://chenyo.me/2024-07-07-parallel-evm:-bnb-chain.html">Parallel EVM: BNB chain</a></h1>
 <nav id="table-of-contents" role="doc-toc">
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org7dfc0b6">1. Blockchain fundamentals</a>
+<li><a href="#orgf199bef">1. Blockchain fundamentals</a>
 <ul>
-<li><a href="#orgcebc034">1.1. Why is parallel EVM not easy</a></li>
-<li><a href="#org447f361">1.2. A Parallel EVM ideas</a></li>
-<li><a href="#org7c94b11">1.3. Block STM algorithm</a></li>
+<li><a href="#orgf47d9cd">1.1. Why is parallel EVM not easy</a></li>
+<li><a href="#org03706cc">1.2. A Parallel EVM ideas</a></li>
+<li><a href="#org0d3c894">1.3. Block STM algorithm</a></li>
 </ul>
 </li>
-<li><a href="#org87f718c">2. BNB Parallel EVM 1.0: Infrastructure</a></li>
-<li><a href="#org691d9cd">3. BNB Parallel EVM 2.0: Performance enhancement</a></li>
-<li><a href="#org75184a9">4. BNB Parallel EVM 3.0: Production</a>
+<li><a href="#orge817114">2. BNB Parallel EVM 1.0: Infrastructure</a></li>
+<li><a href="#org5896e08">3. BNB Parallel EVM 2.0: Performance enhancement</a></li>
+<li><a href="#org5dee7b0">4. BNB Parallel EVM 3.0: Production</a>
 <ul>
-<li><a href="#orgef84c4d">4.1. Hint-based dispatcher</a></li>
-<li><a href="#orgf1689bc">4.2. Seamless BNB chain ecosystem integration</a></li>
+<li><a href="#orgb77c14f">4.1. Hint-based dispatcher</a></li>
+<li><a href="#orgc6ae297">4.2. Seamless BNB chain ecosystem integration</a></li>
 </ul>
 </li>
-<li><a href="#orgc57d3f7">5. Comparison with other solutions</a></li>
-<li><a href="#org9a82136">6. Other optimizations</a></li>
+<li><a href="#orgda8eec6">5. Comparison with other solutions</a></li>
+<li><a href="#org227bacd">6. Other optimizations</a></li>
 </ul>
 </div>
 </nav>
 <p>
 This is a personal note for <a href="https://www.bnbchain.org/zh-CN/blog/road-to-high-performance-parallel-evm-for-bnb-chain">BNB chain-blog</a>.
 </p>
-<div id="outline-container-org7dfc0b6" class="outline-2">
-<h2 id="org7dfc0b6"><span class="section-number-2">1.</span> Blockchain fundamentals</h2>
+<div id="outline-container-orgf199bef" class="outline-2">
+<h2 id="orgf199bef"><span class="section-number-2">1.</span> Blockchain fundamentals</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-orgcebc034" class="outline-3">
-<h3 id="orgcebc034"><span class="section-number-3">1.1.</span> Why is parallel EVM not easy</h3>
+<div id="outline-container-orgf47d9cd" class="outline-3">
+<h3 id="orgf47d9cd"><span class="section-number-3">1.1.</span> Why is parallel EVM not easy</h3>
 <div class="outline-text-3" id="text-1-1">
 <ul class="org-ul">
 <li>Lack of visibility of potential transaction conflict.</li>
@@ -180,8 +180,8 @@ This is a personal note for <a href="https://www.bnbchain.org/zh-CN/blog/road-to
 </ul>
 </div>
 </div>
-<div id="outline-container-org447f361" class="outline-3">
-<h3 id="org447f361"><span class="section-number-3">1.2.</span> A Parallel EVM ideas</h3>
+<div id="outline-container-org03706cc" class="outline-3">
+<h3 id="org03706cc"><span class="section-number-3">1.2.</span> A Parallel EVM ideas</h3>
 <div class="outline-text-3" id="text-1-2">
 <ul class="org-ul">
 <li>Run multiple EVM instances concurrently on different threads.</li>
@@ -190,8 +190,8 @@ This is a personal note for <a href="https://www.bnbchain.org/zh-CN/blog/road-to
 </ul>
 </div>
 </div>
-<div id="outline-container-org7c94b11" class="outline-3">
-<h3 id="org7c94b11"><span class="section-number-3">1.3.</span> Block STM algorithm</h3>
+<div id="outline-container-org0d3c894" class="outline-3">
+<h3 id="org0d3c894"><span class="section-number-3">1.3.</span> Block STM algorithm</h3>
 <div class="outline-text-3" id="text-1-3">
 <ul class="org-ul">
 <li>Optimistic parallelism: assigns transactions to various threads.</li>
@@ -201,8 +201,8 @@ This is a personal note for <a href="https://www.bnbchain.org/zh-CN/blog/road-to
 </div>
 </div>
 </div>
-<div id="outline-container-org87f718c" class="outline-2">
-<h2 id="org87f718c"><span class="section-number-2">2.</span> BNB Parallel EVM 1.0: Infrastructure</h2>
+<div id="outline-container-orge817114" class="outline-2">
+<h2 id="orge817114"><span class="section-number-2">2.</span> BNB Parallel EVM 1.0: Infrastructure</h2>
 <div class="outline-text-2" id="text-2">
 <ul class="org-ul">
 <li>Proposal: <a href="https://github.com/bnb-chain/BEPs/pull/130?ref=bnbchain.ghost.io">BEP-130 (2022)</a></li>
@@ -214,8 +214,8 @@ This is a personal note for <a href="https://www.bnbchain.org/zh-CN/blog/road-to
 </ul>
 </div>
 </div>
-<div id="outline-container-org691d9cd" class="outline-2">
-<h2 id="org691d9cd"><span class="section-number-2">3.</span> BNB Parallel EVM 2.0: Performance enhancement</h2>
+<div id="outline-container-org5896e08" class="outline-2">
+<h2 id="org5896e08"><span class="section-number-2">3.</span> BNB Parallel EVM 2.0: Performance enhancement</h2>
 <div class="outline-text-2" id="text-3">
 <ul class="org-ul">
 <li>Dispatcher: combine both static and dynamic dispatch strategies.</li>
@@ -226,12 +226,12 @@ This is a personal note for <a href="https://www.bnbchain.org/zh-CN/blog/road-to
 </ul>
 </div>
 </div>
-<div id="outline-container-org75184a9" class="outline-2">
-<h2 id="org75184a9"><span class="section-number-2">4.</span> BNB Parallel EVM 3.0: Production</h2>
+<div id="outline-container-org5dee7b0" class="outline-2">
+<h2 id="org5dee7b0"><span class="section-number-2">4.</span> BNB Parallel EVM 3.0: Production</h2>
 <div class="outline-text-2" id="text-4">
 </div>
-<div id="outline-container-orgef84c4d" class="outline-3">
-<h3 id="orgef84c4d"><span class="section-number-3">4.1.</span> Hint-based dispatcher</h3>
+<div id="outline-container-orgb77c14f" class="outline-3">
+<h3 id="orgb77c14f"><span class="section-number-3">4.1.</span> Hint-based dispatcher</h3>
 <div class="outline-text-3" id="text-4-1">
 <ul class="org-ul">
 <li>leverages external hint providers to analyze transactions and generate predictions about potential state access conflicts.</li>
@@ -242,8 +242,8 @@ This is a personal note for <a href="https://www.bnbchain.org/zh-CN/blog/road-to
 </ul>
 </div>
 </div>
-<div id="outline-container-orgf1689bc" class="outline-3">
-<h3 id="orgf1689bc"><span class="section-number-3">4.2.</span> Seamless BNB chain ecosystem integration</h3>
+<div id="outline-container-orgc6ae297" class="outline-3">
+<h3 id="orgc6ae297"><span class="section-number-3">4.2.</span> Seamless BNB chain ecosystem integration</h3>
 <div class="outline-text-3" id="text-4-2">
 <ul class="org-ul">
 <li>Modularization and reconstructing.</li>
@@ -252,8 +252,8 @@ This is a personal note for <a href="https://www.bnbchain.org/zh-CN/blog/road-to
 </div>
 </div>
 </div>
-<div id="outline-container-orgc57d3f7" class="outline-2">
-<h2 id="orgc57d3f7"><span class="section-number-2">5.</span> Comparison with other solutions</h2>
+<div id="outline-container-orgda8eec6" class="outline-2">
+<h2 id="orgda8eec6"><span class="section-number-2">5.</span> Comparison with other solutions</h2>
 <div class="outline-text-2" id="text-5">
 <table>
 
@@ -321,8 +321,8 @@ This is a personal note for <a href="https://www.bnbchain.org/zh-CN/blog/road-to
 </table>
 </div>
 </div>
-<div id="outline-container-org9a82136" class="outline-2">
-<h2 id="org9a82136"><span class="section-number-2">6.</span> Other optimizations</h2>
+<div id="outline-container-org227bacd" class="outline-2">
+<h2 id="org227bacd"><span class="section-number-2">6.</span> Other optimizations</h2>
 <div class="outline-text-2" id="text-6">
 <ul class="org-ul">
 <li>Opcode-level optimization: fine-tuning individual EVM instructions for maximum efficiency.</li>
@@ -332,19 +332,19 @@ This is a personal note for <a href="https://www.bnbchain.org/zh-CN/blog/road-to
 </ul>
 </div>
 </div>
-<div class="taglist"><a href="https://chenyo.me/tags.html">Tags</a>: <a href="https://chenyo.me/tag-evm.html">evm</a> <a href="https://chenyo.me/tag-parallel-evm.html">parallel-evm</a> <a href="https://chenyo.me/tag-bnb.html">bnb</a> </div><div id="archive">
+<div class="taglist"><a href="https://chenyo.me/tags.html"><span class="tag-label">Tags</span></a><span class="tag-separator">: </span><span class="taglist__tags"><a href="https://chenyo.me/tag-evm.html" class="tag" data-tag="evm" data-index="0">evm</a> <a href="https://chenyo.me/tag-parallel-evm.html" class="tag" data-tag="parallel-evm" data-index="1">parallel-evm</a> <a href="https://chenyo.me/tag-bnb.html" class="tag" data-tag="bnb" data-index="2">bnb</a> </span></div><div id="archive">
 <a href="https://chenyo.me/archive.html">Other posts</a>
 </div>
 </div>
 <div id="postamble" class="status"><div id="search-results"></div>
       <footer>
-        <div class="footer-content">
-        <div class="footer-left">
-        <p>© 2026 chenyo. Some rights reserved.</p>
-        <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">
-        <img alt="Creative Commons License" style="border-width: 0"
-        src="https://i.creativecommons.org/l/by-nc/4.0/88x31.png"/>
-        </a>
+        <p>© 2025 chenyo. Some rights reserved.</p>
+        <div class="social-links">
+          <a href="https://t.me/feihuadawangjiushiwo" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-telegram"></i>
+          </a>
+          <a href="https://github.com/chenyo-17" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github"></i>
       </a>
       </div>
       <script src="assets/toggle.js"></script>

@@ -41,17 +41,17 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgcce816f">1. Terminal Installation</a></li>
-<li><a href="#orgfa6c37e">2. Emacs Configuration</a></li>
-<li><a href="#org784f9f4">3. Usage</a></li>
+<li><a href="#orgcfc39a4">1. Terminal Installation</a></li>
+<li><a href="#org1369e59">2. Emacs Configuration</a></li>
+<li><a href="#org5898a3e">3. Usage</a></li>
 </ul>
 </div>
 </nav>
 <p>
 This post records my steps of installing and configuring basic PHP with Doom Emacs and Arch Linux.
 </p>
-<div id="outline-container-orgcce816f" class="outline-2">
-<h2 id="orgcce816f"><span class="section-number-2">1.</span> Terminal Installation</h2>
+<div id="outline-container-orgcfc39a4" class="outline-2">
+<h2 id="orgcfc39a4"><span class="section-number-2">1.</span> Terminal Installation</h2>
 <div class="outline-text-2" id="text-1">
 <ol class="org-ol">
 <li><code>yay php</code>: install PHP.</li>
@@ -70,16 +70,16 @@ This post records my steps of installing and configuring basic PHP with Doom Ema
 Create file <code>~/.config/phpactor/phpactor.yml</code> and write to file:
 </p>
 <div class="org-src-container">
-<pre class="src src-yaml"><span style="color: #dcaeea;">composer.autoloader_path</span>:
+<pre class="src src-yaml"><code><span style="color: #dcaeea;">composer.autoloader_path</span>:
   - ~/.config/composer/vendor/autoload.php
-</pre>
+</code></pre>
 </div></li>
 </ul></li>
 </ol>
 </div>
 </div>
-<div id="outline-container-orgfa6c37e" class="outline-2">
-<h2 id="orgfa6c37e"><span class="section-number-2">2.</span> Emacs Configuration</h2>
+<div id="outline-container-org1369e59" class="outline-2">
+<h2 id="org1369e59"><span class="section-number-2">2.</span> Emacs Configuration</h2>
 <div class="outline-text-2" id="text-2">
 <ol class="org-ol">
 <li>Uncomment <code>(php +lsp)</code> in  <code>init.el</code>.</li>
@@ -88,21 +88,21 @@ Create file <code>~/.config/phpactor/phpactor.yml</code> and write to file:
 Configure <code>config.el</code> as following:
 </p>
 <div class="org-src-container">
-<pre class="src src-lisp">(after! lsp-mode
-    (setq lsp-disabled-clients '(intelephense php-ls))  <span style="color: #5B6268;">;; </span><span style="color: #5B6268;">disable other language servers</span>
-  (setq lsp-php-server 'phpactor)  <span style="color: #5B6268;">;; </span><span style="color: #5B6268;">set the language explicitly</span>
-  (setq lsp-phpactor-path (executable-find <span style="color: #98be65;">"phpactor"</span>)))
+<pre class="src src-lisp"><code>(after! lsp-mode
+    (setq lsp-disabled-clients '(intelephense php-ls))  <span style="color: #5B6268;">;; </span><span style="color: #5B6268;">disable other language servers
+</span>  (setq lsp-php-server 'phpactor)  <span style="color: #5B6268;">;; </span><span style="color: #5B6268;">set the language explicitly
+</span>  (setq lsp-phpactor-path (executable-find <span style="color: #98be65;">"phpactor"</span>)))
 
 (use-package! php-mode
   <span style="color: #c678dd;">:hook</span> (php-mode . lsp-deferred))  <span style="color: #5B6268;">;; </span><span style="color: #5B6268;">defer lsp loading</span>
-</pre>
+</code></pre>
 </div></li>
 <li>run <code>doom sync</code> and restart the Emacs.</li>
 </ol>
 </div>
 </div>
-<div id="outline-container-org784f9f4" class="outline-2">
-<h2 id="org784f9f4"><span class="section-number-2">3.</span> Usage</h2>
+<div id="outline-container-org5898a3e" class="outline-2">
+<h2 id="org5898a3e"><span class="section-number-2">3.</span> Usage</h2>
 <div class="outline-text-2" id="text-3">
 <ul class="org-ul">
 <li>Use <code>M-x lsp-describe-session</code> to verify <code>phpactor</code> is in use.</li>
@@ -111,19 +111,19 @@ Configure <code>config.el</code> as following:
 </ul>
 </div>
 </div>
-<div class="taglist"><a href="https://chenyo.me/tags.html">Tags</a>: <a href="https://chenyo.me/tag-php.html">php</a> <a href="https://chenyo.me/tag-linux.html">linux</a> <a href="https://chenyo.me/tag-emacs.html">emacs</a> </div><div id="archive">
+<div class="taglist"><a href="https://chenyo.me/tags.html"><span class="tag-label">Tags</span></a><span class="tag-separator">: </span><span class="taglist__tags"><a href="https://chenyo.me/tag-php.html" class="tag" data-tag="php" data-index="0">php</a> <a href="https://chenyo.me/tag-linux.html" class="tag" data-tag="linux" data-index="1">linux</a> <a href="https://chenyo.me/tag-emacs.html" class="tag" data-tag="emacs" data-index="2">emacs</a> </span></div><div id="archive">
 <a href="https://chenyo.me/archive.html">Other posts</a>
 </div>
 </div>
 <div id="postamble" class="status"><div id="search-results"></div>
       <footer>
-        <div class="footer-content">
-        <div class="footer-left">
-        <p>© 2026 chenyo. Some rights reserved.</p>
-        <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">
-        <img alt="Creative Commons License" style="border-width: 0"
-        src="https://i.creativecommons.org/l/by-nc/4.0/88x31.png"/>
-        </a>
+        <p>© 2025 chenyo. Some rights reserved.</p>
+        <div class="social-links">
+          <a href="https://t.me/feihuadawangjiushiwo" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-telegram"></i>
+          </a>
+          <a href="https://github.com/chenyo-17" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github"></i>
       </a>
       </div>
       <script src="assets/toggle.js"></script>

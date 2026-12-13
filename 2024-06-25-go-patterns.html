@@ -41,29 +41,29 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org7d2d2e3">1. Concurrency vs Parallelism</a></li>
-<li><a href="#orgf15d141">2. Use goroutines for states</a>
+<li><a href="#orgab03d97">1. Concurrency vs Parallelism</a></li>
+<li><a href="#org9062ecd">2. Use goroutines for states</a>
 <ul>
-<li><a href="#orgd69758f">2.1. Matching a regex</a></li>
-<li><a href="#orge6f0f22">2.2. When the state variable cannot be avoided</a></li>
+<li><a href="#org5554f35">2.1. Matching a regex</a></li>
+<li><a href="#org74aa832">2.2. When the state variable cannot be avoided</a></li>
 </ul>
 </li>
-<li><a href="#org7440baa">3. Pattern 1: publish/subscribe server</a>
+<li><a href="#org2b4df7d">3. Pattern 1: publish/subscribe server</a>
 <ul>
-<li><a href="#org61fe3ce">3.1. Options for slow goroutines</a></li>
+<li><a href="#org2705ada">3.1. Options for slow goroutines</a></li>
 </ul>
 </li>
-<li><a href="#org3adafe3">4. Pattern 2: work scheduler</a></li>
-<li><a href="#orge8d82f7">5. Pattern 3: replicated service client</a></li>
-<li><a href="#orgdeb5e2d">6. Pattern 4: Protocol multiplexer</a></li>
+<li><a href="#orgf4743b9">4. Pattern 2: work scheduler</a></li>
+<li><a href="#org910af3d">5. Pattern 3: replicated service client</a></li>
+<li><a href="#orgbb4b7aa">6. Pattern 4: Protocol multiplexer</a></li>
 </ul>
 </div>
 </nav>
 <p>
 This a personal note for the <a href="https://www.youtube.com/watch?v=IdCbMO0Ey9I">Russ Cox guest lecture</a>.
 </p>
-<div id="outline-container-org7d2d2e3" class="outline-2">
-<h2 id="org7d2d2e3"><span class="section-number-2">1.</span> Concurrency vs Parallelism</h2>
+<div id="outline-container-orgab03d97" class="outline-2">
+<h2 id="orgab03d97"><span class="section-number-2">1.</span> Concurrency vs Parallelism</h2>
 <div class="outline-text-2" id="text-1">
 <ul class="org-ul">
 <li>Concurrency: write a program to handle lot of things at once
@@ -74,12 +74,12 @@ This a personal note for the <a href="https://www.youtube.com/watch?v=IdCbMO0Ey9
 </ul>
 </div>
 </div>
-<div id="outline-container-orgf15d141" class="outline-2">
-<h2 id="orgf15d141"><span class="section-number-2">2.</span> Use goroutines for states</h2>
+<div id="outline-container-org9062ecd" class="outline-2">
+<h2 id="org9062ecd"><span class="section-number-2">2.</span> Use goroutines for states</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-orgd69758f" class="outline-3">
-<h3 id="orgd69758f"><span class="section-number-3">2.1.</span> Matching a regex</h3>
+<div id="outline-container-org5554f35" class="outline-3">
+<h3 id="org5554f35"><span class="section-number-3">2.1.</span> Matching a regex</h3>
 <div class="outline-text-3" id="text-2-1">
 <ul class="org-ul">
 <li>return if a given string matches a regex: start with <code>"</code>, contains arbitrary escape sequence and ends with <code>"</code></li>
@@ -87,148 +87,148 @@ This a personal note for the <a href="https://www.youtube.com/watch?v=IdCbMO0Ey9
 unclear logic: store states in the data
 </p>
 <div class="org-src-container">
-<pre class="src src-go"><span class="linenr"> 1: </span><span style="color: #dcaeea;">state</span> := <span style="color: #da8548; font-weight: bold;">0</span>
-<span class="linenr"> 2: </span><span style="color: #51afef;">for</span> {
-<span class="linenr"> 3: </span>    <span style="color: #dcaeea;">c</span> := <span style="color: #c678dd;">read</span>()
-<span class="linenr"> 4: </span>    <span style="color: #51afef;">switch</span> state {
-<span class="linenr"> 5: </span>    <span style="color: #51afef;">case</span> <span style="color: #da8548; font-weight: bold;">0</span>:
-<span class="linenr"> 6: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">first char must be "</span>
-<span class="linenr"> 7: </span>        <span style="color: #51afef;">if</span> c != <span style="color: #98be65;">'"'</span> {
-<span class="linenr"> 8: </span>            <span style="color: #51afef;">return</span> <span style="color: #a9a1e1;">false</span>
-<span class="linenr"> 9: </span>        }
-<span class="linenr">10: </span>        state = <span style="color: #da8548; font-weight: bold;">1</span> <span style="color: #5B6268;">// </span><span style="color: #5B6268;">match the next char</span>
-<span class="linenr">11: </span>    <span style="color: #51afef;">case</span> <span style="color: #da8548; font-weight: bold;">1</span>:
-<span class="linenr">12: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">ending with " matches</span>
-<span class="linenr">13: </span>        <span style="color: #51afef;">if</span> c == <span style="color: #98be65;">'"'</span> {
-<span class="linenr">14: </span>            <span style="color: #51afef;">return</span> <span style="color: #a9a1e1;">true</span>
-<span class="linenr">15: </span>        }
-<span class="linenr">16: </span>        <span style="color: #51afef;">if</span> c == <span style="color: #98be65;">'\\'</span> {
-<span class="linenr">17: </span>            state = <span style="color: #da8548; font-weight: bold;">2</span>
-<span class="linenr">18: </span>        } <span style="color: #51afef;">else</span> {
-<span class="linenr">19: </span>            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">transition to state 1 to match next char</span>
-<span class="linenr">20: </span>            state = <span style="color: #da8548; font-weight: bold;">1</span>
-<span class="linenr">21: </span>        }
-<span class="linenr">22: </span>    <span style="color: #51afef;">case</span> <span style="color: #da8548; font-weight: bold;">2</span>:
-<span class="linenr">23: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">read the char, discard it and</span>
-<span class="linenr">24: </span>        state = <span style="color: #da8548; font-weight: bold;">1</span>
-<span class="linenr">25: </span>    }
+<pre class="src src-go"><code><span class="linenr"> 1: </span>state := 0
+<span class="linenr"> 2: </span>for {
+<span class="linenr"> 3: </span>	c := read()
+<span class="linenr"> 4: </span>	switch state {
+<span class="linenr"> 5: </span>	case 0:
+<span class="linenr"> 6: </span>		// first char must be "
+<span class="linenr"> 7: </span>		if c != '"' {
+<span class="linenr"> 8: </span>			return false
+<span class="linenr"> 9: </span>		}
+<span class="linenr">10: </span>		state = 1 // match the next char
+<span class="linenr">11: </span>	case 1:
+<span class="linenr">12: </span>		// ending with " matches
+<span class="linenr">13: </span>		if c == '"' {
+<span class="linenr">14: </span>			return true
+<span class="linenr">15: </span>		}
+<span class="linenr">16: </span>		if c == '\\' {
+<span class="linenr">17: </span>			state = 2
+<span class="linenr">18: </span>		} else {
+<span class="linenr">19: </span>			// transition to state 1 to match next char
+<span class="linenr">20: </span>			state = 1
+<span class="linenr">21: </span>		}
+<span class="linenr">22: </span>	case 2:
+<span class="linenr">23: </span>		// read the char, discard it and
+<span class="linenr">24: </span>		state = 1
+<span class="linenr">25: </span>	}
 <span class="linenr">26: </span>}
-</pre>
+</code></pre>
 </div></li>
 <li><p>
 clear logic: store states in the code
 </p>
 <div class="org-src-container">
-<pre class="src src-go"><span class="linenr"> 1: </span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">no variable to store state</span>
-<span class="linenr"> 2: </span><span style="color: #51afef;">if</span> <span style="color: #c678dd;">read</span>() != <span style="color: #98be65;">'"'</span> {
-<span class="linenr"> 3: </span>    <span style="color: #51afef;">return</span> <span style="color: #a9a1e1;">false</span>
+<pre class="src src-go"><code><span class="linenr"> 1: </span>// no variable to store state
+<span class="linenr"> 2: </span>if read() != '"' {
+<span class="linenr"> 3: </span>	return false
 <span class="linenr"> 4: </span>}
-<span class="linenr"> 5: </span><span style="color: #51afef;">var</span> <span style="color: #dcaeea;">c</span> <span style="color: #ECBE7B;">rune</span> <span style="color: #5B6268;">// </span><span style="color: #5B6268;">c is a Unicode, alias to int32</span>
-<span class="linenr"> 6: </span><span style="color: #51afef;">for</span> c != <span style="color: #98be65;">'"'</span> {
-<span class="linenr"> 7: </span>    c = <span style="color: #c678dd;">read</span>()
-<span class="linenr"> 8: </span>    <span style="color: #51afef;">if</span> c == <span style="color: #98be65;">'\\'</span> {
-<span class="linenr"> 9: </span>        <span style="color: #c678dd;">read</span>()  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">skip the next char</span>
-<span class="linenr">10: </span>    }
+<span class="linenr"> 5: </span>var c rune // c is a Unicode, alias to int32
+<span class="linenr"> 6: </span>for c != '"' {
+<span class="linenr"> 7: </span>	c = read()
+<span class="linenr"> 8: </span>	if c == '\\' {
+<span class="linenr"> 9: </span>		read()  // skip the next char
+<span class="linenr">10: </span>	}
 <span class="linenr">11: </span>}
-<span class="linenr">12: </span><span style="color: #51afef;">return</span> <span style="color: #a9a1e1;">true</span>
-</pre>
+<span class="linenr">12: </span>return true
+</code></pre>
 </div></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orge6f0f22" class="outline-3">
-<h3 id="orge6f0f22"><span class="section-number-3">2.2.</span> When the state variable cannot be avoided</h3>
+<div id="outline-container-org74aa832" class="outline-3">
+<h3 id="org74aa832"><span class="section-number-3">2.2.</span> When the state variable cannot be avoided</h3>
 <div class="outline-text-3" id="text-2-2">
 <ul class="org-ul">
 <li><p>
 the function needs to return the state
 </p>
 <div class="org-src-container">
-<pre class="src src-go"><span class="linenr"> 1: </span><span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">quoter</span> <span style="color: #51afef;">struct</span> {
-<span class="linenr"> 2: </span>    state <span style="color: #ECBE7B;">int</span>
+<pre class="src src-go"><code><span class="linenr"> 1: </span>type quoter struct {
+<span class="linenr"> 2: </span>	state int
 <span class="linenr"> 3: </span>}
 <span class="linenr"> 4: </span>
-<span class="linenr"> 5: </span><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">q</span> *<span style="color: #ECBE7B;">quoter</span>) <span style="color: #c678dd;">Init</span>() {
-<span class="linenr"> 6: </span>    r.state = <span style="color: #da8548; font-weight: bold;">0</span>
+<span class="linenr"> 5: </span>func (q *quoter) Init() {
+<span class="linenr"> 6: </span>	r.state = 0
 <span class="linenr"> 7: </span>}
-<span class="linenr"> 8: </span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">proess each char based on current state</span>
-<span class="linenr"> 9: </span><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">q</span> *<span style="color: #ECBE7B;">quoter</span>) <span style="color: #c678dd;">Write</span>(<span style="color: #dcaeea;">c</span> <span style="color: #ECBE7B;">rune</span>) <span style="color: #ECBE7B;">Status</span> {
-<span class="linenr">10: </span>    <span style="color: #51afef;">switch</span> q.state {
-<span class="linenr">11: </span>    <span style="color: #51afef;">case</span> <span style="color: #da8548; font-weight: bold;">0</span>:
-<span class="linenr">12: </span>        <span style="color: #51afef;">if</span> c != <span style="color: #98be65;">'"'</span> {
-<span class="linenr">13: </span>            <span style="color: #51afef;">return</span> BadInput
-<span class="linenr">14: </span>        }
-<span class="linenr">15: </span>        q.state = <span style="color: #da8548; font-weight: bold;">1</span>
-<span class="linenr">16: </span>    <span style="color: #51afef;">case</span> <span style="color: #da8548; font-weight: bold;">1</span>:
-<span class="linenr">17: </span>        <span style="color: #51afef;">if</span> c == <span style="color: #98be65;">'"'</span> {
-<span class="linenr">18: </span>            <span style="color: #51afef;">return</span> Success
-<span class="linenr">19: </span>        }
-<span class="linenr">20: </span>        <span style="color: #51afef;">if</span> c == <span style="color: #98be65;">'\\'</span> {
-<span class="linenr">21: </span>            q.state = <span style="color: #da8548; font-weight: bold;">2</span>
-<span class="linenr">22: </span>        } <span style="color: #51afef;">else</span> {
-<span class="linenr">23: </span>            q.state = <span style="color: #da8548; font-weight: bold;">1</span>
-<span class="linenr">24: </span>        }
-<span class="linenr">25: </span>    <span style="color: #51afef;">case</span> <span style="color: #da8548; font-weight: bold;">2</span>:
-<span class="linenr">26: </span>        q.state = <span style="color: #da8548; font-weight: bold;">1</span>
-<span class="linenr">27: </span>    }
-<span class="linenr">28: </span>    <span style="color: #51afef;">return</span> NeedMoreInput
+<span class="linenr"> 8: </span>// proess each char based on current state
+<span class="linenr"> 9: </span>func (q *quoter) Write(c rune) Status {
+<span class="linenr">10: </span>	switch q.state {
+<span class="linenr">11: </span>	case 0:
+<span class="linenr">12: </span>		if c != '"' {
+<span class="linenr">13: </span>			return BadInput
+<span class="linenr">14: </span>		}
+<span class="linenr">15: </span>		q.state = 1
+<span class="linenr">16: </span>	case 1:
+<span class="linenr">17: </span>		if c == '"' {
+<span class="linenr">18: </span>			return Success
+<span class="linenr">19: </span>		}
+<span class="linenr">20: </span>		if c == '\\' {
+<span class="linenr">21: </span>			q.state = 2
+<span class="linenr">22: </span>		} else {
+<span class="linenr">23: </span>			q.state = 1
+<span class="linenr">24: </span>		}
+<span class="linenr">25: </span>	case 2:
+<span class="linenr">26: </span>		q.state = 1
+<span class="linenr">27: </span>	}
+<span class="linenr">28: </span>	return NeedMoreInput
 <span class="linenr">29: </span>}
-</pre>
+</code></pre>
 </div></li>
 <li><p>
 use additional goroutines to hold states
 </p>
 <div class="org-src-container">
-<pre class="src src-go"><span class="linenr"> 1: </span><span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">quoter</span> <span style="color: #51afef;">struct</span> {
-<span class="linenr"> 2: </span>    char <span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">rune</span>
-<span class="linenr"> 3: </span>    status <span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">Status</span>
+<pre class="src src-go"><code><span class="linenr"> 1: </span>type quoter struct {
+<span class="linenr"> 2: </span>	char chan rune
+<span class="linenr"> 3: </span>	status chan Status
 <span class="linenr"> 4: </span>}
-<span class="linenr"> 5: </span><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">q</span> *<span style="color: #ECBE7B;">quoter</span>) <span style="color: #c678dd;">Init</span>() {
-<span class="linenr"> 6: </span>    q.char = <span style="color: #c678dd;">make</span>(<span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">rune</span>)
-<span class="linenr"> 7: </span>    q.status = <span style="color: #c678dd;">make</span>(<span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">Status</span>)
-<span class="linenr"> 8: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">need to make sure why and when the goroutine will exit</span>
-<span class="linenr"> 9: </span>    <span style="color: #51afef;">go</span> q.<span style="color: #c678dd;">parse</span>()
-<span class="linenr">10: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">blocks until it receives an initial status from parse()</span>
-<span class="linenr">11: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">to ensure that parse() is ready, i.e., q.status = NeedMoreInput</span>
-<span class="linenr">12: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">before Write() is called</span>
-<span class="linenr">13: </span>    &lt;-q.status
+<span class="linenr"> 5: </span>func (q *quoter) Init() {
+<span class="linenr"> 6: </span>	q.char = make(chan rune)
+<span class="linenr"> 7: </span>	q.status = make(chan Status)
+<span class="linenr"> 8: </span>	// need to make sure why and when the goroutine will exit
+<span class="linenr"> 9: </span>	go q.parse()
+<span class="linenr">10: </span>	// blocks until it receives an initial status from parse()
+<span class="linenr">11: </span>	// to ensure that parse() is ready, i.e., q.status = NeedMoreInput
+<span class="linenr">12: </span>	// before Write() is called
+<span class="linenr">13: </span>	&lt;-q.status
 <span class="linenr">14: </span>}
-<span class="linenr">15: </span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">Write sends the next char to q.char, which will be receivecd by parse()</span>
-<span class="linenr">16: </span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">the status is a public state accessible by the user</span>
-<span class="linenr">17: </span><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">q</span> *<span style="color: #ECBE7B;">quoter</span>) <span style="color: #c678dd;">Write</span>(<span style="color: #dcaeea;">r</span> <span style="color: #ECBE7B;">rune</span>) <span style="color: #ECBE7B;">Status</span> {
-<span class="linenr">18: </span>    q.char &lt;- c
-<span class="linenr">19: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">wait for the result</span>
-<span class="linenr">20: </span>    <span style="color: #51afef;">return</span> &lt;-q.status
+<span class="linenr">15: </span>// Write sends the next char to q.char, which will be receivecd by parse()
+<span class="linenr">16: </span>// the status is a public state accessible by the user
+<span class="linenr">17: </span>func (q *quoter) Write(r rune) Status {
+<span class="linenr">18: </span>	q.char &lt;- c
+<span class="linenr">19: </span>	// wait for the result
+<span class="linenr">20: </span>	return &lt;-q.status
 <span class="linenr">21: </span>}
-<span class="linenr">22: </span><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">q</span> *<span style="color: #ECBE7B;">quoteReader</span>) <span style="color: #c678dd;">parse</span>() {
-<span class="linenr">23: </span>    <span style="color: #51afef;">if</span> q.<span style="color: #c678dd;">read</span>() != <span style="color: #98be65;">'"'</span> {
-<span class="linenr">24: </span>        q.status &lt;- SyntaxError
-<span class="linenr">25: </span>        <span style="color: #51afef;">return</span>
-<span class="linenr">26: </span>    }
-<span class="linenr">27: </span>    <span style="color: #51afef;">var</span> <span style="color: #dcaeea;">c</span> <span style="color: #ECBE7B;">rune</span>
-<span class="linenr">28: </span>    <span style="color: #51afef;">for</span> c!= <span style="color: #98be65;">'"'</span> {
-<span class="linenr">29: </span>        c = q.<span style="color: #c678dd;">read</span>()
-<span class="linenr">30: </span>        <span style="color: #51afef;">if</span> c == <span style="color: #98be65;">'\\'</span> {
-<span class="linenr">31: </span>            q.<span style="color: #c678dd;">read</span>()
-<span class="linenr">32: </span>        }
-<span class="linenr">33: </span>    }
-<span class="linenr">34: </span>    q.status &lt;- Done
+<span class="linenr">22: </span>func (q *quoteReader) parse() {
+<span class="linenr">23: </span>	if q.read() != '"' {
+<span class="linenr">24: </span>		q.status &lt;- SyntaxError
+<span class="linenr">25: </span>		return
+<span class="linenr">26: </span>	}
+<span class="linenr">27: </span>	var c rune
+<span class="linenr">28: </span>	for c!= '"' {
+<span class="linenr">29: </span>		c = q.read()
+<span class="linenr">30: </span>		if c == '\\' {
+<span class="linenr">31: </span>			q.read()
+<span class="linenr">32: </span>		}
+<span class="linenr">33: </span>	}
+<span class="linenr">34: </span>	q.status &lt;- Done
 <span class="linenr">35: </span>}
-<span class="linenr">36: </span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">a helper function used in parse() to return the next char in q.char</span>
-<span class="linenr">37: </span><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">q</span> *<span style="color: #ECBE7B;">quoter</span>) <span style="color: #c678dd;">read</span>() <span style="color: #ECBE7B;">int</span> {
-<span class="linenr">38: </span>    q.status &lt;- NeedMoreInput
-<span class="linenr">39: </span>    <span style="color: #51afef;">return</span> &lt;- q.char
+<span class="linenr">36: </span>// a helper function used in parse() to return the next char in q.char
+<span class="linenr">37: </span>func (q *quoter) read() int {
+<span class="linenr">38: </span>	q.status &lt;- NeedMoreInput
+<span class="linenr">39: </span>	return &lt;- q.char
 <span class="linenr">40: </span>}
-<span class="linenr">41: </span><span style="color: #51afef;">func</span> <span style="color: #c678dd;">main</span>() {
-<span class="linenr">42: </span>    <span style="color: #dcaeea;">q</span> := &amp;<span style="color: #ECBE7B;">quoter</span>{}
-<span class="linenr">43: </span>    q.<span style="color: #c678dd;">Init</span>()
+<span class="linenr">41: </span>func main() {
+<span class="linenr">42: </span>	q := &amp;quoter{}
+<span class="linenr">43: </span>	q.Init()
 <span class="linenr">44: </span>
-<span class="linenr">45: </span>    <span style="color: #dcaeea;">input</span> := <span style="color: #98be65;">`"Hello, \"World\""`</span>
-<span class="linenr">46: </span>    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">_</span>, <span style="color: #dcaeea;">c</span> := <span style="color: #51afef;">range</span> input {
-<span class="linenr">47: </span>        <span style="color: #dcaeea;">status</span> := q.<span style="color: #c678dd;">Write</span>(c)
-<span class="linenr">48: </span>    }
+<span class="linenr">45: </span>	input := `"Hello, \"World\""`
+<span class="linenr">46: </span>	for _, c := range input {
+<span class="linenr">47: </span>		status := q.Write(c)
+<span class="linenr">48: </span>	}
 <span class="linenr">49: </span>}
-</pre>
+</code></pre>
 </div></li>
 <li>check goroutine blockage
 <ul class="org-ul">
@@ -239,8 +239,8 @@ use additional goroutines to hold states
 </div>
 </div>
 </div>
-<div id="outline-container-org7440baa" class="outline-2">
-<h2 id="org7440baa"><span class="section-number-2">3.</span> Pattern 1: publish/subscribe server</h2>
+<div id="outline-container-org2b4df7d" class="outline-2">
+<h2 id="org2b4df7d"><span class="section-number-2">3.</span> Pattern 1: publish/subscribe server</h2>
 <div class="outline-text-2" id="text-3">
 <ul class="org-ul">
 <li>the information goes one way: server -&gt; client</li>
@@ -249,51 +249,51 @@ use additional goroutines to hold states
 prefer <code>defer</code> when unlocking the mutex
 </p>
 <div class="org-src-container">
-<pre class="src src-go"><span class="linenr"> 1: </span><span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">Server</span> <span style="color: #51afef;">struct</span> {
-<span class="linenr"> 2: </span>    mu  <span style="color: #ECBE7B;">sync.Mutex</span> <span style="color: #5B6268;">// </span><span style="color: #5B6268;">protect sub</span>
-<span class="linenr"> 3: </span>    sub <span style="color: #51afef;">map</span>[<span style="color: #51afef;">chan</span>&lt;- <span style="color: #ECBE7B;">Event</span>]<span style="color: #ECBE7B;">bool</span>  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">whether a channel should be closed</span>
+<pre class="src src-go"><code><span class="linenr"> 1: </span>type Server struct {
+<span class="linenr"> 2: </span>	mu  sync.Mutex // protect sub
+<span class="linenr"> 3: </span>	sub map[chan&lt;- Event]bool  // whether a channel should be closed
 <span class="linenr"> 4: </span>}
-<span class="linenr"> 5: </span><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">s</span> *<span style="color: #ECBE7B;">Server</span>) <span style="color: #c678dd;">Init</span>() {
-<span class="linenr"> 6: </span>    s.sub = <span style="color: #c678dd;">make</span>(<span style="color: #51afef;">map</span>[<span style="color: #51afef;">chan</span>&lt;- <span style="color: #ECBE7B;">Event</span>]<span style="color: #ECBE7B;">bool</span>)
+<span class="linenr"> 5: </span>func (s *Server) Init() {
+<span class="linenr"> 6: </span>	s.sub = make(map[chan&lt;- Event]bool)
 <span class="linenr"> 7: </span>}
-<span class="linenr"> 8: </span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">publish an event to all subscribed channel</span>
-<span class="linenr"> 9: </span><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">s</span> *<span style="color: #ECBE7B;">Server</span>) <span style="color: #c678dd;">Publish</span>(<span style="color: #dcaeea;">e</span> <span style="color: #ECBE7B;">Event</span>) {
-<span class="linenr">10: </span>    s.mu.<span style="color: #c678dd;">Lock</span>()  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">each method could be called by many clients</span>
-<span class="linenr">11: </span>    <span style="color: #51afef;">defer</span> s.mu.<span style="color: #c678dd;">Unlock</span>()
-<span class="linenr">12: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">need mutex here since it needs to read s.sub state</span>
-<span class="linenr">13: </span>    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">c</span> := <span style="color: #51afef;">range</span> s.sub {
-<span class="linenr">14: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">if a goroutine consumes the channel events too slow</span>
-<span class="linenr">15: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">then a new event publish has to wait</span>
-<span class="linenr">16: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">before it can send to the channel</span>
-<span class="linenr">17: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">can add channel buffer to mitigate this</span>
-<span class="linenr">18: </span>        c &lt;- e
-<span class="linenr">19: </span>    }
+<span class="linenr"> 8: </span>// publish an event to all subscribed channel
+<span class="linenr"> 9: </span>func (s *Server) Publish(e Event) {
+<span class="linenr">10: </span>	s.mu.Lock()  // each method could be called by many clients
+<span class="linenr">11: </span>	defer s.mu.Unlock()
+<span class="linenr">12: </span>	// need mutex here since it needs to read s.sub state
+<span class="linenr">13: </span>	for c := range s.sub {
+<span class="linenr">14: </span>		// if a goroutine consumes the channel events too slow
+<span class="linenr">15: </span>		// then a new event publish has to wait
+<span class="linenr">16: </span>		// before it can send to the channel
+<span class="linenr">17: </span>		// can add channel buffer to mitigate this
+<span class="linenr">18: </span>		c &lt;- e
+<span class="linenr">19: </span>	}
 <span class="linenr">20: </span>}
-<span class="linenr">21: </span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">a channel starts to subscribe</span>
-<span class="linenr">22: </span><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">s</span> *<span style="color: #ECBE7B;">Server</span>) <span style="color: #c678dd;">Subscribe</span>(<span style="color: #dcaeea;">c</span> <span style="color: #51afef;">chan</span>&lt;- <span style="color: #ECBE7B;">Event</span>) {
-<span class="linenr">23: </span>    s.mu.<span style="color: #c678dd;">Lock</span>()
-<span class="linenr">24: </span>    <span style="color: #51afef;">defer</span> s.mu.<span style="color: #c678dd;">Unlock</span>()
-<span class="linenr">25: </span>    <span style="color: #51afef;">if</span> s.sub[c] {
-<span class="linenr">26: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">the mutex wil also be unlocked with defer</span>
-<span class="linenr">27: </span>        <span style="color: #c678dd;">panic</span>(<span style="color: #98be65;">"pubsub: already subscribed"</span>)     }
-<span class="linenr">28: </span>    s.sub[c] = <span style="color: #a9a1e1;">true</span>
+<span class="linenr">21: </span>// a channel starts to subscribe
+<span class="linenr">22: </span>func (s *Server) Subscribe(c chan&lt;- Event) {
+<span class="linenr">23: </span>	s.mu.Lock()
+<span class="linenr">24: </span>	defer s.mu.Unlock()
+<span class="linenr">25: </span>	if s.sub[c] {
+<span class="linenr">26: </span>		// the mutex wil also be unlocked with defer
+<span class="linenr">27: </span>		panic("pubsub: already subscribed") 	}
+<span class="linenr">28: </span>	s.sub[c] = true
 <span class="linenr">29: </span>}
-<span class="linenr">30: </span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">a channel cancels the subscription</span>
-<span class="linenr">31: </span><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">s</span> *<span style="color: #ECBE7B;">Server</span>) <span style="color: #c678dd;">Cancel</span>(<span style="color: #dcaeea;">c</span> <span style="color: #51afef;">chan</span>&lt;- <span style="color: #ECBE7B;">Event</span>) {
-<span class="linenr">32: </span>    s.mu.<span style="color: #c678dd;">Lock</span>()
-<span class="linenr">33: </span>    <span style="color: #51afef;">defer</span> s.mu.<span style="color: #c678dd;">Unlock</span>()
-<span class="linenr">34: </span>    <span style="color: #51afef;">if</span> <span style="color: #51afef; font-weight: bold;">!</span>s.sub[c] {
-<span class="linenr">35: </span>        <span style="color: #c678dd;">panic</span>(<span style="color: #98be65;">"pubsub: not subscribed"</span>)
-<span class="linenr">36: </span>    }
-<span class="linenr">37: </span>    <span style="color: #c678dd;">close</span>(c)
-<span class="linenr">38: </span>    <span style="color: #c678dd;">delete</span>(s.sub, c)
+<span class="linenr">30: </span>// a channel cancels the subscription
+<span class="linenr">31: </span>func (s *Server) Cancel(c chan&lt;- Event) {
+<span class="linenr">32: </span>	s.mu.Lock()
+<span class="linenr">33: </span>	defer s.mu.Unlock()
+<span class="linenr">34: </span>	if !s.sub[c] {
+<span class="linenr">35: </span>		panic("pubsub: not subscribed")
+<span class="linenr">36: </span>	}
+<span class="linenr">37: </span>	close(c)
+<span class="linenr">38: </span>	delete(s.sub, c)
 <span class="linenr">39: </span>}
-</pre>
+</code></pre>
 </div></li>
 </ul>
 </div>
-<div id="outline-container-org61fe3ce" class="outline-3">
-<h3 id="org61fe3ce"><span class="section-number-3">3.1.</span> Options for slow goroutines</h3>
+<div id="outline-container-org2705ada" class="outline-3">
+<h3 id="org2705ada"><span class="section-number-3">3.1.</span> Options for slow goroutines</h3>
 <div class="outline-text-3" id="text-3-1">
 <ul class="org-ul">
 <li>slow down event generation</li>
@@ -302,116 +302,116 @@ prefer <code>defer</code> when unlocking the mutex
 queue events, e.g., add a <code>helper</code> between the server and each client, which also separates the concerns
 </p>
 <div class="org-src-container">
-<pre class="src src-go"><span class="linenr"> 1: </span><span style="color: #51afef;">func</span> <span style="color: #c678dd;">helper</span>(<span style="color: #dcaeea;">in</span> &lt;-<span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">Event</span>, <span style="color: #dcaeea;">out</span> <span style="color: #51afef;">chan</span>&lt;- <span style="color: #ECBE7B;">Event</span>) {
-<span class="linenr"> 2: </span>    <span style="color: #51afef;">var</span> <span style="color: #dcaeea;">q</span> []<span style="color: #ECBE7B;">Event</span>
-<span class="linenr"> 3: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">if the in is closed, flash out the pending events in q</span>
-<span class="linenr"> 4: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">and close out</span>
-<span class="linenr"> 5: </span>    <span style="color: #51afef;">for</span> in != <span style="color: #a9a1e1;">nil</span> || <span style="color: #c678dd;">len</span>(q) &gt; <span style="color: #da8548; font-weight: bold;">0</span> {
-<span class="linenr"> 6: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">decide whether and what to send</span>
-<span class="linenr"> 7: </span>        <span style="color: #51afef;">var</span> <span style="color: #dcaeea;">sendOut</span> <span style="color: #51afef;">chan</span>&lt;- <span style="color: #dcaeea;">Event</span>
-<span class="linenr"> 8: </span>        <span style="color: #51afef;">var</span> <span style="color: #dcaeea;">next</span> <span style="color: #ECBE7B;">Event</span>
-<span class="linenr"> 9: </span>        <span style="color: #51afef;">if</span> <span style="color: #c678dd;">len</span>(q) &gt; <span style="color: #da8548; font-weight: bold;">0</span> {
-<span class="linenr">10: </span>            sendOut = out
-<span class="linenr">11: </span>            next = q[<span style="color: #da8548; font-weight: bold;">0</span>]
-<span class="linenr">12: </span>        }
-<span class="linenr">13: </span>        <span style="color: #51afef;">select</span> {
-<span class="linenr">14: </span>        <span style="color: #51afef;">case</span> <span style="color: #dcaeea;">e</span>, <span style="color: #dcaeea;">ok</span> := &lt;-in: <span style="color: #5B6268;">// </span><span style="color: #5B6268;">never reaches here after in = nil</span>
-<span class="linenr">15: </span>            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">ok tells whether in is closed</span>
-<span class="linenr">16: </span>            <span style="color: #51afef;">if</span> <span style="color: #51afef; font-weight: bold;">!</span>ok {
-<span class="linenr">17: </span>                in = <span style="color: #a9a1e1;">nil</span>
-<span class="linenr">18: </span>                <span style="color: #51afef;">break</span>
-<span class="linenr">19: </span>            }
-<span class="linenr">20: </span>            q = <span style="color: #c678dd;">append</span>(q, e)
-<span class="linenr">21: </span>        <span style="color: #51afef;">case</span> sendOut &lt;- next: <span style="color: #5B6268;">// </span><span style="color: #5B6268;">if len(q) == 0, sendOut = nil</span>
-<span class="linenr">22: </span>            q = q[<span style="color: #da8548; font-weight: bold;">1</span>:]
-<span class="linenr">23: </span>        }
-<span class="linenr">24: </span>    }
-<span class="linenr">25: </span>    <span style="color: #c678dd;">close</span>(out)
+<pre class="src src-go"><code><span class="linenr"> 1: </span>func helper(in &lt;-chan Event, out chan&lt;- Event) {
+<span class="linenr"> 2: </span>	var q []Event
+<span class="linenr"> 3: </span>	// if the in is closed, flash out the pending events in q
+<span class="linenr"> 4: </span>	// and close out
+<span class="linenr"> 5: </span>	for in != nil || len(q) &gt; 0 {
+<span class="linenr"> 6: </span>		// decide whether and what to send
+<span class="linenr"> 7: </span>		var sendOut chan&lt;- Event
+<span class="linenr"> 8: </span>		var next Event
+<span class="linenr"> 9: </span>		if len(q) &gt; 0 {
+<span class="linenr">10: </span>			sendOut = out
+<span class="linenr">11: </span>			next = q[0]
+<span class="linenr">12: </span>		}
+<span class="linenr">13: </span>		select {
+<span class="linenr">14: </span>		case e, ok := &lt;-in: // never reaches here after in = nil
+<span class="linenr">15: </span>			// ok tells whether in is closed
+<span class="linenr">16: </span>			if !ok {
+<span class="linenr">17: </span>				in = nil
+<span class="linenr">18: </span>				break
+<span class="linenr">19: </span>			}
+<span class="linenr">20: </span>			q = append(q, e)
+<span class="linenr">21: </span>		case sendOut &lt;- next: // if len(q) == 0, sendOut = nil
+<span class="linenr">22: </span>			q = q[1:]
+<span class="linenr">23: </span>		}
+<span class="linenr">24: </span>	}
+<span class="linenr">25: </span>	close(out)
 <span class="linenr">26: </span>}
-</pre>
+</code></pre>
 </div></li>
 <li><p>
 convert mutexes into goroutines, not suitable for Raft where state transition is complex
 </p>
 <div class="org-src-container">
-<pre class="src src-go"><span class="linenr"> 1: </span><span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">Server</span> <span style="color: #51afef;">struct</span> {
-<span class="linenr"> 2: </span>    publish   <span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">Event</span>
-<span class="linenr"> 3: </span>    subscribe <span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">subReq</span>  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">a channel to queue unhandled subscription</span>
-<span class="linenr"> 4: </span>    cancel    <span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">subReq</span>
+<pre class="src src-go"><code><span class="linenr"> 1: </span>type Server struct {
+<span class="linenr"> 2: </span>	publish   chan Event
+<span class="linenr"> 3: </span>	subscribe chan subReq  // a channel to queue unhandled subscription
+<span class="linenr"> 4: </span>	cancel    chan subReq
 <span class="linenr"> 5: </span>}
-<span class="linenr"> 6: </span><span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">subReq</span> <span style="color: #51afef;">struct</span> {
-<span class="linenr"> 7: </span>    c  <span style="color: #51afef;">chan</span>&lt;- <span style="color: #ECBE7B;">Event</span>
-<span class="linenr"> 8: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">a signal of whether an operation succeeds</span>
-<span class="linenr"> 9: </span>    ok <span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">bool</span>
+<span class="linenr"> 6: </span>type subReq struct {
+<span class="linenr"> 7: </span>	c  chan&lt;- Event
+<span class="linenr"> 8: </span>	// a signal of whether an operation succeeds
+<span class="linenr"> 9: </span>	ok chan bool
 <span class="linenr">10: </span>}
 <span class="linenr">11: </span>
-<span class="linenr">12: </span><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">s</span> *<span style="color: #ECBE7B;">Server</span>) <span style="color: #c678dd;">Init</span>() {
-<span class="linenr">13: </span>    s.publish = <span style="color: #c678dd;">make</span>(<span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">Event</span>)
-<span class="linenr">14: </span>    s.subscribe = <span style="color: #c678dd;">make</span>(<span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">subReq</span>)
-<span class="linenr">15: </span>    s.cancel = <span style="color: #c678dd;">make</span>(<span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">subReq</span>)
-<span class="linenr">16: </span>    <span style="color: #51afef;">go</span> s.<span style="color: #c678dd;">loop</span>()
+<span class="linenr">12: </span>func (s *Server) Init() {
+<span class="linenr">13: </span>	s.publish = make(chan Event)
+<span class="linenr">14: </span>	s.subscribe = make(chan subReq)
+<span class="linenr">15: </span>	s.cancel = make(chan subReq)
+<span class="linenr">16: </span>	go s.loop()
 <span class="linenr">17: </span>}
-<span class="linenr">18: </span><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">s</span> *<span style="color: #ECBE7B;">Server</span>) <span style="color: #c678dd;">Publish</span>(<span style="color: #dcaeea;">e</span> <span style="color: #ECBE7B;">Event</span>) {
-<span class="linenr">19: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">no mutex is required here</span>
-<span class="linenr">20: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">as it does not read state</span>
-<span class="linenr">21: </span>    s.publish &lt;- e
+<span class="linenr">18: </span>func (s *Server) Publish(e Event) {
+<span class="linenr">19: </span>	// no mutex is required here
+<span class="linenr">20: </span>	// as it does not read state
+<span class="linenr">21: </span>	s.publish &lt;- e
 <span class="linenr">22: </span>}
-<span class="linenr">23: </span><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">s</span> *<span style="color: #ECBE7B;">Server</span>) <span style="color: #c678dd;">Subscribe</span>(<span style="color: #dcaeea;">c</span> <span style="color: #51afef;">chan</span>&lt;- <span style="color: #ECBE7B;">Event</span>) {
-<span class="linenr">24: </span>    <span style="color: #dcaeea;">r</span> := <span style="color: #ECBE7B;">subReq</span>{<span style="color: #a9a1e1;">c</span>: c, <span style="color: #a9a1e1;">ok</span>: <span style="color: #c678dd;">make</span>(<span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">bool</span>)}
-<span class="linenr">25: </span>    s.subscribe &lt;- r
-<span class="linenr">26: </span>    <span style="color: #51afef;">if</span> <span style="color: #51afef; font-weight: bold;">!</span>&lt;-r.ok {  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">wait for loop() handle result</span>
-<span class="linenr">27: </span>        <span style="color: #c678dd;">panic</span>(<span style="color: #98be65;">"pubsub: already subscribed"</span>)
-<span class="linenr">28: </span>    }
+<span class="linenr">23: </span>func (s *Server) Subscribe(c chan&lt;- Event) {
+<span class="linenr">24: </span>	r := subReq{c: c, ok: make(chan bool)}
+<span class="linenr">25: </span>	s.subscribe &lt;- r
+<span class="linenr">26: </span>	if !&lt;-r.ok {  // wait for loop() handle result
+<span class="linenr">27: </span>		panic("pubsub: already subscribed")
+<span class="linenr">28: </span>	}
 <span class="linenr">29: </span>}
-<span class="linenr">30: </span><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">s</span> *<span style="color: #ECBE7B;">Server</span>) <span style="color: #c678dd;">Cancel</span>(<span style="color: #dcaeea;">c</span> <span style="color: #51afef;">chan</span>&lt;- <span style="color: #ECBE7B;">Event</span>) {
-<span class="linenr">31: </span>    <span style="color: #dcaeea;">r</span> := <span style="color: #ECBE7B;">subReq</span>{<span style="color: #a9a1e1;">c</span>: c, <span style="color: #a9a1e1;">ok</span>: <span style="color: #c678dd;">make</span>(<span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">bool</span>)}
-<span class="linenr">32: </span>    s.cancel &lt;- r
-<span class="linenr">33: </span>    <span style="color: #51afef;">if</span> <span style="color: #51afef; font-weight: bold;">!</span>&lt;-r.ok {
-<span class="linenr">34: </span>        <span style="color: #c678dd;">panic</span>(<span style="color: #98be65;">"pubusb: not subscribed"</span>)
-<span class="linenr">35: </span>    }
+<span class="linenr">30: </span>func (s *Server) Cancel(c chan&lt;- Event) {
+<span class="linenr">31: </span>	r := subReq{c: c, ok: make(chan bool)}
+<span class="linenr">32: </span>	s.cancel &lt;- r
+<span class="linenr">33: </span>	if !&lt;-r.ok {
+<span class="linenr">34: </span>		panic("pubusb: not subscribed")
+<span class="linenr">35: </span>	}
 <span class="linenr">36: </span>}
-<span class="linenr">37: </span><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">s</span> *<span style="color: #ECBE7B;">Server</span>) <span style="color: #c678dd;">loop</span>() {
-<span class="linenr">38: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">now sub is a local variable, no lock is needed</span>
-<span class="linenr">39: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">sub maps from a subscribed channel to a helper channel</span>
-<span class="linenr">40: </span>    <span style="color: #dcaeea;">sub</span> := <span style="color: #c678dd;">make</span>(<span style="color: #51afef;">map</span>[<span style="color: #51afef;">chan</span>&lt;- <span style="color: #ECBE7B;">Event</span>]<span style="color: #51afef;">chan</span>&lt;- <span style="color: #ECBE7B;">Event</span>)
-<span class="linenr">41: </span>    <span style="color: #51afef;">for</span> {
-<span class="linenr">42: </span>        <span style="color: #51afef;">select</span> {
-<span class="linenr">43: </span>        <span style="color: #51afef;">case</span> <span style="color: #dcaeea;">e</span> := &lt;-s.publish:
-<span class="linenr">44: </span>            <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">_</span>, <span style="color: #dcaeea;">h</span> := <span style="color: #51afef;">range</span> sub {
-<span class="linenr">45: </span>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">the event is published to a helper channel</span>
-<span class="linenr">46: </span>                h &lt;- e
-<span class="linenr">47: </span>            }
-<span class="linenr">48: </span>        <span style="color: #51afef;">case</span> <span style="color: #dcaeea;">r</span> := &lt;-s.subscribe:
-<span class="linenr">49: </span>            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">the helper channel exists</span>
-<span class="linenr">50: </span>            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">meaning the subscriber has been handled before</span>
-<span class="linenr">51: </span>            <span style="color: #51afef;">if</span> sub[r.c] != <span style="color: #a9a1e1;">nil</span> {
-<span class="linenr">52: </span>                r.ok &lt;- <span style="color: #a9a1e1;">false</span>
-<span class="linenr">53: </span>                <span style="color: #51afef;">break</span>
-<span class="linenr">54: </span>            }
-<span class="linenr">55: </span>            h = <span style="color: #c678dd;">make</span>(<span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">Event</span>)
-<span class="linenr">56: </span>            <span style="color: #51afef;">go</span> <span style="color: #c678dd;">helper</span>(h, r.c)
-<span class="linenr">57: </span>            sub[r.c] = h
-<span class="linenr">58: </span>            r.ok &lt;- <span style="color: #a9a1e1;">true</span>
-<span class="linenr">59: </span>        <span style="color: #51afef;">case</span> <span style="color: #dcaeea;">c</span> := &lt;-s.cancel:
-<span class="linenr">60: </span>            <span style="color: #51afef;">if</span> <span style="color: #51afef; font-weight: bold;">!</span>sub[r.c] == <span style="color: #a9a1e1;">nil</span>{
-<span class="linenr">61: </span>                r.ok &lt;- <span style="color: #a9a1e1;">false</span>
-<span class="linenr">62: </span>                <span style="color: #51afef;">break</span>
-<span class="linenr">63: </span>            }
-<span class="linenr">64: </span>            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">close the helper channel</span>
-<span class="linenr">65: </span>            <span style="color: #c678dd;">close</span>(sub[r.c])
-<span class="linenr">66: </span>            <span style="color: #c678dd;">delete</span>(sub, r.c)
-<span class="linenr">67: </span>            r.ok &lt;- <span style="color: #a9a1e1;">true</span>
-<span class="linenr">68: </span>        }
-<span class="linenr">69: </span>    }
+<span class="linenr">37: </span>func (s *Server) loop() {
+<span class="linenr">38: </span>	// now sub is a local variable, no lock is needed
+<span class="linenr">39: </span>	// sub maps from a subscribed channel to a helper channel
+<span class="linenr">40: </span>	sub := make(map[chan&lt;- Event]chan&lt;- Event)
+<span class="linenr">41: </span>	for {
+<span class="linenr">42: </span>		select {
+<span class="linenr">43: </span>		case e := &lt;-s.publish:
+<span class="linenr">44: </span>			for _, h := range sub {
+<span class="linenr">45: </span>				// the event is published to a helper channel
+<span class="linenr">46: </span>				h &lt;- e
+<span class="linenr">47: </span>			}
+<span class="linenr">48: </span>		case r := &lt;-s.subscribe:
+<span class="linenr">49: </span>			// the helper channel exists
+<span class="linenr">50: </span>			// meaning the subscriber has been handled before
+<span class="linenr">51: </span>			if sub[r.c] != nil {
+<span class="linenr">52: </span>				r.ok &lt;- false
+<span class="linenr">53: </span>				break
+<span class="linenr">54: </span>			}
+<span class="linenr">55: </span>			h = make(chan Event)
+<span class="linenr">56: </span>			go helper(h, r.c)
+<span class="linenr">57: </span>			sub[r.c] = h
+<span class="linenr">58: </span>			r.ok &lt;- true
+<span class="linenr">59: </span>		case c := &lt;-s.cancel:
+<span class="linenr">60: </span>			if !sub[r.c] == nil{
+<span class="linenr">61: </span>				r.ok &lt;- false
+<span class="linenr">62: </span>				break
+<span class="linenr">63: </span>			}
+<span class="linenr">64: </span>			// close the helper channel
+<span class="linenr">65: </span>			close(sub[r.c])
+<span class="linenr">66: </span>			delete(sub, r.c)
+<span class="linenr">67: </span>			r.ok &lt;- true
+<span class="linenr">68: </span>		}
+<span class="linenr">69: </span>	}
 <span class="linenr">70: </span>}
-</pre>
+</code></pre>
 </div></li>
 </ul>
 </div>
 </div>
 </div>
-<div id="outline-container-org3adafe3" class="outline-2">
-<h2 id="org3adafe3"><span class="section-number-2">4.</span> Pattern 2: work scheduler</h2>
+<div id="outline-container-orgf4743b9" class="outline-2">
+<h2 id="orgf4743b9"><span class="section-number-2">4.</span> Pattern 2: work scheduler</h2>
 <div class="outline-text-2" id="text-4">
 <ul class="org-ul">
 <li><p>
@@ -419,41 +419,41 @@ convert mutexes into goroutines, not suitable for Raft where state transition is
 </p>
 
 <div class="org-src-container">
-<pre class="src src-go"><span class="linenr"> 1: </span><span style="color: #51afef;">func</span> <span style="color: #c678dd;">Schedule</span>(<span style="color: #dcaeea;">servers</span> []<span style="color: #ECBE7B;">string</span>, <span style="color: #dcaeea;">numTask</span> <span style="color: #ECBE7B;">int</span>,
-<span class="linenr"> 2: </span>    <span style="color: #dcaeea;">call</span> <span style="color: #51afef;">func</span>(<span style="color: #dcaeea;">srv</span> <span style="color: #ECBE7B;">string</span>, <span style="color: #dcaeea;">task</span> <span style="color: #ECBE7B;">int</span>)) {
+<pre class="src src-go"><code><span class="linenr"> 1: </span>func Schedule(servers []string, numTask int,
+<span class="linenr"> 2: </span>	call func(srv string, task int)) {
 <span class="linenr"> 3: </span>
-<span class="linenr"> 4: </span>    <span style="color: #dcaeea;">idle</span> := <span style="color: #c678dd;">make</span>(<span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">string</span>, <span style="color: #c678dd;">len</span>(servers))
-<span class="linenr"> 5: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">initialize a channel of idle servers</span>
-<span class="linenr"> 6: </span>    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">_</span>, <span style="color: #dcaeea;">srv</span> := <span style="color: #51afef;">range</span> servers {
-<span class="linenr"> 7: </span>        idle &lt;- srv
-<span class="linenr"> 8: </span>    }
+<span class="linenr"> 4: </span>	idle := make(chan string, len(servers))
+<span class="linenr"> 5: </span>	// initialize a channel of idle servers
+<span class="linenr"> 6: </span>	for _, srv := range servers {
+<span class="linenr"> 7: </span>		idle &lt;- srv
+<span class="linenr"> 8: </span>	}
 <span class="linenr"> 9: </span>
-<span class="linenr">10: </span>    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">task</span> := <span style="color: #da8548; font-weight: bold;">0</span>, task &lt; numTask; task++ {
-<span class="linenr">11: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">if using task in the for loop rather than a local task,</span>
-<span class="linenr">12: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">there is a race: the loop goes on before the goroutinue starts,</span>
-<span class="linenr">13: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">so that some tasks are skipped.</span>
-<span class="linenr">14: </span>        <span style="color: #dcaeea;">task</span> := task
-<span class="linenr">15: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">if moving srv := &lt;- idle inside goroutine</span>
-<span class="linenr">16: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">a lot of goroutines are created simoutaneously and hung</span>
-<span class="linenr">17: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">due to non-idle server</span>
-<span class="linenr">18: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">leaving it outside so that a goroutine is only created when</span>
-<span class="linenr">19: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">there is an idle server (but it slows down the main loop)</span>
-<span class="linenr">20: </span>        <span style="color: #dcaeea;">srv</span> := &lt;-idle
-<span class="linenr">21: </span>        <span style="color: #51afef;">go</span> <span style="color: #51afef;">func</span>() {
-<span class="linenr">22: </span>            <span style="color: #c678dd;">call</span>(srv, task) <span style="color: #5B6268;">// </span><span style="color: #5B6268;">server does the task</span>
-<span class="linenr">23: </span>            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">serve finishes the task and becomes idle again</span>
-<span class="linenr">24: </span>            idle &lt;- srv
-<span class="linenr">25: </span>        }()
-<span class="linenr">26: </span>    }
+<span class="linenr">10: </span>	for task := 0, task &lt; numTask; task++ {
+<span class="linenr">11: </span>		// if using task in the for loop rather than a local task,
+<span class="linenr">12: </span>		// there is a race: the loop goes on before the goroutinue starts,
+<span class="linenr">13: </span>		// so that some tasks are skipped.
+<span class="linenr">14: </span>		task := task
+<span class="linenr">15: </span>		// if moving srv := &lt;- idle inside goroutine
+<span class="linenr">16: </span>		// a lot of goroutines are created simoutaneously and hung
+<span class="linenr">17: </span>		// due to non-idle server
+<span class="linenr">18: </span>		// leaving it outside so that a goroutine is only created when
+<span class="linenr">19: </span>		// there is an idle server (but it slows down the main loop)
+<span class="linenr">20: </span>		srv := &lt;-idle
+<span class="linenr">21: </span>		go func() {
+<span class="linenr">22: </span>			call(srv, task) // server does the task
+<span class="linenr">23: </span>			// serve finishes the task and becomes idle again
+<span class="linenr">24: </span>			idle &lt;- srv
+<span class="linenr">25: </span>		}()
+<span class="linenr">26: </span>	}
 <span class="linenr">27: </span>
-<span class="linenr">28: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">determine when all tasks are done / all servers are idle</span>
-<span class="linenr">29: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">this is used to prevent early exit when all tasks have been assigned</span>
-<span class="linenr">30: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">but the last servers have not finished</span>
-<span class="linenr">31: </span>    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">i</span> :=<span style="color: #da8548; font-weight: bold;">0</span>; i &lt; <span style="color: #c678dd;">len</span>(servers); i++ {
-<span class="linenr">32: </span>        &lt;-idle
-<span class="linenr">33: </span>    }
+<span class="linenr">28: </span>	// determine when all tasks are done / all servers are idle
+<span class="linenr">29: </span>	// this is used to prevent early exit when all tasks have been assigned
+<span class="linenr">30: </span>	// but the last servers have not finished
+<span class="linenr">31: </span>	for i :=0; i &lt; len(servers); i++ {
+<span class="linenr">32: </span>		&lt;-idle
+<span class="linenr">33: </span>	}
 <span class="linenr">34: </span>}
-</pre>
+</code></pre>
 </div></li>
 
 <li><p>
@@ -465,99 +465,99 @@ Optimization for the above code: while the task loop creates goroutines \(M\) ti
 </ul>
 
 <div class="org-src-container">
-<pre class="src src-go"><span class="linenr"> 1: </span><span style="color: #51afef;">func</span> <span style="color: #c678dd;">Schedule</span>(<span style="color: #dcaeea;">servers</span> <span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">string</span>, <span style="color: #dcaeea;">numTask</span> <span style="color: #ECBE7B;">int</span>,
-<span class="linenr"> 2: </span>    <span style="color: #dcaeea;">call</span> <span style="color: #51afef;">func</span>(<span style="color: #dcaeea;">srv</span> <span style="color: #ECBE7B;">string</span>, <span style="color: #dcaeea;">task</span> <span style="color: #ECBE7B;">int</span>)) {
+<pre class="src src-go"><code><span class="linenr"> 1: </span>func Schedule(servers chan string, numTask int,
+<span class="linenr"> 2: </span>	call func(srv string, task int)) {
 <span class="linenr"> 3: </span>
-<span class="linenr"> 4: </span>    <span style="color: #dcaeea;">work</span> := <span style="color: #c678dd;">make</span>(<span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">int</span>)  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">a queue of all works yet to be done</span>
-<span class="linenr"> 5: </span>    <span style="color: #dcaeea;">done</span> := <span style="color: #c678dd;">make</span>(<span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">bool</span>) <span style="color: #5B6268;">// </span><span style="color: #5B6268;">a queue of all done tasks</span>
-<span class="linenr"> 6: </span>    <span style="color: #dcaeea;">exit</span> := <span style="color: #c678dd;">make</span>(<span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">bool</span>) <span style="color: #5B6268;">// </span><span style="color: #5B6268;">signal when should not pull new servers</span>
+<span class="linenr"> 4: </span>	work := make(chan int)  // a queue of all works yet to be done
+<span class="linenr"> 5: </span>	done := make(chan bool) // a queue of all done tasks
+<span class="linenr"> 6: </span>	exit := make(chan bool) // signal when should not pull new servers
 <span class="linenr"> 7: </span>
-<span class="linenr"> 8: </span>    <span style="color: #dcaeea;">runTasks</span> := <span style="color: #51afef;">func</span>(<span style="color: #dcaeea;">srv</span> <span style="color: #ECBE7B;">string</span>) {
-<span class="linenr"> 9: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">keep polling until work is closed</span>
-<span class="linenr">10: </span>        <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">task</span> := <span style="color: #51afef;">range</span> work {
-<span class="linenr">11: </span>            <span style="color: #51afef;">if</span> <span style="color: #c678dd;">call</span>(srv, task) {
-<span class="linenr">12: </span>                done &lt;- <span style="color: #a9a1e1;">true</span>
-<span class="linenr">13: </span>            } <span style="color: #51afef;">else</span> {
-<span class="linenr">14: </span>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">repush the task if it failed</span>
-<span class="linenr">15: </span>                work &lt;- task
-<span class="linenr">16: </span>            }
-<span class="linenr">17: </span>        }
-<span class="linenr">18: </span>    }
+<span class="linenr"> 8: </span>	runTasks := func(srv string) {
+<span class="linenr"> 9: </span>		// keep polling until work is closed
+<span class="linenr">10: </span>		for task := range work {
+<span class="linenr">11: </span>			if call(srv, task) {
+<span class="linenr">12: </span>				done &lt;- true
+<span class="linenr">13: </span>			} else {
+<span class="linenr">14: </span>				// repush the task if it failed
+<span class="linenr">15: </span>				work &lt;- task
+<span class="linenr">16: </span>			}
+<span class="linenr">17: </span>		}
+<span class="linenr">18: </span>	}
 <span class="linenr">19: </span>
-<span class="linenr">20: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">use a goroutine to avoid hanging when</span>
-<span class="linenr">21: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">no server is available</span>
-<span class="linenr">22: </span>    <span style="color: #51afef;">go</span> <span style="color: #51afef;">func</span>() {
-<span class="linenr">23: </span>        <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">_</span>, <span style="color: #dcaeea;">srv</span> := <span style="color: #51afef;">range</span> servers {
-<span class="linenr">24: </span>            <span style="color: #51afef;">for</span> {
-<span class="linenr">25: </span>                <span style="color: #51afef;">select</span> {
-<span class="linenr">26: </span>                <span style="color: #51afef;">case</span> <span style="color: #dcaeea;">src</span> := &lt;-servers:
-<span class="linenr">27: </span>                    <span style="color: #51afef;">go</span> <span style="color: #c678dd;">runTasks</span>(srv)
-<span class="linenr">28: </span>                <span style="color: #51afef;">case</span> &lt;-exit:
-<span class="linenr">29: </span>                    <span style="color: #51afef;">return</span>
-<span class="linenr">30: </span>                }
-<span class="linenr">31: </span>            }
-<span class="linenr">32: </span>        }
-<span class="linenr">33: </span>    }()
+<span class="linenr">20: </span>	// use a goroutine to avoid hanging when
+<span class="linenr">21: </span>	// no server is available
+<span class="linenr">22: </span>	go func() {
+<span class="linenr">23: </span>		for _, srv := range servers {
+<span class="linenr">24: </span>			for {
+<span class="linenr">25: </span>				select {
+<span class="linenr">26: </span>				case src := &lt;-servers:
+<span class="linenr">27: </span>					go runTasks(srv)
+<span class="linenr">28: </span>				case &lt;-exit:
+<span class="linenr">29: </span>					return
+<span class="linenr">30: </span>				}
+<span class="linenr">31: </span>			}
+<span class="linenr">32: </span>		}
+<span class="linenr">33: </span>	}()
 <span class="linenr">34: </span>
-<span class="linenr">35: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">The following code has a deadlock!</span>
-<span class="linenr">36: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">In the runTasks, the server pushes to done channel when a task is done.</span>
-<span class="linenr">37: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">However, the done channel is only pulled when the main routine has</span>
-<span class="linenr">38: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">pushed all tasks and close the work channel.</span>
-<span class="linenr">39: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Therefore any server hangs when trying push the second done work.</span>
-<span class="linenr">40: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">for taks := 0; task &lt; numTask; task++ {</span>
-<span class="linenr">41: </span>    <span style="color: #5B6268;">//  </span><span style="color: #5B6268;">work &lt;- task</span>
-<span class="linenr">42: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">}</span>
-<span class="linenr">43: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">// signal no more task so that servers know</span>
-<span class="linenr">44: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">// when to termiante</span>
-<span class="linenr">45: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">close(work)</span>
+<span class="linenr">35: </span>	// The following code has a deadlock!
+<span class="linenr">36: </span>	// In the runTasks, the server pushes to done channel when a task is done.
+<span class="linenr">37: </span>	// However, the done channel is only pulled when the main routine has
+<span class="linenr">38: </span>	// pushed all tasks and close the work channel.
+<span class="linenr">39: </span>	// Therefore any server hangs when trying push the second done work.
+<span class="linenr">40: </span>	// for taks := 0; task &lt; numTask; task++ {
+<span class="linenr">41: </span>	// 	work &lt;- task
+<span class="linenr">42: </span>	// }
+<span class="linenr">43: </span>	// // signal no more task so that servers know
+<span class="linenr">44: </span>	// // when to termiante
+<span class="linenr">45: </span>	// close(work)
 <span class="linenr">46: </span>
-<span class="linenr">47: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">// wait until all tasks are done</span>
-<span class="linenr">48: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">for i := 0; i &lt; numTask; i++ {</span>
-<span class="linenr">49: </span>    <span style="color: #5B6268;">//  </span><span style="color: #5B6268;">&lt;-done</span>
-<span class="linenr">50: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">}</span>
+<span class="linenr">47: </span>	// // wait until all tasks are done
+<span class="linenr">48: </span>	// for i := 0; i &lt; numTask; i++ {
+<span class="linenr">49: </span>	// 	&lt;-done
+<span class="linenr">50: </span>	// }
 <span class="linenr">51: </span>
-<span class="linenr">52: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">fix 1: one can switch between work and donw channel</span>
-<span class="linenr">53: </span>    <span style="color: #dcaeea;">i</span> := <span style="color: #da8548; font-weight: bold;">0</span>
-<span class="linenr">54: </span><span style="color: #a9a1e1;">WorkLoop</span>:
-<span class="linenr">55: </span>    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">task</span> := <span style="color: #da8548; font-weight: bold;">0</span>; task &lt; numTask; task++ {
-<span class="linenr">56: </span>        <span style="color: #51afef;">for</span> {
-<span class="linenr">57: </span>            <span style="color: #51afef;">select</span> {
-<span class="linenr">58: </span>            <span style="color: #51afef;">case</span> work &lt;- task:
-<span class="linenr">59: </span>                <span style="color: #51afef;">continue</span> <span style="color: #a9a1e1;">WorkLoop</span>
-<span class="linenr">60: </span>            <span style="color: #51afef;">case</span> &lt;-done:
-<span class="linenr">61: </span>                i++
-<span class="linenr">62: </span>            }
-<span class="linenr">63: </span>        }
-<span class="linenr">64: </span>    }
+<span class="linenr">52: </span>	// fix 1: one can switch between work and donw channel
+<span class="linenr">53: </span>	i := 0
+<span class="linenr">54: </span>WorkLoop:
+<span class="linenr">55: </span>	for task := 0; task &lt; numTask; task++ {
+<span class="linenr">56: </span>		for {
+<span class="linenr">57: </span>			select {
+<span class="linenr">58: </span>			case work &lt;- task:
+<span class="linenr">59: </span>				continue WorkLoop
+<span class="linenr">60: </span>			case &lt;-done:
+<span class="linenr">61: </span>				i++
+<span class="linenr">62: </span>			}
+<span class="linenr">63: </span>		}
+<span class="linenr">64: </span>	}
 <span class="linenr">65: </span>
-<span class="linenr">66: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">wait for the last assigned tasks to be done</span>
-<span class="linenr">67: </span>    <span style="color: #51afef;">for</span> ; i &lt; numTask; i++ {
-<span class="linenr">68: </span>        &lt;-done
-<span class="linenr">69: </span>    }
+<span class="linenr">66: </span>	// wait for the last assigned tasks to be done
+<span class="linenr">67: </span>	for ; i &lt; numTask; i++ {
+<span class="linenr">68: </span>		&lt;-done
+<span class="linenr">69: </span>	}
 <span class="linenr">70: </span>
-<span class="linenr">71: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">only close work channel in the end,</span>
-<span class="linenr">72: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">in case some tasks failed and need to be redo</span>
-<span class="linenr">73: </span>    <span style="color: #c678dd;">close</span>(work)
-<span class="linenr">74: </span>    exit &lt;- <span style="color: #a9a1e1;">true</span> <span style="color: #5B6268;">// </span><span style="color: #5B6268;">stop pulling new servers</span>
+<span class="linenr">71: </span>	// only close work channel in the end,
+<span class="linenr">72: </span>	// in case some tasks failed and need to be redo
+<span class="linenr">73: </span>	close(work)
+<span class="linenr">74: </span>	exit &lt;- true // stop pulling new servers
 <span class="linenr">75: </span>
-<span class="linenr">76: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">fix 2: move the work assignment to a separate go routine</span>
-<span class="linenr">77: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">go func() {</span>
-<span class="linenr">78: </span>    <span style="color: #5B6268;">//  </span><span style="color: #5B6268;">for task := ; task &lt; numTask; task++ {</span>
-<span class="linenr">79: </span>    <span style="color: #5B6268;">//      </span><span style="color: #5B6268;">work &lt;- task</span>
-<span class="linenr">80: </span>    <span style="color: #5B6268;">//  </span><span style="color: #5B6268;">}</span>
-<span class="linenr">81: </span>    <span style="color: #5B6268;">//  </span><span style="color: #5B6268;">close(work)</span>
-<span class="linenr">82: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">}()</span>
+<span class="linenr">76: </span>	// fix 2: move the work assignment to a separate go routine
+<span class="linenr">77: </span>	// go func() {
+<span class="linenr">78: </span>	// 	for task := ; task &lt; numTask; task++ {
+<span class="linenr">79: </span>	// 		work &lt;- task
+<span class="linenr">80: </span>	// 	}
+<span class="linenr">81: </span>	// 	close(work)
+<span class="linenr">82: </span>	// }()
 <span class="linenr">83: </span>
-<span class="linenr">84: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">fix 3: increase buffer for the work channel</span>
-<span class="linenr">85: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">work := make(chan int, numTask)</span>
+<span class="linenr">84: </span>	// fix 3: increase buffer for the work channel
+<span class="linenr">85: </span>	// work := make(chan int, numTask)
 <span class="linenr">86: </span>}
-</pre>
+</code></pre>
 </div></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orge8d82f7" class="outline-2">
-<h2 id="orge8d82f7"><span class="section-number-2">5.</span> Pattern 3: replicated service client</h2>
+<div id="outline-container-org910af3d" class="outline-2">
+<h2 id="org910af3d"><span class="section-number-2">5.</span> Pattern 3: replicated service client</h2>
 <div class="outline-text-2" id="text-5">
 <ul class="org-ul">
 <li><p>
@@ -565,61 +565,61 @@ A client replicates its requests to multiple servers, waits for the first reply 
 </p>
 
 <div class="org-src-container">
-<pre class="src src-go"><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">c</span> *<span style="color: #ECBE7B;">Client</span>) <span style="color: #c678dd;">Call</span>(<span style="color: #dcaeea;">args</span> <span style="color: #ECBE7B;">Args</span>) <span style="color: #ECBE7B;">Reply</span> {
-    <span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">result</span> <span style="color: #51afef;">struct</span> {
-        serverID <span style="color: #ECBE7B;">int</span>
-        reply <span style="color: #ECBE7B;">Reply</span>
-    }
+<pre class="src src-go"><code>func (c *Client) Call(args Args) Reply {
+	type result struct {
+		serverID int
+		reply Reply
+	}
 
-    <span style="color: #51afef;">const</span> <span style="color: #a9a1e1;">timeout</span> = <span style="color: #da8548; font-weight: bold;">1</span> * time.Second
-    <span style="color: #dcaeea;">t</span> := time.<span style="color: #c678dd;">NewTimer</span>(timeout)
-    <span style="color: #51afef;">defer</span> t.<span style="color: #c678dd;">Stop</span>()
+	const timeout = 1 * time.Second
+	t := time.NewTimer(timeout)
+	defer t.Stop()
 
-    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">a channel for all servers to send reply</span>
-    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">so that even if the client has received a reply</span>
-    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">other later replies don't hang</span>
-    <span style="color: #dcaeea;">done</span> := <span style="color: #c678dd;">make</span>(<span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">result</span>, <span style="color: #c678dd;">len</span>(c.servers))
+	// a channel for all servers to send reply
+	// so that even if the client has received a reply
+	// other later replies don't hang
+	done := make(chan result, len(c.servers))
 
-    c.mu.<span style="color: #c678dd;">Lock</span>()
-    <span style="color: #dcaeea;">prefer</span> := c.prefer
-    c.mu.<span style="color: #c678dd;">Unlock</span>()
+	c.mu.Lock()
+	prefer := c.prefer
+	c.mu.Unlock()
 
-    <span style="color: #51afef;">var</span> <span style="color: #dcaeea;">r</span> <span style="color: #ECBE7B;">result</span>
-    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">off</span> := <span style="color: #da8548; font-weight: bold;">0</span>; off &lt; <span style="color: #c678dd;">len</span>(c.servers); off++ {
-        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">start from the preferred server</span>
-        <span style="color: #dcaeea;">id</span> := (prefer + off) % <span style="color: #c678dd;">len</span>(c.servers)
-        <span style="color: #51afef;">go</span> <span style="color: #51afef;">func</span>() {
-            done &lt;- <span style="color: #ECBE7B;">result</span>{id, c.<span style="color: #c678dd;">callOne</span>(c.servers[id], arfs)}
-        }()
+	var r result
+	for off := 0; off &lt; len(c.servers); off++ {
+		// start from the preferred server
+		id := (prefer + off) % len(c.servers)
+		go func() {
+			done &lt;- result{id, c.callOne(c.servers[id], arfs)}
+		}()
 
-        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">now wait for either a done signal or a timeout</span>
-        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">if it is done, don't send to other servers</span>
-        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">otherwise, reset the timer and sends to the next server</span>
-        <span style="color: #51afef;">select</span> {
-        <span style="color: #51afef;">case</span> r = &lt;-done:
-            <span style="color: #51afef;">goto</span> <span style="color: #a9a1e1;">Done</span>  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">use a goto if it makes code clear</span>
-        <span style="color: #51afef;">case</span> &lt;-t.C:
-            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">timeout</span>
-            t.<span style="color: #c678dd;">Reset</span>(timeout)
-        }
-    }
+		// now wait for either a done signal or a timeout
+		// if it is done, don't send to other servers
+		// otherwise, reset the timer and sends to the next server
+		select {
+		case r = &lt;-done:
+			goto Done  // use a goto if it makes code clear
+		case &lt;-t.C:
+			// timeout
+			t.Reset(timeout)
+		}
+	}
 
-    r = &lt;-done  <span style="color: #5B6268;">// </span><span style="color: #5B6268;">wait for the first reply even if it is a RPC timeout</span>
+	r = &lt;-done  // wait for the first reply even if it is a RPC timeout
 
-<span style="color: #a9a1e1;">Done</span>:
-    c.mu.<span style="color: #c678dd;">Lock</span>()
-    c.prefer = r.serverID <span style="color: #5B6268;">// </span><span style="color: #5B6268;">update preference</span>
-    c.mu.<span style="color: #c678dd;">Unlock</span>()
-    <span style="color: #51afef;">return</span> r.reply
+Done:
+	c.mu.Lock()
+	c.prefer = r.serverID // update preference
+	c.mu.Unlock()
+	return r.reply
 }
 
-</pre>
+</code></pre>
 </div></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgdeb5e2d" class="outline-2">
-<h2 id="orgdeb5e2d"><span class="section-number-2">6.</span> Pattern 4: Protocol multiplexer</h2>
+<div id="outline-container-orgbb4b7aa" class="outline-2">
+<h2 id="orgbb4b7aa"><span class="section-number-2">6.</span> Pattern 4: Protocol multiplexer</h2>
 <div class="outline-text-2" id="text-6">
 <ul class="org-ul">
 <li><p>
@@ -627,31 +627,31 @@ A multiplexer sits in front of a service and forward messages between multiple c
 </p>
 
 <div class="org-src-container">
-<pre class="src src-go"><span class="linenr"> 1: </span><span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">ProtocolMux</span> <span style="color: #51afef;">interface</span> {
-<span class="linenr"> 2: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">A mux is binded to a specific service</span>
-<span class="linenr"> 3: </span>    <span style="color: #c678dd;">Init</span>(<span style="color: #ECBE7B;">Service</span>)
-<span class="linenr"> 4: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">A client uses this method to send message to the service</span>
-<span class="linenr"> 5: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">and wait for the service reply</span>
-<span class="linenr"> 6: </span>    <span style="color: #c678dd;">Call</span>(<span style="color: #ECBE7B;">Msg</span>) <span style="color: #ECBE7B;">Msg</span>
+<pre class="src src-go"><code><span class="linenr"> 1: </span>type ProtocolMux interface {
+<span class="linenr"> 2: </span>	// A mux is binded to a specific service
+<span class="linenr"> 3: </span>	Init(Service)
+<span class="linenr"> 4: </span>	// A client uses this method to send message to the service
+<span class="linenr"> 5: </span>	// and wait for the service reply
+<span class="linenr"> 6: </span>	Call(Msg) Msg
 <span class="linenr"> 7: </span>}
 <span class="linenr"> 8: </span>
-<span class="linenr"> 9: </span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">Methods that a service exposes to let a mux use</span>
-<span class="linenr">10: </span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">Underlining messgae processing are in the implementation</span>
-<span class="linenr">11: </span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">of the actual service struct</span>
-<span class="linenr">12: </span><span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">Service</span> <span style="color: #51afef;">interface</span> {
-<span class="linenr">13: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">A tag is a muxing identifier in the request or reply message,</span>
-<span class="linenr">14: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">e.g., which client channel to send the reply</span>
-<span class="linenr">15: </span>    <span style="color: #c678dd;">ReadTag</span>(<span style="color: #ECBE7B;">Msg</span>) <span style="color: #ECBE7B;">int64</span>
-<span class="linenr">16: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Send a request message to the service</span>
-<span class="linenr">17: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">multiple sends cannot be called concurrently</span>
-<span class="linenr">18: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">probably due to only a single channel between</span>
-<span class="linenr">19: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">mux and the service (serialization)</span>
-<span class="linenr">20: </span>    <span style="color: #c678dd;">Send</span>(<span style="color: #ECBE7B;">Msg</span>)
-<span class="linenr">21: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Waits and return the reply message,</span>
-<span class="linenr">22: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">multiple recvs cannot be called concurrently</span>
-<span class="linenr">23: </span>    <span style="color: #c678dd;">Recv</span>() <span style="color: #ECBE7B;">Msg</span>
+<span class="linenr"> 9: </span>// Methods that a service exposes to let a mux use
+<span class="linenr">10: </span>// Underlining messgae processing are in the implementation
+<span class="linenr">11: </span>// of the actual service struct
+<span class="linenr">12: </span>type Service interface {
+<span class="linenr">13: </span>	// A tag is a muxing identifier in the request or reply message,
+<span class="linenr">14: </span>	// e.g., which client channel to send the reply
+<span class="linenr">15: </span>	ReadTag(Msg) int64
+<span class="linenr">16: </span>	// Send a request message to the service
+<span class="linenr">17: </span>	// multiple sends cannot be called concurrently
+<span class="linenr">18: </span>	// probably due to only a single channel between
+<span class="linenr">19: </span>	// mux and the service (serialization)
+<span class="linenr">20: </span>	Send(Msg)
+<span class="linenr">21: </span>	// Waits and return the reply message,
+<span class="linenr">22: </span>	// multiple recvs cannot be called concurrently
+<span class="linenr">23: </span>	Recv() Msg
 <span class="linenr">24: </span>}
-</pre>
+</code></pre>
 </div></li>
 
 <li><p>
@@ -659,84 +659,77 @@ The mux maintains a channel to queue unsent requests and a channel to queue unse
 </p>
 
 <div class="org-src-container">
-<pre class="src src-go"><span class="linenr"> 1: </span><span style="color: #51afef;">type</span> <span style="color: #ECBE7B;">Mux</span> <span style="color: #51afef;">struct</span> {
-<span class="linenr"> 2: </span>    srv <span style="color: #ECBE7B;">Service</span>
-<span class="linenr"> 3: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">stores unsent requests</span>
-<span class="linenr"> 4: </span>    send <span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">Msg</span>
-<span class="linenr"> 5: </span>    mu <span style="color: #ECBE7B;">sync.Mutex</span>
-<span class="linenr"> 6: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">maps channel tag to channel</span>
-<span class="linenr"> 7: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">whose replies have not been sent out</span>
-<span class="linenr"> 8: </span>    pending <span style="color: #51afef;">map</span>[<span style="color: #ECBE7B;">int64</span>]<span style="color: #51afef;">chan</span>&lt;- <span style="color: #ECBE7B;">Msg</span>
+<pre class="src src-go"><code><span class="linenr"> 1: </span>type Mux struct {
+<span class="linenr"> 2: </span>	srv Service
+<span class="linenr"> 3: </span>	// stores unsent requests
+<span class="linenr"> 4: </span>	send chan Msg
+<span class="linenr"> 5: </span>	mu sync.Mutex
+<span class="linenr"> 6: </span>	// maps channel tag to channel
+<span class="linenr"> 7: </span>	// whose replies have not been sent out
+<span class="linenr"> 8: </span>	pending map[int64]chan&lt;- Msg
 <span class="linenr"> 9: </span>}
 <span class="linenr">10: </span>
-<span class="linenr">11: </span><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">m</span> *<span style="color: #ECBE7B;">Mux</span>) <span style="color: #c678dd;">Init</span>(<span style="color: #dcaeea;">srv</span> <span style="color: #ECBE7B;">Service</span>) {
-<span class="linenr">12: </span>    m.srv = srv
-<span class="linenr">13: </span>    m.pending = <span style="color: #c678dd;">make</span>(<span style="color: #51afef;">map</span>[<span style="color: #ECBE7B;">int64</span>]<span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">Msg</span>)
-<span class="linenr">14: </span>    <span style="color: #51afef;">go</span> m.<span style="color: #c678dd;">sendLoop</span>()
-<span class="linenr">15: </span>    <span style="color: #51afef;">go</span> m.<span style="color: #c678dd;">recvLoop</span>()
+<span class="linenr">11: </span>func (m *Mux) Init(srv Service) {
+<span class="linenr">12: </span>	m.srv = srv
+<span class="linenr">13: </span>	m.pending = make(map[int64]chan Msg)
+<span class="linenr">14: </span>	go m.sendLoop()
+<span class="linenr">15: </span>	go m.recvLoop()
 <span class="linenr">16: </span>}
 <span class="linenr">17: </span>
-<span class="linenr">18: </span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">sending out queued requests</span>
-<span class="linenr">19: </span><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">m</span> *<span style="color: #ECBE7B;">Mux</span>) <span style="color: #ECBE7B;">sendLoop</span> {
-<span class="linenr">20: </span>    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">args</span> := <span style="color: #51afef;">range</span> m.send {
-<span class="linenr">21: </span>        m.srv.<span style="color: #c678dd;">Send</span>(args)
-<span class="linenr">22: </span>    }
+<span class="linenr">18: </span>// sending out queued requests
+<span class="linenr">19: </span>func (m *Mux) sendLoop {
+<span class="linenr">20: </span>	for args := range m.send {
+<span class="linenr">21: </span>		m.srv.Send(args)
+<span class="linenr">22: </span>	}
 <span class="linenr">23: </span>}
 <span class="linenr">24: </span>
-<span class="linenr">25: </span><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">m</span> *<span style="color: #ECBE7B;">Mux</span>) <span style="color: #c678dd;">recvLoop</span>() {
-<span class="linenr">26: </span>    <span style="color: #51afef;">for</span> {
-<span class="linenr">27: </span>        <span style="color: #dcaeea;">reply</span> := m.srv.<span style="color: #c678dd;">Recv</span>()
-<span class="linenr">28: </span>        <span style="color: #dcaeea;">tag</span> := m.srv.<span style="color: #c678dd;">ReadTag</span>(reply)
-<span class="linenr">29: </span>        m.mu.<span style="color: #c678dd;">Lock</span>()
-<span class="linenr">30: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">get the reply channel</span>
-<span class="linenr">31: </span>        <span style="color: #dcaeea;">done</span> := m.pending[tag]
-<span class="linenr">32: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">clear the channel since the message loop</span>
-<span class="linenr">33: </span>        <span style="color: #5B6268;">// </span><span style="color: #5B6268;">is complete</span>
-<span class="linenr">34: </span>        <span style="color: #c678dd;">delete</span>(m.pending, tag)
-<span class="linenr">35: </span>        m.mu.<span style="color: #c678dd;">Unlock</span>()
+<span class="linenr">25: </span>func (m *Mux) recvLoop() {
+<span class="linenr">26: </span>	for {
+<span class="linenr">27: </span>		reply := m.srv.Recv()
+<span class="linenr">28: </span>		tag := m.srv.ReadTag(reply)
+<span class="linenr">29: </span>		m.mu.Lock()
+<span class="linenr">30: </span>		// get the reply channel
+<span class="linenr">31: </span>		done := m.pending[tag]
+<span class="linenr">32: </span>		// clear the channel since the message loop
+<span class="linenr">33: </span>		// is complete
+<span class="linenr">34: </span>		delete(m.pending, tag)
+<span class="linenr">35: </span>		m.mu.Unlock()
 <span class="linenr">36: </span>
-<span class="linenr">37: </span>        <span style="color: #51afef;">if</span> done == <span style="color: #a9a1e1;">nil</span> {
-<span class="linenr">38: </span>            <span style="color: #c678dd;">panic</span>(<span style="color: #98be65;">"unexpected reply"</span>)
-<span class="linenr">39: </span>        }
-<span class="linenr">40: </span>        done &lt;- reply
-<span class="linenr">41: </span>    }
+<span class="linenr">37: </span>		if done == nil {
+<span class="linenr">38: </span>			panic("unexpected reply")
+<span class="linenr">39: </span>		}
+<span class="linenr">40: </span>		done &lt;- reply
+<span class="linenr">41: </span>	}
 <span class="linenr">42: </span>
 <span class="linenr">43: </span>}
 <span class="linenr">44: </span>
-<span class="linenr">45: </span><span style="color: #5B6268;">// </span><span style="color: #5B6268;">Clients call this method concurrently</span>
-<span class="linenr">46: </span><span style="color: #51afef;">func</span> (<span style="color: #dcaeea;">m</span> *<span style="color: #ECBE7B;">Mux</span>) <span style="color: #c678dd;">Call</span>(<span style="color: #dcaeea;">args</span> <span style="color: #ECBE7B;">Msg</span>) (<span style="color: #dcaeea;">reply</span> <span style="color: #ECBE7B;">Msg</span>) {
-<span class="linenr">47: </span>    <span style="color: #dcaeea;">tag</span> := m.srv.<span style="color: #c678dd;">ReadTag</span>(args)
-<span class="linenr">48: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">to record which message should reply</span>
-<span class="linenr">49: </span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">to which client</span>
-<span class="linenr">50: </span>    <span style="color: #dcaeea;">done</span> := <span style="color: #c678dd;">make</span>(<span style="color: #51afef;">chan</span> <span style="color: #ECBE7B;">Msg</span>, <span style="color: #da8548; font-weight: bold;">1</span>)
-<span class="linenr">51: </span>    m.mu.<span style="color: #c678dd;">Lock</span>()
-<span class="linenr">52: </span>    <span style="color: #51afef;">if</span> m.pending[tag] != <span style="color: #a9a1e1;">nil</span> {
-<span class="linenr">53: </span>        m.mu.<span style="color: #c678dd;">Unlock</span>()
-<span class="linenr">54: </span>        <span style="color: #c678dd;">panic</span>(<span style="color: #98be65;">"duplicate request"</span>)
-<span class="linenr">55: </span>    }
-<span class="linenr">56: </span>    m.pending[tag] = done
-<span class="linenr">57: </span>    m.mu.<span style="color: #c678dd;">Unlock</span>()
-<span class="linenr">58: </span>    m.send &lt;- args
-<span class="linenr">59: </span>    <span style="color: #51afef;">return</span> &lt;-done <span style="color: #5B6268;">// </span><span style="color: #5B6268;">hang until a reply is received</span>
+<span class="linenr">45: </span>// Clients call this method concurrently
+<span class="linenr">46: </span>func (m *Mux) Call(args Msg) (reply Msg) {
+<span class="linenr">47: </span>	tag := m.srv.ReadTag(args)
+<span class="linenr">48: </span>	// to record which message should reply
+<span class="linenr">49: </span>	// to which client
+<span class="linenr">50: </span>	done := make(chan Msg, 1)
+<span class="linenr">51: </span>	m.mu.Lock()
+<span class="linenr">52: </span>	if m.pending[tag] != nil {
+<span class="linenr">53: </span>		m.mu.Unlock()
+<span class="linenr">54: </span>		panic("duplicate request")
+<span class="linenr">55: </span>	}
+<span class="linenr">56: </span>	m.pending[tag] = done
+<span class="linenr">57: </span>	m.mu.Unlock()
+<span class="linenr">58: </span>	m.send &lt;- args
+<span class="linenr">59: </span>	return &lt;-done // hang until a reply is received
 <span class="linenr">60: </span>}
-</pre>
+</code></pre>
 </div></li>
 </ul>
 </div>
 </div>
-<div class="taglist"><a href="https://chenyo.me/tags.html">Tags</a>: <a href="https://chenyo.me/tag-go.html">go</a> <a href="https://chenyo.me/tag-design-pattern.html">design-pattern</a> <a href="https://chenyo.me/tag-study.html">study</a> </div></div>
+<div class="taglist"><a href="https://chenyo.me/tags.html"><span class="tag-label">Tags</span></a><span class="tag-separator">: </span><span class="taglist__tags"><a href="https://chenyo.me/tag-go.html" class="tag" data-tag="go" data-index="0">go</a> <a href="https://chenyo.me/tag-design-pattern.html" class="tag" data-tag="design-pattern" data-index="1">design-pattern</a> <a href="https://chenyo.me/tag-study.html" class="tag" data-tag="study" data-index="2">study</a> </span></div></div>
 <div id="postamble" class="status"><div id="search-results"></div>
       <footer>
-        <div class="footer-content">
-        <div class="footer-left">
-        <p>© 2024 chenyo. Some rights reserved.</p>
-        <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">
-        <img alt="Creative Commons License" style="border-width: 0"
-        src="https://i.creativecommons.org/l/by-nc/4.0/88x31.png"/>
-        </a>
-        </div>
+        <p>© 2025 chenyo. Some rights reserved.</p>
         <div class="social-links">
-          <a href="https://t.me/chenyo17" target="_blank" rel="noopener noreferrer">
+          <a href="https://t.me/feihuadawangjiushiwo" target="_blank" rel="noopener noreferrer">
           <i class="fab fa-telegram"></i>
           </a>
           <a href="https://github.com/chenyo-17" target="_blank" rel="noopener noreferrer">
