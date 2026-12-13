@@ -41,14 +41,14 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orge4d53be">1. Basic html structure</a></li>
-<li><a href="#orgdae5588">2. Tags</a></li>
-<li><a href="#orge6254d3">3. Attributes</a></li>
-<li><a href="#orgd36e698">4. Javascript</a>
+<li><a href="#org6a6d9b8">1. Basic html structure</a></li>
+<li><a href="#orga81785c">2. Tags</a></li>
+<li><a href="#org1c643dc">3. Attributes</a></li>
+<li><a href="#org435b5a1">4. Javascript</a>
 <ul>
-<li><a href="#orgb3da48b">4.1. Fetch from an HTML URL</a></li>
-<li><a href="#org6145409">4.2. Modify a DOM</a></li>
-<li><a href="#org6a9beac">4.3. Syntax</a></li>
+<li><a href="#org216ce7f">4.1. Fetch from an HTML URL</a></li>
+<li><a href="#org3526ded">4.2. Modify a DOM</a></li>
+<li><a href="#orgfe595fd">4.3. Syntax</a></li>
 </ul>
 </li>
 </ul>
@@ -57,8 +57,8 @@
 <p>
 This post records the basic web development knowledge I have learned in practice.
 </p>
-<div id="outline-container-orge4d53be" class="outline-2">
-<h2 id="orge4d53be"><span class="section-number-2">1.</span> Basic html structure</h2>
+<div id="outline-container-org6a6d9b8" class="outline-2">
+<h2 id="org6a6d9b8"><span class="section-number-2">1.</span> Basic html structure</h2>
 <div class="outline-text-2" id="text-1">
 <div class="org-src-container">
 <pre class="src src-html"><code>&lt;<span style="color: #51afef;">!DOCTYPE</span> html&gt;
@@ -108,8 +108,8 @@ This post records the basic web development knowledge I have learned in practice
 </div>
 </div>
 </div>
-<div id="outline-container-orgdae5588" class="outline-2">
-<h2 id="orgdae5588"><span class="section-number-2">2.</span> Tags</h2>
+<div id="outline-container-orga81785c" class="outline-2">
+<h2 id="orga81785c"><span class="section-number-2">2.</span> Tags</h2>
 <div class="outline-text-2" id="text-2">
 <ul class="org-ul">
 <li><code class="src src-html">&lt;<span style="color: #c678dd;">a</span>&gt;</code>: contain links; have following attributes:
@@ -122,8 +122,8 @@ This post records the basic web development knowledge I have learned in practice
 </ul>
 </div>
 </div>
-<div id="outline-container-orge6254d3" class="outline-2">
-<h2 id="orge6254d3"><span class="section-number-2">3.</span> Attributes</h2>
+<div id="outline-container-org1c643dc" class="outline-2">
+<h2 id="org1c643dc"><span class="section-number-2">3.</span> Attributes</h2>
 <div class="outline-text-2" id="text-3">
 <ul class="org-ul">
 <li><code class="src src-html"><span style="color: #dcaeea;">id</span>="home"</code>:
@@ -133,12 +133,12 @@ This post records the basic web development knowledge I have learned in practice
 </ul>
 </div>
 </div>
-<div id="outline-container-orgd36e698" class="outline-2">
-<h2 id="orgd36e698"><span class="section-number-2">4.</span> Javascript</h2>
+<div id="outline-container-org435b5a1" class="outline-2">
+<h2 id="org435b5a1"><span class="section-number-2">4.</span> Javascript</h2>
 <div class="outline-text-2" id="text-4">
 </div>
-<div id="outline-container-orgb3da48b" class="outline-3">
-<h3 id="orgb3da48b"><span class="section-number-3">4.1.</span> Fetch from an HTML URL</h3>
+<div id="outline-container-org216ce7f" class="outline-3">
+<h3 id="org216ce7f"><span class="section-number-3">4.1.</span> Fetch from an HTML URL</h3>
 <div class="outline-text-3" id="text-4-1">
 <ol class="org-ol">
 <li><code class="src src-js"><span style="color: #51afef;">await</span> fetch(url)</code>: returns a <code class="src src-js">Response</code> object.
@@ -155,16 +155,16 @@ This post records the basic web development knowledge I have learned in practice
 </ol>
 </div>
 </div>
-<div id="outline-container-org6145409" class="outline-3">
-<h3 id="org6145409"><span class="section-number-3">4.2.</span> Modify a DOM</h3>
+<div id="outline-container-org3526ded" class="outline-3">
+<h3 id="org3526ded"><span class="section-number-3">4.2.</span> Modify a DOM</h3>
 <div class="outline-text-3" id="text-4-2">
 <ul class="org-ul">
 <li><code class="src src-js">content.querySelector(<span style="color: #98be65;">".taglist"</span>).remove()</code>: removes the element from the DOM, i.e., it modifies <code class="src src-js">content</code>.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org6a9beac" class="outline-3">
-<h3 id="org6a9beac"><span class="section-number-3">4.3.</span> Syntax</h3>
+<div id="outline-container-orgfe595fd" class="outline-3">
+<h3 id="orgfe595fd"><span class="section-number-3">4.3.</span> Syntax</h3>
 <div class="outline-text-3" id="text-4-3">
 <ul class="org-ul">
 <li><code class="src src-js"><span style="color: #51afef;">const</span> <span style="color: #dcaeea;">escapedQuery</span> = query.replace(<span style="color: #98be65;">/[.*+?^${}()|[\]\\]/</span>g, <span style="color: #98be65;">"\\$&amp;"</span>)</code>: add a backslash to any special character in the query; <code>$&amp;</code> is a special pattern used in Javascript&rsquo;s <code class="src src-js">replacement</code> method.</li>
@@ -175,7 +175,7 @@ This post records the basic web development knowledge I have learned in practice
 <div class="taglist"><a href="https://chenyo.me/tags.html"><span class="tag-label">Tags</span></a><span class="tag-separator">: </span><span class="taglist__tags"><a href="https://chenyo.me/tag-web.html" class="tag" data-tag="web" data-index="0">web</a> <a href="https://chenyo.me/tag-app.html" class="tag" data-tag="app" data-index="1">app</a> </span></div></div>
 <div id="postamble" class="status"><div id="search-results"></div>
       <footer>
-        <p>© 2025 chenyo. Some rights reserved.</p>
+        <p>© 2026 chenyo. Some rights reserved.</p>
         <div class="social-links">
           <a href="https://t.me/feihuadawangjiushiwo" target="_blank" rel="noopener noreferrer">
           <i class="fab fa-telegram"></i>

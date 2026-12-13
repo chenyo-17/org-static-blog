@@ -41,29 +41,29 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgab03d97">1. Concurrency vs Parallelism</a></li>
-<li><a href="#org9062ecd">2. Use goroutines for states</a>
+<li><a href="#org02e5889">1. Concurrency vs Parallelism</a></li>
+<li><a href="#org6b02d9a">2. Use goroutines for states</a>
 <ul>
-<li><a href="#org5554f35">2.1. Matching a regex</a></li>
-<li><a href="#org74aa832">2.2. When the state variable cannot be avoided</a></li>
+<li><a href="#org2c5b771">2.1. Matching a regex</a></li>
+<li><a href="#orga6b5455">2.2. When the state variable cannot be avoided</a></li>
 </ul>
 </li>
-<li><a href="#org2b4df7d">3. Pattern 1: publish/subscribe server</a>
+<li><a href="#org5584de3">3. Pattern 1: publish/subscribe server</a>
 <ul>
-<li><a href="#org2705ada">3.1. Options for slow goroutines</a></li>
+<li><a href="#org804339e">3.1. Options for slow goroutines</a></li>
 </ul>
 </li>
-<li><a href="#orgf4743b9">4. Pattern 2: work scheduler</a></li>
-<li><a href="#org910af3d">5. Pattern 3: replicated service client</a></li>
-<li><a href="#orgbb4b7aa">6. Pattern 4: Protocol multiplexer</a></li>
+<li><a href="#org589bdde">4. Pattern 2: work scheduler</a></li>
+<li><a href="#orgcd53693">5. Pattern 3: replicated service client</a></li>
+<li><a href="#orgba56ca2">6. Pattern 4: Protocol multiplexer</a></li>
 </ul>
 </div>
 </nav>
 <p>
 This a personal note for the <a href="https://www.youtube.com/watch?v=IdCbMO0Ey9I">Russ Cox guest lecture</a>.
 </p>
-<div id="outline-container-orgab03d97" class="outline-2">
-<h2 id="orgab03d97"><span class="section-number-2">1.</span> Concurrency vs Parallelism</h2>
+<div id="outline-container-org02e5889" class="outline-2">
+<h2 id="org02e5889"><span class="section-number-2">1.</span> Concurrency vs Parallelism</h2>
 <div class="outline-text-2" id="text-1">
 <ul class="org-ul">
 <li>Concurrency: write a program to handle lot of things at once
@@ -74,12 +74,12 @@ This a personal note for the <a href="https://www.youtube.com/watch?v=IdCbMO0Ey9
 </ul>
 </div>
 </div>
-<div id="outline-container-org9062ecd" class="outline-2">
-<h2 id="org9062ecd"><span class="section-number-2">2.</span> Use goroutines for states</h2>
+<div id="outline-container-org6b02d9a" class="outline-2">
+<h2 id="org6b02d9a"><span class="section-number-2">2.</span> Use goroutines for states</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-org5554f35" class="outline-3">
-<h3 id="org5554f35"><span class="section-number-3">2.1.</span> Matching a regex</h3>
+<div id="outline-container-org2c5b771" class="outline-3">
+<h3 id="org2c5b771"><span class="section-number-3">2.1.</span> Matching a regex</h3>
 <div class="outline-text-3" id="text-2-1">
 <ul class="org-ul">
 <li>return if a given string matches a regex: start with <code>"</code>, contains arbitrary escape sequence and ends with <code>"</code></li>
@@ -136,8 +136,8 @@ clear logic: store states in the code
 </ul>
 </div>
 </div>
-<div id="outline-container-org74aa832" class="outline-3">
-<h3 id="org74aa832"><span class="section-number-3">2.2.</span> When the state variable cannot be avoided</h3>
+<div id="outline-container-orga6b5455" class="outline-3">
+<h3 id="orga6b5455"><span class="section-number-3">2.2.</span> When the state variable cannot be avoided</h3>
 <div class="outline-text-3" id="text-2-2">
 <ul class="org-ul">
 <li><p>
@@ -239,8 +239,8 @@ use additional goroutines to hold states
 </div>
 </div>
 </div>
-<div id="outline-container-org2b4df7d" class="outline-2">
-<h2 id="org2b4df7d"><span class="section-number-2">3.</span> Pattern 1: publish/subscribe server</h2>
+<div id="outline-container-org5584de3" class="outline-2">
+<h2 id="org5584de3"><span class="section-number-2">3.</span> Pattern 1: publish/subscribe server</h2>
 <div class="outline-text-2" id="text-3">
 <ul class="org-ul">
 <li>the information goes one way: server -&gt; client</li>
@@ -292,8 +292,8 @@ prefer <code>defer</code> when unlocking the mutex
 </div></li>
 </ul>
 </div>
-<div id="outline-container-org2705ada" class="outline-3">
-<h3 id="org2705ada"><span class="section-number-3">3.1.</span> Options for slow goroutines</h3>
+<div id="outline-container-org804339e" class="outline-3">
+<h3 id="org804339e"><span class="section-number-3">3.1.</span> Options for slow goroutines</h3>
 <div class="outline-text-3" id="text-3-1">
 <ul class="org-ul">
 <li>slow down event generation</li>
@@ -410,8 +410,8 @@ convert mutexes into goroutines, not suitable for Raft where state transition is
 </div>
 </div>
 </div>
-<div id="outline-container-orgf4743b9" class="outline-2">
-<h2 id="orgf4743b9"><span class="section-number-2">4.</span> Pattern 2: work scheduler</h2>
+<div id="outline-container-org589bdde" class="outline-2">
+<h2 id="org589bdde"><span class="section-number-2">4.</span> Pattern 2: work scheduler</h2>
 <div class="outline-text-2" id="text-4">
 <ul class="org-ul">
 <li><p>
@@ -556,8 +556,8 @@ Optimization for the above code: while the task loop creates goroutines \(M\) ti
 </ul>
 </div>
 </div>
-<div id="outline-container-org910af3d" class="outline-2">
-<h2 id="org910af3d"><span class="section-number-2">5.</span> Pattern 3: replicated service client</h2>
+<div id="outline-container-orgcd53693" class="outline-2">
+<h2 id="orgcd53693"><span class="section-number-2">5.</span> Pattern 3: replicated service client</h2>
 <div class="outline-text-2" id="text-5">
 <ul class="org-ul">
 <li><p>
@@ -618,8 +618,8 @@ Done:
 </ul>
 </div>
 </div>
-<div id="outline-container-orgbb4b7aa" class="outline-2">
-<h2 id="orgbb4b7aa"><span class="section-number-2">6.</span> Pattern 4: Protocol multiplexer</h2>
+<div id="outline-container-orgba56ca2" class="outline-2">
+<h2 id="orgba56ca2"><span class="section-number-2">6.</span> Pattern 4: Protocol multiplexer</h2>
 <div class="outline-text-2" id="text-6">
 <ul class="org-ul">
 <li><p>
@@ -727,7 +727,7 @@ The mux maintains a channel to queue unsent requests and a channel to queue unse
 <div class="taglist"><a href="https://chenyo.me/tags.html"><span class="tag-label">Tags</span></a><span class="tag-separator">: </span><span class="taglist__tags"><a href="https://chenyo.me/tag-go.html" class="tag" data-tag="go" data-index="0">go</a> <a href="https://chenyo.me/tag-design-pattern.html" class="tag" data-tag="design-pattern" data-index="1">design-pattern</a> <a href="https://chenyo.me/tag-study.html" class="tag" data-tag="study" data-index="2">study</a> </span></div></div>
 <div id="postamble" class="status"><div id="search-results"></div>
       <footer>
-        <p>© 2025 chenyo. Some rights reserved.</p>
+        <p>© 2026 chenyo. Some rights reserved.</p>
         <div class="social-links">
           <a href="https://t.me/feihuadawangjiushiwo" target="_blank" rel="noopener noreferrer">
           <i class="fab fa-telegram"></i>

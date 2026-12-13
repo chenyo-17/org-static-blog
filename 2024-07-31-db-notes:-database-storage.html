@@ -41,65 +41,65 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org88f851b">1. Data storage</a>
+<li><a href="#org2b5c5c6">1. Data storage</a>
 <ul>
-<li><a href="#orgf7af636">1.1. Volatile device</a></li>
-<li><a href="#org4d1ac1b">1.2. Non-volatile device</a></li>
-<li><a href="#org5dc8327">1.3. Storage hierarchy</a></li>
-<li><a href="#orgc66a7e6">1.4. Persistent memory</a></li>
-<li><a href="#org5bc402e">1.5. NVM (non-volatile memory express)</a></li>
+<li><a href="#org5183e6c">1.1. Volatile device</a></li>
+<li><a href="#org1a3d893">1.2. Non-volatile device</a></li>
+<li><a href="#org14450c1">1.3. Storage hierarchy</a></li>
+<li><a href="#org62d39f3">1.4. Persistent memory</a></li>
+<li><a href="#org43251b2">1.5. NVM (non-volatile memory express)</a></li>
 </ul>
 </li>
-<li><a href="#orgc2c309d">2. DBMS architecture</a>
+<li><a href="#org7ddeb3b">2. DBMS architecture</a>
 <ul>
-<li><a href="#org803c00c">2.1. Why not OS</a></li>
+<li><a href="#org58f0bb4">2.1. Why not OS</a></li>
 </ul>
 </li>
-<li><a href="#orgbafa974">3. Database pages</a>
+<li><a href="#org9432764">3. Database pages</a>
 <ul>
-<li><a href="#org8c6d05a">3.1. Hardware page</a></li>
+<li><a href="#orgf796755">3.1. Hardware page</a></li>
 </ul>
 </li>
-<li><a href="#orgc0902ef">4. Database heap</a></li>
-<li><a href="#org35d20ed">5. Page layout</a>
+<li><a href="#org3bd0c60">4. Database heap</a></li>
+<li><a href="#orgd847cf8">5. Page layout</a>
 <ul>
-<li><a href="#org77619a5">5.1. Slotted-pages</a></li>
-<li><a href="#orgd0413eb">5.2. Log-structured</a>
+<li><a href="#orgb9e5998">5.1. Slotted-pages</a></li>
+<li><a href="#orgeb883dc">5.2. Log-structured</a>
 <ul>
-<li><a href="#org5022050">5.2.1. Log compaction</a></li>
+<li><a href="#org9b47357">5.2.1. Log compaction</a></li>
 </ul>
 </li>
-<li><a href="#orgcb08e5c">5.3. Index-organized storage</a></li>
+<li><a href="#orgaa501c1">5.3. Index-organized storage</a></li>
 </ul>
 </li>
-<li><a href="#org2939894">6. Tuple layout</a>
+<li><a href="#org8c80fff">6. Tuple layout</a>
 <ul>
-<li><a href="#orgda6b420">6.1. Denormalized tuple data</a></li>
+<li><a href="#org2126be5">6.1. Denormalized tuple data</a></li>
 </ul>
 </li>
-<li><a href="#org34f70ad">7. Data representation</a>
+<li><a href="#orgc810cba">7. Data representation</a>
 <ul>
-<li><a href="#org8c33e34">7.1. Integers</a></li>
-<li><a href="#orgbe86286">7.2. Variable precision numbers</a></li>
-<li><a href="#orgcc97835">7.3. Fixed-point precision numbers</a></li>
-<li><a href="#orgda0707b">7.4. Variable-length data</a></li>
-<li><a href="#org0d01fab">7.5. Dates/Times</a></li>
-<li><a href="#orgd8b581a">7.6. Null</a></li>
+<li><a href="#org3ba84dc">7.1. Integers</a></li>
+<li><a href="#org4e7549d">7.2. Variable precision numbers</a></li>
+<li><a href="#orgeb24195">7.3. Fixed-point precision numbers</a></li>
+<li><a href="#orgaebe7e3">7.4. Variable-length data</a></li>
+<li><a href="#org646e093">7.5. Dates/Times</a></li>
+<li><a href="#orgcd2fd55">7.6. Null</a></li>
 </ul>
 </li>
-<li><a href="#org93e8c14">8. System catalogs</a></li>
+<li><a href="#orga317fa4">8. System catalogs</a></li>
 </ul>
 </div>
 </nav>
 <p>
 This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall2023/notes/03-storage1.pdf">CMU 15-445 L3 notes</a> and <a href="https://15445.courses.cs.cmu.edu/fall2023/notes/04-storage2.pdf">CMU 15-445 L4 notes</a>.
 </p>
-<div id="outline-container-org88f851b" class="outline-2">
-<h2 id="org88f851b"><span class="section-number-2">1.</span> Data storage</h2>
+<div id="outline-container-org2b5c5c6" class="outline-2">
+<h2 id="org2b5c5c6"><span class="section-number-2">1.</span> Data storage</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-orgf7af636" class="outline-3">
-<h3 id="orgf7af636"><span class="section-number-3">1.1.</span> Volatile device</h3>
+<div id="outline-container-org5183e6c" class="outline-3">
+<h3 id="org5183e6c"><span class="section-number-3">1.1.</span> Volatile device</h3>
 <div class="outline-text-3" id="text-1-1">
 <ul class="org-ul">
 <li>The data is lost once the power is off.</li>
@@ -108,8 +108,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </ul>
 </div>
 </div>
-<div id="outline-container-org4d1ac1b" class="outline-3">
-<h3 id="org4d1ac1b"><span class="section-number-3">1.2.</span> Non-volatile device</h3>
+<div id="outline-container-org1a3d893" class="outline-3">
+<h3 id="org1a3d893"><span class="section-number-3">1.2.</span> Non-volatile device</h3>
 <div class="outline-text-3" id="text-1-2">
 <ul class="org-ul">
 <li>The data is retained after the power is off.</li>
@@ -119,16 +119,16 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </ul>
 </div>
 </div>
-<div id="outline-container-org5dc8327" class="outline-3">
-<h3 id="org5dc8327"><span class="section-number-3">1.3.</span> Storage hierarchy</h3>
+<div id="outline-container-org14450c1" class="outline-3">
+<h3 id="org14450c1"><span class="section-number-3">1.3.</span> Storage hierarchy</h3>
 <div class="outline-text-3" id="text-1-3">
 <ul class="org-ul">
 <li>Close to CPU: faster, smaller, more expensive.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc66a7e6" class="outline-3">
-<h3 id="orgc66a7e6"><span class="section-number-3">1.4.</span> Persistent memory</h3>
+<div id="outline-container-org62d39f3" class="outline-3">
+<h3 id="org62d39f3"><span class="section-number-3">1.4.</span> Persistent memory</h3>
 <div class="outline-text-3" id="text-1-4">
 <ul class="org-ul">
 <li>As fast as DRAM, with the persistence of disk.</li>
@@ -137,8 +137,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </ul>
 </div>
 </div>
-<div id="outline-container-org5bc402e" class="outline-3">
-<h3 id="org5bc402e"><span class="section-number-3">1.5.</span> NVM (non-volatile memory express)</h3>
+<div id="outline-container-org43251b2" class="outline-3">
+<h3 id="org43251b2"><span class="section-number-3">1.5.</span> NVM (non-volatile memory express)</h3>
 <div class="outline-text-3" id="text-1-5">
 <ul class="org-ul">
 <li>NAND flash drives that connect over an improved hardware interface to allow faster transfer.</li>
@@ -146,8 +146,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </div>
 </div>
 </div>
-<div id="outline-container-orgc2c309d" class="outline-2">
-<h2 id="orgc2c309d"><span class="section-number-2">2.</span> DBMS architecture</h2>
+<div id="outline-container-org7ddeb3b" class="outline-2">
+<h2 id="org7ddeb3b"><span class="section-number-2">2.</span> DBMS architecture</h2>
 <div class="outline-text-2" id="text-2">
 <ul class="org-ul">
 <li>Primary storage location of the database is on disks.</li>
@@ -156,8 +156,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 <li>To execute the query, the execution engine asks the buffer pool for a page; the buffer pool brings the page to the memory, gives the execution engine the page pointer, and ensures the page is retained in the memory while being executed.</li>
 </ul>
 </div>
-<div id="outline-container-org803c00c" class="outline-3">
-<h3 id="org803c00c"><span class="section-number-3">2.1.</span> Why not OS</h3>
+<div id="outline-container-org58f0bb4" class="outline-3">
+<h3 id="org58f0bb4"><span class="section-number-3">2.1.</span> Why not OS</h3>
 <div class="outline-text-3" id="text-2-1">
 <ul class="org-ul">
 <li>The architecture is like virtual memory: a large address space and a place for the OS to bring the pages from the disk.</li>
@@ -174,8 +174,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </div>
 </div>
 </div>
-<div id="outline-container-orgbafa974" class="outline-2">
-<h2 id="orgbafa974"><span class="section-number-2">3.</span> Database pages</h2>
+<div id="outline-container-org9432764" class="outline-2">
+<h2 id="org9432764"><span class="section-number-2">3.</span> Database pages</h2>
 <div class="outline-text-2" id="text-3">
 <ul class="org-ul">
 <li>Usually fixed-sized blocks of data.</li>
@@ -184,8 +184,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 <li>Each page is given a unique id, which can be mapped to the file path and offset to find the page.</li>
 </ul>
 </div>
-<div id="outline-container-org8c6d05a" class="outline-3">
-<h3 id="org8c6d05a"><span class="section-number-3">3.1.</span> Hardware page</h3>
+<div id="outline-container-orgf796755" class="outline-3">
+<h3 id="orgf796755"><span class="section-number-3">3.1.</span> Hardware page</h3>
 <div class="outline-text-3" id="text-3-1">
 <ul class="org-ul">
 <li>The storage that a device guarantees an atomic write, i.e., if the hardware page is 4KB and the DBMS tries to write 4KB to the disk, either all 4KB is written or none is.</li>
@@ -194,8 +194,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </div>
 </div>
 </div>
-<div id="outline-container-orgc0902ef" class="outline-2">
-<h2 id="orgc0902ef"><span class="section-number-2">4.</span> Database heap</h2>
+<div id="outline-container-org3bd0c60" class="outline-2">
+<h2 id="org3bd0c60"><span class="section-number-2">4.</span> Database heap</h2>
 <div class="outline-text-2" id="text-4">
 <ul class="org-ul">
 <li>A heap file (e.g., a table) is an unordered collection of pages where tuples are stored in random order.</li>
@@ -210,16 +210,16 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </ul>
 </div>
 </div>
-<div id="outline-container-org35d20ed" class="outline-2">
-<h2 id="org35d20ed"><span class="section-number-2">5.</span> Page layout</h2>
+<div id="outline-container-orgd847cf8" class="outline-2">
+<h2 id="orgd847cf8"><span class="section-number-2">5.</span> Page layout</h2>
 <div class="outline-text-2" id="text-5">
 <ul class="org-ul">
 <li>Each page includes a header to record the page meta-data, e.g., page size, checksum, version.</li>
 <li>Two main approaches to laying out data in pages: slotted-pages and log-structured.</li>
 </ul>
 </div>
-<div id="outline-container-org77619a5" class="outline-3">
-<h3 id="org77619a5"><span class="section-number-3">5.1.</span> Slotted-pages</h3>
+<div id="outline-container-orgb9e5998" class="outline-3">
+<h3 id="orgb9e5998"><span class="section-number-3">5.1.</span> Slotted-pages</h3>
 <div class="outline-text-3" id="text-5-1">
 <ul class="org-ul">
 <li>The header keeps track of the number of used slots, the offset of the starting of each slot.</li>
@@ -232,15 +232,15 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </ul>
 
 
-<figure id="org2548933">
+<figure id="org79237de">
 <img src="https://miro.medium.com/v2/resize:fit:935/1*7AuKrdEJQpfRYhavwWzwhg.png" alt="1*7AuKrdEJQpfRYhavwWzwhg.png" align="center" width="400px">
 
 <figcaption><span class="figure-number">Figure 1: </span>Slotted pages (<a href="https://miro.medium.com/v2/resize:fit:935/1*7AuKrdEJQpfRYhavwWzwhg.png">Source</a>)</figcaption>
 </figure>
 </div>
 </div>
-<div id="outline-container-orgd0413eb" class="outline-3">
-<h3 id="orgd0413eb"><span class="section-number-3">5.2.</span> Log-structured</h3>
+<div id="outline-container-orgeb883dc" class="outline-3">
+<h3 id="orgeb883dc"><span class="section-number-3">5.2.</span> Log-structured</h3>
 <div class="outline-text-3" id="text-5-2">
 <ul class="org-ul">
 <li>Only allows creations of new pages and no overwrites.</li>
@@ -248,8 +248,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 <li>Potentially slow reads; can be optimized by bookkeeping the latest write of each tuple.</li>
 </ul>
 </div>
-<div id="outline-container-org5022050" class="outline-4">
-<h4 id="org5022050"><span class="section-number-4">5.2.1.</span> Log compaction</h4>
+<div id="outline-container-org9b47357" class="outline-4">
+<h4 id="org9b47357"><span class="section-number-4">5.2.1.</span> Log compaction</h4>
 <div class="outline-text-4" id="text-5-2-1">
 <ul class="org-ul">
 <li>Take only the most recent change for each tuple across several pages.</li>
@@ -261,8 +261,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </div>
 </div>
 </div>
-<div id="outline-container-orgcb08e5c" class="outline-3">
-<h3 id="orgcb08e5c"><span class="section-number-3">5.3.</span> Index-organized storage</h3>
+<div id="outline-container-orgaa501c1" class="outline-3">
+<h3 id="orgaa501c1"><span class="section-number-3">5.3.</span> Index-organized storage</h3>
 <div class="outline-text-3" id="text-5-3">
 <ul class="org-ul">
 <li>Both page-oriented and log-structured storage rely on additional index to find a tuple since tables are inherently unsorted.</li>
@@ -271,7 +271,7 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </ul>
 
 
-<figure id="org322d99a">
+<figure id="orga72a428">
 <img src="https://docs.oracle.com/en/database/oracle/oracle-database/21/cncpt/img/cncpt272.gif" alt="cncpt272.gif" align="center" width="400px">
 
 <figcaption><span class="figure-number">Figure 2: </span>Index-organized storage (<a href="https://docs.oracle.com/en/database/oracle/oracle-database/21/cncpt/img/cncpt272.gif">Source</a>)</figcaption>
@@ -279,8 +279,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </div>
 </div>
 </div>
-<div id="outline-container-org2939894" class="outline-2">
-<h2 id="org2939894"><span class="section-number-2">6.</span> Tuple layout</h2>
+<div id="outline-container-org8c80fff" class="outline-2">
+<h2 id="org8c80fff"><span class="section-number-2">6.</span> Tuple layout</h2>
 <div class="outline-text-2" id="text-6">
 <ul class="org-ul">
 <li>Tuple: a sequence of bytes for a DBMS to decode.</li>
@@ -289,8 +289,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 <li>Unique id: usually page id + offset/slot; an application cannot rely on it to mean anything.</li>
 </ul>
 </div>
-<div id="outline-container-orgda6b420" class="outline-3">
-<h3 id="orgda6b420"><span class="section-number-3">6.1.</span> Denormalized tuple data</h3>
+<div id="outline-container-org2126be5" class="outline-3">
+<h3 id="org2126be5"><span class="section-number-3">6.1.</span> Denormalized tuple data</h3>
 <div class="outline-text-3" id="text-6-1">
 <ul class="org-ul">
 <li>If two tables are related, a DBMS can &ldquo;pre-join&rdquo; them so that the tables are on the same page.</li>
@@ -299,8 +299,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </div>
 </div>
 </div>
-<div id="outline-container-org34f70ad" class="outline-2">
-<h2 id="org34f70ad"><span class="section-number-2">7.</span> Data representation</h2>
+<div id="outline-container-orgc810cba" class="outline-2">
+<h2 id="orgc810cba"><span class="section-number-2">7.</span> Data representation</h2>
 <div class="outline-text-2" id="text-7">
 <ul class="org-ul">
 <li>A data representation scheme specifies how a DBMS stores the bytes of a tuple.</li>
@@ -308,8 +308,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 <li>5 high level data types stored in a tuple: integer, variable-precision numbers, fixed-point precision numbers, variable length values, dates/times.</li>
 </ul>
 </div>
-<div id="outline-container-org8c33e34" class="outline-3">
-<h3 id="org8c33e34"><span class="section-number-3">7.1.</span> Integers</h3>
+<div id="outline-container-org3ba84dc" class="outline-3">
+<h3 id="org3ba84dc"><span class="section-number-3">7.1.</span> Integers</h3>
 <div class="outline-text-3" id="text-7-1">
 <ul class="org-ul">
 <li>Fixed length, usually stored using the DBMS native C/C++ types.</li>
@@ -317,8 +317,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </ul>
 </div>
 </div>
-<div id="outline-container-orgbe86286" class="outline-3">
-<h3 id="orgbe86286"><span class="section-number-3">7.2.</span> Variable precision numbers</h3>
+<div id="outline-container-org4e7549d" class="outline-3">
+<h3 id="org4e7549d"><span class="section-number-3">7.2.</span> Variable precision numbers</h3>
 <div class="outline-text-3" id="text-7-2">
 <ul class="org-ul">
 <li>Inexact, variable-precision numeric types; fast than arbitrary precision numbers.</li>
@@ -327,8 +327,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </ul>
 </div>
 </div>
-<div id="outline-container-orgcc97835" class="outline-3">
-<h3 id="orgcc97835"><span class="section-number-3">7.3.</span> Fixed-point precision numbers</h3>
+<div id="outline-container-orgeb24195" class="outline-3">
+<h3 id="orgeb24195"><span class="section-number-3">7.3.</span> Fixed-point precision numbers</h3>
 <div class="outline-text-3" id="text-7-3">
 <ul class="org-ul">
 <li>Arbitrary precision data type stored in exact, variable-length binary representation (almost like a string) with additional meta-data (e.g., length, decimal position).</li>
@@ -336,8 +336,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </ul>
 </div>
 </div>
-<div id="outline-container-orgda0707b" class="outline-3">
-<h3 id="orgda0707b"><span class="section-number-3">7.4.</span> Variable-length data</h3>
+<div id="outline-container-orgaebe7e3" class="outline-3">
+<h3 id="orgaebe7e3"><span class="section-number-3">7.4.</span> Variable-length data</h3>
 <div class="outline-text-3" id="text-7-4">
 <ul class="org-ul">
 <li>Represent data of arbitrary length, usually stored with a header to keep the track of the length and the checksum.</li>
@@ -347,8 +347,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </ul>
 </div>
 </div>
-<div id="outline-container-org0d01fab" class="outline-3">
-<h3 id="org0d01fab"><span class="section-number-3">7.5.</span> Dates/Times</h3>
+<div id="outline-container-org646e093" class="outline-3">
+<h3 id="org646e093"><span class="section-number-3">7.5.</span> Dates/Times</h3>
 <div class="outline-text-3" id="text-7-5">
 <ul class="org-ul">
 <li>Usually represented as unit time, e.g., micro/milli-seconds.</li>
@@ -356,8 +356,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </ul>
 </div>
 </div>
-<div id="outline-container-orgd8b581a" class="outline-3">
-<h3 id="orgd8b581a"><span class="section-number-3">7.6.</span> Null</h3>
+<div id="outline-container-orgcd2fd55" class="outline-3">
+<h3 id="orgcd2fd55"><span class="section-number-3">7.6.</span> Null</h3>
 <div class="outline-text-3" id="text-7-6">
 <ul class="org-ul">
 <li>3 common approaches to represent nulls:
@@ -370,8 +370,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </div>
 </div>
 </div>
-<div id="outline-container-org93e8c14" class="outline-2">
-<h2 id="org93e8c14"><span class="section-number-2">8.</span> System catalogs</h2>
+<div id="outline-container-orga317fa4" class="outline-2">
+<h2 id="orga317fa4"><span class="section-number-2">8.</span> System catalogs</h2>
 <div class="outline-text-2" id="text-8">
 <ul class="org-ul">
 <li>A DBMS maintains an internal catalog table for the table meta-data, e.g., tables/columns, user permissions, table statistics.</li>
@@ -382,7 +382,7 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 <div class="taglist"><a href="https://chenyo.me/tags.html"><span class="tag-label">Tags</span></a><span class="tag-separator">: </span><span class="taglist__tags"><a href="https://chenyo.me/tag-study.html" class="tag" data-tag="study" data-index="0">study</a> <a href="https://chenyo.me/tag-database.html" class="tag" data-tag="database" data-index="1">database</a> <a href="https://chenyo.me/tag-cmu.html" class="tag" data-tag="cmu" data-index="2">cmu</a> </span></div></div>
 <div id="postamble" class="status"><div id="search-results"></div>
       <footer>
-        <p>© 2025 chenyo. Some rights reserved.</p>
+        <p>© 2026 chenyo. Some rights reserved.</p>
         <div class="social-links">
           <a href="https://t.me/feihuadawangjiushiwo" target="_blank" rel="noopener noreferrer">
           <i class="fab fa-telegram"></i>

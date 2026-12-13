@@ -41,14 +41,14 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgf57cf22">1. What happened</a></li>
-<li><a href="#org2f162d2">2. What did I do</a></li>
-<li><a href="#orgc177c4f">3. Another issue of running RPC in docker</a></li>
+<li><a href="#org28427b9">1. What happened</a></li>
+<li><a href="#org0cfb6aa">2. What did I do</a></li>
+<li><a href="#orgc8b9f30">3. Another issue of running RPC in docker</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-orgf57cf22" class="outline-2">
-<h2 id="orgf57cf22"><span class="section-number-2">1.</span> What happened</h2>
+<div id="outline-container-org28427b9" class="outline-2">
+<h2 id="org28427b9"><span class="section-number-2">1.</span> What happened</h2>
 <div class="outline-text-2" id="text-1">
 <ul class="org-ul">
 <li>Servers SA and SB have the same docker installation, and the same running container CA and CB.</li>
@@ -63,8 +63,8 @@ fatal error: newosproc<br>
 </ul>
 </div>
 </div>
-<div id="outline-container-org2f162d2" class="outline-2">
-<h2 id="org2f162d2"><span class="section-number-2">2.</span> What did I do</h2>
+<div id="outline-container-org0cfb6aa" class="outline-2">
+<h2 id="org0cfb6aa"><span class="section-number-2">2.</span> What did I do</h2>
 <div class="outline-text-2" id="text-2">
 <ol class="org-ol">
 <li>I compared any related configurations between SA and SB. and between CA and CB, e.g., <code class="src src-bash"><span style="color: #c678dd;">ulimit</span> -a</code>, <code class="src src-bash">/etc/security/limits.conf</code>. They all look the same.</li>
@@ -81,8 +81,8 @@ fatal error: newosproc<br>
 </ol>
 </div>
 </div>
-<div id="outline-container-orgc177c4f" class="outline-2">
-<h2 id="orgc177c4f"><span class="section-number-2">3.</span> Another issue of running RPC in docker</h2>
+<div id="outline-container-orgc8b9f30" class="outline-2">
+<h2 id="orgc8b9f30"><span class="section-number-2">3.</span> Another issue of running RPC in docker</h2>
 <div class="outline-text-2" id="text-3">
 <ul class="org-ul">
 <li>The other day, I also spent hours debugging a <code>route unreachable</code> error when I want to send a request from CA to SA.</li>
@@ -118,7 +118,7 @@ In the end, I need to append a new rule to make the RPC work.
 <div class="taglist"><a href="https://chenyo.me/tags.html"><span class="tag-label">Tags</span></a><span class="tag-separator">: </span><span class="taglist__tags"><a href="https://chenyo.me/tag-docker.html" class="tag" data-tag="docker" data-index="0">docker</a> <a href="https://chenyo.me/tag-go.html" class="tag" data-tag="go" data-index="1">go</a> <a href="https://chenyo.me/tag-linux.html" class="tag" data-tag="linux" data-index="2">linux</a> <a href="https://chenyo.me/tag-alpine.html" class="tag" data-tag="alpine" data-index="3">alpine</a> </span></div></div>
 <div id="postamble" class="status"><div id="search-results"></div>
       <footer>
-        <p>© 2025 chenyo. Some rights reserved.</p>
+        <p>© 2026 chenyo. Some rights reserved.</p>
         <div class="social-links">
           <a href="https://t.me/feihuadawangjiushiwo" target="_blank" rel="noopener noreferrer">
           <i class="fab fa-telegram"></i>

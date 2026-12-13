@@ -41,14 +41,14 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org5862094">1. Terminology</a>
+<li><a href="#org2ca9d4a">1. Terminology</a>
 <ul>
-<li><a href="#org7d57d4b">1.1. Motivation</a></li>
-<li><a href="#org880a210">1.2. Blockchain paradigm</a></li>
-<li><a href="#org53fee30">1.3. Ethereum Transaction execution</a></li>
-<li><a href="#org2dd5787">1.4. World state \(\sigma\)</a>
+<li><a href="#org7926021">1.1. Motivation</a></li>
+<li><a href="#org4e03f9d">1.2. Blockchain paradigm</a></li>
+<li><a href="#org66ca30d">1.3. Ethereum Transaction execution</a></li>
+<li><a href="#org341ab47">1.4. World state \(\sigma\)</a>
 <ul>
-<li><a href="#orgb3fc0a7">1.4.1. The account state \(\sigma[a]\)</a></li>
+<li><a href="#org850dab6">1.4.1. The account state \(\sigma[a]\)</a></li>
 </ul>
 </li>
 </ul>
@@ -64,8 +64,8 @@ This is a personal note of EVM, resources are from:
 <li><a href="https://chatgpt.com/g/g-TJq7kBEsX-evm-gpt">EVM GPT</a></li>
 <li><a href="https://ethereum.github.io/yellowpaper/paper.pdf">Ethereum yellowpaper: Paris version (26.06.2024)</a></li>
 </ul>
-<div id="outline-container-org5862094" class="outline-2">
-<h2 id="org5862094"><span class="section-number-2">1.</span> Terminology</h2>
+<div id="outline-container-org2ca9d4a" class="outline-2">
+<h2 id="org2ca9d4a"><span class="section-number-2">1.</span> Terminology</h2>
 <div class="outline-text-2" id="text-1">
 <ul class="org-ul">
 <li>EVM: a decentralized virtual environment that executes code consistently and securely across all Ethereum nodes.</li>
@@ -85,14 +85,14 @@ This is a personal note of EVM, resources are from:
 </ul>
 
 
-<figure id="org95c0ed0">
+<figure id="org5e633cc">
 <img src="https://ethereum.org/_next/image/?url=%2Fcontent%2Fdevelopers%2Fdocs%2Fevm%2Fevm.png&amp;w=1920&amp;q=75" alt="?url=%2Fcontent%2Fdevelopers%2Fdocs%2Fevm%2Fevm.png&amp;w=1920&amp;q=75" align="center" width="500px">
 
 <figcaption><span class="figure-number">Figure 1: </span>The EVM structure</figcaption>
 </figure>
 </div>
-<div id="outline-container-org7d57d4b" class="outline-3">
-<h3 id="org7d57d4b"><span class="section-number-3">1.1.</span> Motivation</h3>
+<div id="outline-container-org7926021" class="outline-3">
+<h3 id="org7926021"><span class="section-number-3">1.1.</span> Motivation</h3>
 <div class="outline-text-3" id="text-1-1">
 <ul class="org-ul">
 <li>To facilitate transactions between individuals who would otherwise have no means to trust one another.</li>
@@ -100,10 +100,10 @@ This is a personal note of EVM, resources are from:
 </ul>
 </div>
 </div>
-<div id="outline-container-org880a210" class="outline-3">
-<h3 id="org880a210"><span class="section-number-3">1.2.</span> Blockchain paradigm</h3>
+<div id="outline-container-org4e03f9d" class="outline-3">
+<h3 id="org4e03f9d"><span class="section-number-3">1.2.</span> Blockchain paradigm</h3>
 <div class="outline-text-3" id="text-1-2">
-<div class="latex" id="org3babbaa">
+<div class="latex" id="org266667b">
 \begin{aligned}
 \sigma_{t+1} & \equiv \Pi\left(\boldsymbol{\sigma}_t, B\right) \\
 B & \equiv\left(\ldots,\left(T_0, T_1, \ldots\right), \ldots\right) \\
@@ -119,8 +119,8 @@ B & \equiv\left(\ldots,\left(T_0, T_1, \ldots\right), \ldots\right) \\
 </ul>
 </div>
 </div>
-<div id="outline-container-org53fee30" class="outline-3">
-<h3 id="org53fee30"><span class="section-number-3">1.3.</span> Ethereum Transaction execution</h3>
+<div id="outline-container-org66ca30d" class="outline-3">
+<h3 id="org66ca30d"><span class="section-number-3">1.3.</span> Ethereum Transaction execution</h3>
 <div class="outline-text-3" id="text-1-3">
 <ol class="org-ol">
 <li>An user (externally owned accounts, EOA) signs a transaction, including the sender, receiver (the contract address), Ether value, Gas limit and Gas price.</li>
@@ -137,8 +137,8 @@ B & \equiv\left(\ldots,\left(T_0, T_1, \ldots\right), \ldots\right) \\
 </ol>
 </div>
 </div>
-<div id="outline-container-org2dd5787" class="outline-3">
-<h3 id="org2dd5787"><span class="section-number-3">1.4.</span> World state \(\sigma\)</h3>
+<div id="outline-container-org341ab47" class="outline-3">
+<h3 id="org341ab47"><span class="section-number-3">1.4.</span> World state \(\sigma\)</h3>
 <div class="outline-text-3" id="text-1-4">
 <ul class="org-ul">
 <li>A mapping between 160-bit addresses and account states, maintained in a modified Merkle Patricia tree (MPT), serialized as RLP, stored in a off-chain database backend.</li>
@@ -146,8 +146,8 @@ B & \equiv\left(\ldots,\left(T_0, T_1, \ldots\right), \ldots\right) \\
 <li><a href="https://media.licdn.com/dms/image/D4D12AQG2itcSOHtiKw/article-cover_image-shrink_720_1280/0/1690981109933?e=1725494400&amp;v=beta&amp;t=4e2FSROhKCs2qeGtpyb5STePXe80agLfg3G9nuD4oKc">Merkle Patricia Trie representation of state data across blocks</a></li>
 </ul>
 </div>
-<div id="outline-container-orgb3fc0a7" class="outline-4">
-<h4 id="orgb3fc0a7"><span class="section-number-4">1.4.1.</span> The account state \(\sigma[a]\)</h4>
+<div id="outline-container-org850dab6" class="outline-4">
+<h4 id="org850dab6"><span class="section-number-4">1.4.1.</span> The account state \(\sigma[a]\)</h4>
 <div class="outline-text-4" id="text-1-4-1">
 <ul class="org-ul">
 <li><code>nonce</code>: the number of transactions the address has sent, or the number of contracts the address has made.</li>
@@ -162,7 +162,7 @@ B & \equiv\left(\ldots,\left(T_0, T_1, \ldots\right), \ldots\right) \\
 <div class="taglist"><a href="https://chenyo.me/tags.html"><span class="tag-label">Tags</span></a><span class="tag-separator">: </span><span class="taglist__tags"><a href="https://chenyo.me/tag-evm.html" class="tag" data-tag="evm" data-index="0">evm</a> </span></div></div>
 <div id="postamble" class="status"><div id="search-results"></div>
       <footer>
-        <p>© 2025 chenyo. Some rights reserved.</p>
+        <p>© 2026 chenyo. Some rights reserved.</p>
         <div class="social-links">
           <a href="https://t.me/feihuadawangjiushiwo" target="_blank" rel="noopener noreferrer">
           <i class="fab fa-telegram"></i>

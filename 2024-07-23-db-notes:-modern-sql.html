@@ -41,23 +41,23 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orge66fbe4">1. Terminology</a>
+<li><a href="#org1723181">1. Terminology</a>
 <ul>
-<li><a href="#orga155579">1.1. SQL and relational algebra</a></li>
-<li><a href="#org9898a02">1.2. SQL commands</a></li>
+<li><a href="#orgc2e3e35">1.1. SQL and relational algebra</a></li>
+<li><a href="#org2ea6358">1.2. SQL commands</a></li>
 </ul>
 </li>
-<li><a href="#org0c4d6d4">2. SQL syntax</a>
+<li><a href="#orgef3fee4">2. SQL syntax</a>
 <ul>
-<li><a href="#org193e007">2.1. Join</a></li>
-<li><a href="#org22362a9">2.2. Aggregation function</a></li>
-<li><a href="#orge8c3af2">2.3. String operation</a></li>
-<li><a href="#org1f4e46e">2.4. Date and time</a></li>
-<li><a href="#org880c51d">2.5. Output redirection</a></li>
-<li><a href="#org56e2575">2.6. Output control</a></li>
-<li><a href="#org5b1a4a6">2.7. Nested queries</a></li>
-<li><a href="#org8b416d7">2.8. Window functions</a></li>
-<li><a href="#orga063d65">2.9. Common Table Expressions (CTE)</a></li>
+<li><a href="#org8b289f7">2.1. Join</a></li>
+<li><a href="#org3959490">2.2. Aggregation function</a></li>
+<li><a href="#orgcc8cd96">2.3. String operation</a></li>
+<li><a href="#org138cd60">2.4. Date and time</a></li>
+<li><a href="#org270cab0">2.5. Output redirection</a></li>
+<li><a href="#orgf99b6db">2.6. Output control</a></li>
+<li><a href="#org90b537c">2.7. Nested queries</a></li>
+<li><a href="#orgd813088">2.8. Window functions</a></li>
+<li><a href="#org5d28716">2.9. Common Table Expressions (CTE)</a></li>
 </ul>
 </li>
 </ul>
@@ -66,12 +66,12 @@
 <p>
 This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall2022/notes/02-modernsql.pdf">CMU 15-445 L2 notes</a>, along with some SQL command explained by <a href="https://claude.ai/chat/a2f07962-eb31-4f76-9a31-5e408722894b">Claude.ai</a>.
 </p>
-<div id="outline-container-orge66fbe4" class="outline-2">
-<h2 id="orge66fbe4"><span class="section-number-2">1.</span> Terminology</h2>
+<div id="outline-container-org1723181" class="outline-2">
+<h2 id="org1723181"><span class="section-number-2">1.</span> Terminology</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-orga155579" class="outline-3">
-<h3 id="orga155579"><span class="section-number-3">1.1.</span> SQL and relational algebra</h3>
+<div id="outline-container-orgc2e3e35" class="outline-3">
+<h3 id="orgc2e3e35"><span class="section-number-3">1.1.</span> SQL and relational algebra</h3>
 <div class="outline-text-3" id="text-1-1">
 <ul class="org-ul">
 <li>Relational algebra is based on sets (unordered, no duplicates); SQL is based on bags (unordered, allows duplicates).</li>
@@ -79,8 +79,8 @@ This is a personal note for the <a href="https://15445.courses.cs.cmu.edu/fall20
 </ul>
 </div>
 </div>
-<div id="outline-container-org9898a02" class="outline-3">
-<h3 id="org9898a02"><span class="section-number-3">1.2.</span> SQL commands</h3>
+<div id="outline-container-org2ea6358" class="outline-3">
+<h3 id="org2ea6358"><span class="section-number-3">1.2.</span> SQL commands</h3>
 <div class="outline-text-3" id="text-1-2">
 <ul class="org-ul">
 <li>Data manipulation language (DML): <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>.</li>
@@ -102,12 +102,12 @@ Data definition language (DDL): <code>CREATE</code>.
 </div>
 </div>
 </div>
-<div id="outline-container-org0c4d6d4" class="outline-2">
-<h2 id="org0c4d6d4"><span class="section-number-2">2.</span> SQL syntax</h2>
+<div id="outline-container-orgef3fee4" class="outline-2">
+<h2 id="orgef3fee4"><span class="section-number-2">2.</span> SQL syntax</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-org193e007" class="outline-3">
-<h3 id="org193e007"><span class="section-number-3">2.1.</span> Join</h3>
+<div id="outline-container-org8b289f7" class="outline-3">
+<h3 id="org8b289f7"><span class="section-number-3">2.1.</span> Join</h3>
 <div class="outline-text-3" id="text-2-1">
 <ul class="org-ul">
 <li><p>
@@ -124,8 +124,8 @@ Combine columns from one or more tables and produces a new table.
 </ul>
 </div>
 </div>
-<div id="outline-container-org22362a9" class="outline-3">
-<h3 id="org22362a9"><span class="section-number-3">2.2.</span> Aggregation function</h3>
+<div id="outline-container-org3959490" class="outline-3">
+<h3 id="org3959490"><span class="section-number-3">2.2.</span> Aggregation function</h3>
 <div class="outline-text-3" id="text-2-2">
 <ul class="org-ul">
 <li><code>AVG(COL)</code>, <code>MIN(COL)</code>, <code>MAX(COL)</code>, <code>COUNT(COL)</code>.</li>
@@ -164,8 +164,8 @@ Non-aggregated values in <code>SELECT</code> output must appear in <code>GROUP B
 </ul>
 </div>
 </div>
-<div id="outline-container-orge8c3af2" class="outline-3">
-<h3 id="orge8c3af2"><span class="section-number-3">2.3.</span> String operation</h3>
+<div id="outline-container-orgcc8cd96" class="outline-3">
+<h3 id="orgcc8cd96"><span class="section-number-3">2.3.</span> String operation</h3>
 <div class="outline-text-3" id="text-2-3">
 <ul class="org-ul">
 <li>Strings are case sensitive and single-quotes only in the SQL standard.</li>
@@ -179,8 +179,8 @@ Non-aggregated values in <code>SELECT</code> output must appear in <code>GROUP B
 </ul>
 </div>
 </div>
-<div id="outline-container-org1f4e46e" class="outline-3">
-<h3 id="org1f4e46e"><span class="section-number-3">2.4.</span> Date and time</h3>
+<div id="outline-container-org138cd60" class="outline-3">
+<h3 id="org138cd60"><span class="section-number-3">2.4.</span> Date and time</h3>
 <div class="outline-text-3" id="text-2-4">
 <ul class="org-ul">
 <li>Attributes: <code>DATE</code>, <code>TIME</code>.</li>
@@ -188,8 +188,8 @@ Non-aggregated values in <code>SELECT</code> output must appear in <code>GROUP B
 </ul>
 </div>
 </div>
-<div id="outline-container-org880c51d" class="outline-3">
-<h3 id="org880c51d"><span class="section-number-3">2.5.</span> Output redirection</h3>
+<div id="outline-container-org270cab0" class="outline-3">
+<h3 id="org270cab0"><span class="section-number-3">2.5.</span> Output redirection</h3>
 <div class="outline-text-3" id="text-2-5">
 <ul class="org-ul">
 <li><p>
@@ -206,8 +206,8 @@ One can store the results into another table
 </ul>
 </div>
 </div>
-<div id="outline-container-org56e2575" class="outline-3">
-<h3 id="org56e2575"><span class="section-number-3">2.6.</span> Output control</h3>
+<div id="outline-container-orgf99b6db" class="outline-3">
+<h3 id="orgf99b6db"><span class="section-number-3">2.6.</span> Output control</h3>
 <div class="outline-text-3" id="text-2-6">
 <ul class="org-ul">
 <li>Use <code>ORDER</code>, <code>ASC</code> and <code>DESC</code> to sort the output tuples; otherwise the output could have different order every time.</li>
@@ -223,8 +223,8 @@ Use <code>LIMIT</code>, <code>OFFSET</code> to restrict the output number.
 </ul>
 </div>
 </div>
-<div id="outline-container-org5b1a4a6" class="outline-3">
-<h3 id="org5b1a4a6"><span class="section-number-3">2.7.</span> Nested queries</h3>
+<div id="outline-container-org90b537c" class="outline-3">
+<h3 id="org90b537c"><span class="section-number-3">2.7.</span> Nested queries</h3>
 <div class="outline-text-3" id="text-2-7">
 <ul class="org-ul">
 <li>Nested queries are often difficult to optimize.</li>
@@ -293,16 +293,16 @@ Inner queries can appear anywhere.
 </ul>
 </div>
 </div>
-<div id="outline-container-org8b416d7" class="outline-3">
-<h3 id="org8b416d7"><span class="section-number-3">2.8.</span> Window functions</h3>
+<div id="outline-container-orgd813088" class="outline-3">
+<h3 id="orgd813088"><span class="section-number-3">2.8.</span> Window functions</h3>
 <div class="outline-text-3" id="text-2-8">
 <ul class="org-ul">
 <li>Perform sliding calculation across a set of tuples.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orga063d65" class="outline-3">
-<h3 id="orga063d65"><span class="section-number-3">2.9.</span> Common Table Expressions (CTE)</h3>
+<div id="outline-container-org5d28716" class="outline-3">
+<h3 id="org5d28716"><span class="section-number-3">2.9.</span> Common Table Expressions (CTE)</h3>
 <div class="outline-text-3" id="text-2-9">
 <ul class="org-ul">
 <li>An alternative to windows or nested queries when writing more complex queries.</li>
@@ -323,7 +323,7 @@ CTEs use <code>WITH</code> to bind the output of an inner query to a temporary t
 <div class="taglist"><a href="https://chenyo.me/tags.html"><span class="tag-label">Tags</span></a><span class="tag-separator">: </span><span class="taglist__tags"><a href="https://chenyo.me/tag-study.html" class="tag" data-tag="study" data-index="0">study</a> <a href="https://chenyo.me/tag-database.html" class="tag" data-tag="database" data-index="1">database</a> <a href="https://chenyo.me/tag-cmu.html" class="tag" data-tag="cmu" data-index="2">cmu</a> </span></div></div>
 <div id="postamble" class="status"><div id="search-results"></div>
       <footer>
-        <p>© 2025 chenyo. Some rights reserved.</p>
+        <p>© 2026 chenyo. Some rights reserved.</p>
         <div class="social-links">
           <a href="https://t.me/feihuadawangjiushiwo" target="_blank" rel="noopener noreferrer">
           <i class="fab fa-telegram"></i>
