@@ -41,21 +41,21 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgedd4aec">1. Previously on my Telegram bot</a></li>
-<li><a href="#org5f1fdec">2. Why do I need a Mensa bot</a></li>
-<li><a href="#orga4eb6b0">3. How to get the data</a>
+<li><a href="#orgb286b3d">1. Previously on my Telegram bot</a></li>
+<li><a href="#org467e4fa">2. Why do I need a Mensa bot</a></li>
+<li><a href="#org3ae79be">3. How to get the data</a>
 <ul>
-<li><a href="#org5ee1559">3.1. Scrape menus locally</a></li>
-<li><a href="#org46df1f4">3.2. Scrape menus on Render</a></li>
+<li><a href="#org1867270">3.1. Scrape menus locally</a></li>
+<li><a href="#org2dba9de">3.2. Scrape menus on Render</a></li>
 </ul>
 </li>
-<li><a href="#org5456cdf">4. Performance</a></li>
-<li><a href="#org2527341">5. Conclusion</a></li>
+<li><a href="#orgcac100c">4. Performance</a></li>
+<li><a href="#org98f8655">5. Conclusion</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-orgedd4aec" class="outline-2">
-<h2 id="orgedd4aec"><span class="section-number-2">1.</span> Previously on my Telegram bot</h2>
+<div id="outline-container-orgb286b3d" class="outline-2">
+<h2 id="orgb286b3d"><span class="section-number-2">1.</span> Previously on my Telegram bot</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 In the post <a href="https://chenyo.me/2024-09-08-build-a-free-telegram-sticker-bot.html">Build a free Telegram sticker tag bot</a>, I detailed the process of integrating various online services to create a sticker tag bot.
@@ -74,8 +74,8 @@ At the conclusion of that post, I hinted at a second functionality I had in mind
 </p>
 </div>
 </div>
-<div id="outline-container-org5f1fdec" class="outline-2">
-<h2 id="org5f1fdec"><span class="section-number-2">2.</span> Why do I need a Mensa bot</h2>
+<div id="outline-container-org467e4fa" class="outline-2">
+<h2 id="org467e4fa"><span class="section-number-2">2.</span> Why do I need a Mensa bot</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 One mobile app I frequently use on weekdays is <a href="https://github.com/famoser/Mensa">Mensa</a>, which lists daily menus for each Zürich Mensa to help people make their most important decision of the day.
@@ -85,8 +85,8 @@ To fix this, I decide to add the meal images myself.
 </p>
 </div>
 </div>
-<div id="outline-container-orga4eb6b0" class="outline-2">
-<h2 id="orga4eb6b0"><span class="section-number-2">3.</span> How to get the data</h2>
+<div id="outline-container-org3ae79be" class="outline-2">
+<h2 id="org3ae79be"><span class="section-number-2">3.</span> How to get the data</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 I couldn&rsquo;t find an official API for this, so I decided to scrape the webpage myself.
@@ -94,8 +94,8 @@ Here&rsquo;s where things got tricky: the Mensa web pages use JavaScript to rend
 This meant I couldn&rsquo;t just grab the page - I needed a browser to run the JavaScript first.
 </p>
 </div>
-<div id="outline-container-org5ee1559" class="outline-3">
-<h3 id="org5ee1559"><span class="section-number-3">3.1.</span> Scrape menus locally</h3>
+<div id="outline-container-org1867270" class="outline-3">
+<h3 id="org1867270"><span class="section-number-3">3.1.</span> Scrape menus locally</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 On a local machine, it&rsquo;s pretty straightforward.
@@ -104,8 +104,8 @@ After you&rsquo;ve snagged the page, you can use an HTML parser like <a href="ht
 </p>
 </div>
 </div>
-<div id="outline-container-org46df1f4" class="outline-3">
-<h3 id="org46df1f4"><span class="section-number-3">3.2.</span> Scrape menus on Render</h3>
+<div id="outline-container-org2dba9de" class="outline-3">
+<h3 id="org2dba9de"><span class="section-number-3">3.2.</span> Scrape menus on Render</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 The only snag with <code>go-rod</code> is it&rsquo;s too bulky for a Render free account.
@@ -130,8 +130,8 @@ So I had to clean it up before <code>goquery</code> can make sense of it.
 </div>
 </div>
 </div>
-<div id="outline-container-org5456cdf" class="outline-2">
-<h2 id="org5456cdf"><span class="section-number-2">4.</span> Performance</h2>
+<div id="outline-container-orgcac100c" class="outline-2">
+<h2 id="orgcac100c"><span class="section-number-2">4.</span> Performance</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 AbstractAPI&rsquo;s free plan only lets you make one request per second.
@@ -147,8 +147,8 @@ So, I end up scraping fresh data for each Mensa every single time.
 </p>
 </div>
 </div>
-<div id="outline-container-org2527341" class="outline-2">
-<h2 id="org2527341"><span class="section-number-2">5.</span> Conclusion</h2>
+<div id="outline-container-org98f8655" class="outline-2">
+<h2 id="org98f8655"><span class="section-number-2">5.</span> Conclusion</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 Here&rsquo;s a quick look at what the bot can do now: it tags stickers and scrapes Mensa menus.
@@ -156,7 +156,7 @@ Keep in mind the GIF is sped up to twice the normal speed.
 </p>
 
 
-<figure id="org76f46d3">
+<figure id="org02f767f">
 <img src="./static/telegram.gif" alt="telegram.gif" align="center" width="700px" style="border: 1px solid black;">
 
 <figcaption><span class="figure-number">Figure 1: </span>The current Telegram bot</figcaption>

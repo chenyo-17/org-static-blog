@@ -41,35 +41,35 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgcbe7e60">1. Blockchain fundamentals</a>
+<li><a href="#org4e1d357">1. Blockchain fundamentals</a>
 <ul>
-<li><a href="#org9b5dd85">1.1. Why is parallel EVM not easy</a></li>
-<li><a href="#orgd9f7232">1.2. A Parallel EVM ideas</a></li>
-<li><a href="#orga1faccf">1.3. Block STM algorithm</a></li>
+<li><a href="#orge0735a4">1.1. Why is parallel EVM not easy</a></li>
+<li><a href="#orgb8611b2">1.2. A Parallel EVM ideas</a></li>
+<li><a href="#org8422476">1.3. Block STM algorithm</a></li>
 </ul>
 </li>
-<li><a href="#orgaf4e725">2. BNB Parallel EVM 1.0: Infrastructure</a></li>
-<li><a href="#org29e8fb9">3. BNB Parallel EVM 2.0: Performance enhancement</a></li>
-<li><a href="#orgd10d601">4. BNB Parallel EVM 3.0: Production</a>
+<li><a href="#org30a5c51">2. BNB Parallel EVM 1.0: Infrastructure</a></li>
+<li><a href="#org0ce31cf">3. BNB Parallel EVM 2.0: Performance enhancement</a></li>
+<li><a href="#orge1cc08c">4. BNB Parallel EVM 3.0: Production</a>
 <ul>
-<li><a href="#org8db5826">4.1. Hint-based dispatcher</a></li>
-<li><a href="#org7e899a0">4.2. Seamless BNB chain ecosystem integration</a></li>
+<li><a href="#org538b422">4.1. Hint-based dispatcher</a></li>
+<li><a href="#org61db36f">4.2. Seamless BNB chain ecosystem integration</a></li>
 </ul>
 </li>
-<li><a href="#orga4eb7b1">5. Comparison with other solutions</a></li>
-<li><a href="#orgd338591">6. Other optimizations</a></li>
+<li><a href="#orgbaf3973">5. Comparison with other solutions</a></li>
+<li><a href="#orge22ad0f">6. Other optimizations</a></li>
 </ul>
 </div>
 </nav>
 <p>
 This is a personal note for <a href="https://www.bnbchain.org/zh-CN/blog/road-to-high-performance-parallel-evm-for-bnb-chain">BNB chain-blog</a>.
 </p>
-<div id="outline-container-orgcbe7e60" class="outline-2">
-<h2 id="orgcbe7e60"><span class="section-number-2">1.</span> Blockchain fundamentals</h2>
+<div id="outline-container-org4e1d357" class="outline-2">
+<h2 id="org4e1d357"><span class="section-number-2">1.</span> Blockchain fundamentals</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org9b5dd85" class="outline-3">
-<h3 id="org9b5dd85"><span class="section-number-3">1.1.</span> Why is parallel EVM not easy</h3>
+<div id="outline-container-orge0735a4" class="outline-3">
+<h3 id="orge0735a4"><span class="section-number-3">1.1.</span> Why is parallel EVM not easy</h3>
 <div class="outline-text-3" id="text-1-1">
 <ul class="org-ul">
 <li>Lack of visibility of potential transaction conflict.</li>
@@ -77,8 +77,8 @@ This is a personal note for <a href="https://www.bnbchain.org/zh-CN/blog/road-to
 </ul>
 </div>
 </div>
-<div id="outline-container-orgd9f7232" class="outline-3">
-<h3 id="orgd9f7232"><span class="section-number-3">1.2.</span> A Parallel EVM ideas</h3>
+<div id="outline-container-orgb8611b2" class="outline-3">
+<h3 id="orgb8611b2"><span class="section-number-3">1.2.</span> A Parallel EVM ideas</h3>
 <div class="outline-text-3" id="text-1-2">
 <ul class="org-ul">
 <li>Run multiple EVM instances concurrently on different threads.</li>
@@ -87,8 +87,8 @@ This is a personal note for <a href="https://www.bnbchain.org/zh-CN/blog/road-to
 </ul>
 </div>
 </div>
-<div id="outline-container-orga1faccf" class="outline-3">
-<h3 id="orga1faccf"><span class="section-number-3">1.3.</span> Block STM algorithm</h3>
+<div id="outline-container-org8422476" class="outline-3">
+<h3 id="org8422476"><span class="section-number-3">1.3.</span> Block STM algorithm</h3>
 <div class="outline-text-3" id="text-1-3">
 <ul class="org-ul">
 <li>Optimistic parallelism: assigns transactions to various threads.</li>
@@ -98,8 +98,8 @@ This is a personal note for <a href="https://www.bnbchain.org/zh-CN/blog/road-to
 </div>
 </div>
 </div>
-<div id="outline-container-orgaf4e725" class="outline-2">
-<h2 id="orgaf4e725"><span class="section-number-2">2.</span> BNB Parallel EVM 1.0: Infrastructure</h2>
+<div id="outline-container-org30a5c51" class="outline-2">
+<h2 id="org30a5c51"><span class="section-number-2">2.</span> BNB Parallel EVM 1.0: Infrastructure</h2>
 <div class="outline-text-2" id="text-2">
 <ul class="org-ul">
 <li>Proposal: <a href="https://github.com/bnb-chain/BEPs/pull/130?ref=bnbchain.ghost.io">BEP-130 (2022)</a></li>
@@ -111,8 +111,8 @@ This is a personal note for <a href="https://www.bnbchain.org/zh-CN/blog/road-to
 </ul>
 </div>
 </div>
-<div id="outline-container-org29e8fb9" class="outline-2">
-<h2 id="org29e8fb9"><span class="section-number-2">3.</span> BNB Parallel EVM 2.0: Performance enhancement</h2>
+<div id="outline-container-org0ce31cf" class="outline-2">
+<h2 id="org0ce31cf"><span class="section-number-2">3.</span> BNB Parallel EVM 2.0: Performance enhancement</h2>
 <div class="outline-text-2" id="text-3">
 <ul class="org-ul">
 <li>Dispatcher: combine both static and dynamic dispatch strategies.</li>
@@ -123,12 +123,12 @@ This is a personal note for <a href="https://www.bnbchain.org/zh-CN/blog/road-to
 </ul>
 </div>
 </div>
-<div id="outline-container-orgd10d601" class="outline-2">
-<h2 id="orgd10d601"><span class="section-number-2">4.</span> BNB Parallel EVM 3.0: Production</h2>
+<div id="outline-container-orge1cc08c" class="outline-2">
+<h2 id="orge1cc08c"><span class="section-number-2">4.</span> BNB Parallel EVM 3.0: Production</h2>
 <div class="outline-text-2" id="text-4">
 </div>
-<div id="outline-container-org8db5826" class="outline-3">
-<h3 id="org8db5826"><span class="section-number-3">4.1.</span> Hint-based dispatcher</h3>
+<div id="outline-container-org538b422" class="outline-3">
+<h3 id="org538b422"><span class="section-number-3">4.1.</span> Hint-based dispatcher</h3>
 <div class="outline-text-3" id="text-4-1">
 <ul class="org-ul">
 <li>leverages external hint providers to analyze transactions and generate predictions about potential state access conflicts.</li>
@@ -139,8 +139,8 @@ This is a personal note for <a href="https://www.bnbchain.org/zh-CN/blog/road-to
 </ul>
 </div>
 </div>
-<div id="outline-container-org7e899a0" class="outline-3">
-<h3 id="org7e899a0"><span class="section-number-3">4.2.</span> Seamless BNB chain ecosystem integration</h3>
+<div id="outline-container-org61db36f" class="outline-3">
+<h3 id="org61db36f"><span class="section-number-3">4.2.</span> Seamless BNB chain ecosystem integration</h3>
 <div class="outline-text-3" id="text-4-2">
 <ul class="org-ul">
 <li>Modularization and reconstructing.</li>
@@ -149,8 +149,8 @@ This is a personal note for <a href="https://www.bnbchain.org/zh-CN/blog/road-to
 </div>
 </div>
 </div>
-<div id="outline-container-orga4eb7b1" class="outline-2">
-<h2 id="orga4eb7b1"><span class="section-number-2">5.</span> Comparison with other solutions</h2>
+<div id="outline-container-orgbaf3973" class="outline-2">
+<h2 id="orgbaf3973"><span class="section-number-2">5.</span> Comparison with other solutions</h2>
 <div class="outline-text-2" id="text-5">
 <table>
 
@@ -218,8 +218,8 @@ This is a personal note for <a href="https://www.bnbchain.org/zh-CN/blog/road-to
 </table>
 </div>
 </div>
-<div id="outline-container-orgd338591" class="outline-2">
-<h2 id="orgd338591"><span class="section-number-2">6.</span> Other optimizations</h2>
+<div id="outline-container-orge22ad0f" class="outline-2">
+<h2 id="orge22ad0f"><span class="section-number-2">6.</span> Other optimizations</h2>
 <div class="outline-text-2" id="text-6">
 <ul class="org-ul">
 <li>Opcode-level optimization: fine-tuning individual EVM instructions for maximum efficiency.</li>

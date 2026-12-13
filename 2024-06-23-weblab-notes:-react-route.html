@@ -41,14 +41,14 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org1ad07eb">1. Router</a></li>
-<li><a href="#orgaac0a11">2. Link</a></li>
-<li><a href="#org90adc49">3. Workshop 3</a>
+<li><a href="#orgfd74f81">1. Router</a></li>
+<li><a href="#orge140cd9">2. Link</a></li>
+<li><a href="#org6ff1679">3. Workshop 3</a>
 <ul>
-<li><a href="#orgfc4a255">3.1. Structure</a></li>
-<li><a href="#orgd5b2751">3.2. States</a></li>
-<li><a href="#orgfec14b7">3.3. Props</a></li>
-<li><a href="#org5e880b9">3.4. Why passing down the update function in props 1, 4, 6?</a></li>
+<li><a href="#org90f2725">3.1. Structure</a></li>
+<li><a href="#orgbf8be84">3.2. States</a></li>
+<li><a href="#org02390db">3.3. Props</a></li>
+<li><a href="#orgdd54ca5">3.4. Why passing down the update function in props 1, 4, 6?</a></li>
 </ul>
 </li>
 </ul>
@@ -57,8 +57,8 @@
 <p>
 This is a personal note for the <a href="https://docs.google.com/presentation/d/1hrTjcB8GU4hWPHzS5lI17WALogP4biZ1UAtyxXfafkI/edit#slide=id.p">web.lab lectures</a>.
 </p>
-<div id="outline-container-org1ad07eb" class="outline-2">
-<h2 id="org1ad07eb"><span class="section-number-2">1.</span> Router</h2>
+<div id="outline-container-orgfd74f81" class="outline-2">
+<h2 id="orgfd74f81"><span class="section-number-2">1.</span> Router</h2>
 <div class="outline-text-2" id="text-1">
 <ul class="org-ul">
 <li>use the Reach <a href="https://reach.tech/router/">Reach Router</a> library</li>
@@ -80,8 +80,8 @@ URL -&gt; Router -&gt; render different components
 </ul>
 </div>
 </div>
-<div id="outline-container-orgaac0a11" class="outline-2">
-<h2 id="orgaac0a11"><span class="section-number-2">2.</span> Link</h2>
+<div id="outline-container-orge140cd9" class="outline-2">
+<h2 id="orge140cd9"><span class="section-number-2">2.</span> Link</h2>
 <div class="outline-text-2" id="text-2">
 <ul class="org-ul">
 <li>relative: <code class="src src-js">&lt;Link to=<span style="color: #98be65;">"newpage"</span>&gt;Click me&lt;/Link&gt;</code></li>
@@ -89,23 +89,23 @@ URL -&gt; Router -&gt; render different components
 </ul>
 </div>
 </div>
-<div id="outline-container-org90adc49" class="outline-2">
-<h2 id="org90adc49"><span class="section-number-2">3.</span> Workshop 3</h2>
+<div id="outline-container-org6ff1679" class="outline-2">
+<h2 id="org6ff1679"><span class="section-number-2">3.</span> Workshop 3</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-orgfc4a255" class="outline-3">
-<h3 id="orgfc4a255"><span class="section-number-3">3.1.</span> Structure</h3>
+<div id="outline-container-org90f2725" class="outline-3">
+<h3 id="org90f2725"><span class="section-number-3">3.1.</span> Structure</h3>
 <div class="outline-text-3" id="text-3-1">
 
-<figure id="orga16a756">
+<figure id="org3b7e40f">
 <img src="./static/workshop-3-structure.png" alt="workshop-3-structure.png" align="center" width="600px">
 
 <figcaption><span class="figure-number">Figure 1: </span>The Catbook structure in workshop 3</figcaption>
 </figure>
 </div>
 </div>
-<div id="outline-container-orgd5b2751" class="outline-3">
-<h3 id="orgd5b2751"><span class="section-number-3">3.2.</span> States</h3>
+<div id="outline-container-orgbf8be84" class="outline-3">
+<h3 id="orgbf8be84"><span class="section-number-3">3.2.</span> States</h3>
 <div class="outline-text-3" id="text-3-2">
 <table>
 
@@ -137,8 +137,8 @@ URL -&gt; Router -&gt; render different components
 </table>
 </div>
 </div>
-<div id="outline-container-orgfec14b7" class="outline-3">
-<h3 id="orgfec14b7"><span class="section-number-3">3.3.</span> Props</h3>
+<div id="outline-container-org02390db" class="outline-3">
+<h3 id="org02390db"><span class="section-number-3">3.3.</span> Props</h3>
 <div class="outline-text-3" id="text-3-3">
 <table>
 
@@ -190,8 +190,8 @@ URL -&gt; Router -&gt; render different components
 </table>
 </div>
 </div>
-<div id="outline-container-org5e880b9" class="outline-3">
-<h3 id="org5e880b9"><span class="section-number-3">3.4.</span> Why passing down the update function in props 1, 4, 6?</h3>
+<div id="outline-container-orgdd54ca5" class="outline-3">
+<h3 id="orgdd54ca5"><span class="section-number-3">3.4.</span> Why passing down the update function in props 1, 4, 6?</h3>
 <div class="outline-text-3" id="text-3-4">
 <ul class="org-ul">
 <li>To share the parent states, i.e., <code>stories</code> and <code>comments</code> to child component. Since the post action happens in the child component, we need a way to automatically update the states to see new contents immediately.</li>

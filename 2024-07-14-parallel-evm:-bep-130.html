@@ -41,18 +41,18 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org6e55b8c">1. Blockchain fundamentals</a>
+<li><a href="#org52e5cc2">1. Blockchain fundamentals</a>
 <ul>
-<li><a href="#org1a2ee2d">1.1. System contract</a></li>
-<li><a href="#org96a5283">1.2. Transaction execution phases</a></li>
+<li><a href="#orgc4ce4bc">1.1. System contract</a></li>
+<li><a href="#orgb9dbb55">1.2. Transaction execution phases</a></li>
 </ul>
 </li>
-<li><a href="#org793a601">2. Design principle</a></li>
-<li><a href="#org039a78d">3. Workflow</a>
+<li><a href="#orgee7c14a">2. Design principle</a></li>
+<li><a href="#org43f66d6">3. Workflow</a>
 <ul>
-<li><a href="#org04c5864">3.1. Dispatch factors</a></li>
-<li><a href="#orgb522a89">3.2. Slot execution stages</a></li>
-<li><a href="#orgdc78763">3.3. Conflict detection</a></li>
+<li><a href="#org87cda2a">3.1. Dispatch factors</a></li>
+<li><a href="#orgd9bae61">3.2. Slot execution stages</a></li>
+<li><a href="#orgf6d9f37">3.3. Conflict detection</a></li>
 </ul>
 </li>
 </ul>
@@ -62,12 +62,12 @@
 This is a personal note for <a href="https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP130.md">BEP-130</a>.
 BEP-130 is a proposal that introduces a parallel transaction execution mechanism on the BNB Smart Chain (BSC).
 </p>
-<div id="outline-container-org6e55b8c" class="outline-2">
-<h2 id="org6e55b8c"><span class="section-number-2">1.</span> Blockchain fundamentals</h2>
+<div id="outline-container-org52e5cc2" class="outline-2">
+<h2 id="org52e5cc2"><span class="section-number-2">1.</span> Blockchain fundamentals</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org1a2ee2d" class="outline-3">
-<h3 id="org1a2ee2d"><span class="section-number-3">1.1.</span> System contract</h3>
+<div id="outline-container-orgc4ce4bc" class="outline-3">
+<h3 id="orgc4ce4bc"><span class="section-number-3">1.1.</span> System contract</h3>
 <div class="outline-text-3" id="text-1-1">
 <ul class="org-ul">
 <li>Built-in contracts to perform system level operations, e,g., gas fee reward, cross chain communication.</li>
@@ -75,8 +75,8 @@ BEP-130 is a proposal that introduces a parallel transaction execution mechanism
 </ul>
 </div>
 </div>
-<div id="outline-container-org96a5283" class="outline-3">
-<h3 id="org96a5283"><span class="section-number-3">1.2.</span> Transaction execution phases</h3>
+<div id="outline-container-orgb9dbb55" class="outline-3">
+<h3 id="orgb9dbb55"><span class="section-number-3">1.2.</span> Transaction execution phases</h3>
 <div class="outline-text-3" id="text-1-2">
 <ul class="org-ul">
 <li>Block mining phase: received from the P2P transaction pool, could contain invalid transactions.</li>
@@ -85,8 +85,8 @@ BEP-130 is a proposal that introduces a parallel transaction execution mechanism
 </div>
 </div>
 </div>
-<div id="outline-container-org793a601" class="outline-2">
-<h2 id="org793a601"><span class="section-number-2">2.</span> Design principle</h2>
+<div id="outline-container-orgee7c14a" class="outline-2">
+<h2 id="orgee7c14a"><span class="section-number-2">2.</span> Design principle</h2>
 <div class="outline-text-2" id="text-2">
 <ul class="org-ul">
 <li>Should always produce the same result as the current sequential execution.</li>
@@ -96,12 +96,12 @@ BEP-130 is a proposal that introduces a parallel transaction execution mechanism
 </ul>
 </div>
 </div>
-<div id="outline-container-org039a78d" class="outline-2">
-<h2 id="org039a78d"><span class="section-number-2">3.</span> Workflow</h2>
+<div id="outline-container-org43f66d6" class="outline-2">
+<h2 id="org43f66d6"><span class="section-number-2">3.</span> Workflow</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-org04c5864" class="outline-3">
-<h3 id="org04c5864"><span class="section-number-3">3.1.</span> Dispatch factors</h3>
+<div id="outline-container-org87cda2a" class="outline-3">
+<h3 id="org87cda2a"><span class="section-number-3">3.1.</span> Dispatch factors</h3>
 <div class="outline-text-3" id="text-3-1">
 <ul class="org-ul">
 <li>Is the slot idle or occupied?</li>
@@ -112,8 +112,8 @@ BEP-130 is a proposal that introduces a parallel transaction execution mechanism
 </ul>
 </div>
 </div>
-<div id="outline-container-orgb522a89" class="outline-3">
-<h3 id="orgb522a89"><span class="section-number-3">3.2.</span> Slot execution stages</h3>
+<div id="outline-container-orgd9bae61" class="outline-3">
+<h3 id="orgd9bae61"><span class="section-number-3">3.2.</span> Slot execution stages</h3>
 <div class="outline-text-3" id="text-3-2">
 <ol class="org-ol">
 <li>Execute the transaction \(Tx_i\)based on a specific worldstate, e.g., the state when the execution starts.</li>
@@ -128,8 +128,8 @@ BEP-130 is a proposal that introduces a parallel transaction execution mechanism
 </ol>
 </div>
 </div>
-<div id="outline-container-orgdc78763" class="outline-3">
-<h3 id="orgdc78763"><span class="section-number-3">3.3.</span> Conflict detection</h3>
+<div id="outline-container-orgf6d9f37" class="outline-3">
+<h3 id="orgf6d9f37"><span class="section-number-3">3.3.</span> Conflict detection</h3>
 <div class="outline-text-3" id="text-3-3">
 <ul class="org-ul">
 <li>Detection items: storage key/value pair; account balance; contract content and status.</li>

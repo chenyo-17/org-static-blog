@@ -41,23 +41,23 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org0fa7666">1. What happened</a></li>
-<li><a href="#org45a1d80">2. What do I need</a></li>
-<li><a href="#orgde43e1e">3. How to build a bot</a>
+<li><a href="#org993a59e">1. What happened</a></li>
+<li><a href="#org5650b76">2. What do I need</a></li>
+<li><a href="#org989c81f">3. How to build a bot</a>
 <ul>
-<li><a href="#org60d6409">3.1. How to build a sticker tag bot</a></li>
-<li><a href="#orgf0187dc">3.2. How to make the bot private</a></li>
+<li><a href="#org837bc5d">3.1. How to build a sticker tag bot</a></li>
+<li><a href="#orgbe42a2b">3.2. How to make the bot private</a></li>
 </ul>
 </li>
-<li><a href="#org014f8d5">4. How to deploy the bot on Render</a></li>
-<li><a href="#org7323572">5. How to connect to the Firebase</a></li>
-<li><a href="#orga71434e">6. How to configure UptimeRobot</a></li>
-<li><a href="#orgfe0b8a5">7. Conclusion</a></li>
+<li><a href="#org15caeb7">4. How to deploy the bot on Render</a></li>
+<li><a href="#org97e9fc5">5. How to connect to the Firebase</a></li>
+<li><a href="#orgb2d1608">6. How to configure UptimeRobot</a></li>
+<li><a href="#org01fde94">7. Conclusion</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org0fa7666" class="outline-2">
-<h2 id="org0fa7666"><span class="section-number-2">1.</span> What happened</h2>
+<div id="outline-container-org993a59e" class="outline-2">
+<h2 id="org993a59e"><span class="section-number-2">1.</span> What happened</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 When I started to use Telegram, I really missed being able to search stickers by text, like I can in WeChat.
@@ -77,8 +77,8 @@ So, I decided to build my own Telegram bot.
 </p>
 </div>
 </div>
-<div id="outline-container-org45a1d80" class="outline-2">
-<h2 id="org45a1d80"><span class="section-number-2">2.</span> What do I need</h2>
+<div id="outline-container-org5650b76" class="outline-2">
+<h2 id="org5650b76"><span class="section-number-2">2.</span> What do I need</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 My goal was to create a bot using only free services, including cloud storage for key-value pairs and a hosting platform to keep the bot running.
@@ -115,8 +115,8 @@ However, these services do not work together automatically. Gluing them together
 </p>
 </div>
 </div>
-<div id="outline-container-orgde43e1e" class="outline-2">
-<h2 id="orgde43e1e"><span class="section-number-2">3.</span> How to build a bot</h2>
+<div id="outline-container-org989c81f" class="outline-2">
+<h2 id="org989c81f"><span class="section-number-2">3.</span> How to build a bot</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 The first step in building any bot is asking BotFather for a new bot and keeping the bot token secure.
@@ -131,8 +131,8 @@ This includes learning how to handle messages effectively.
 For example, I used <a href="https://github.com/go-telegram-bot-api/telegram-bot-api">tgbotapi(Golang)</a>.
 </p>
 </div>
-<div id="outline-container-org60d6409" class="outline-3">
-<h3 id="org60d6409"><span class="section-number-3">3.1.</span> How to build a sticker tag bot</h3>
+<div id="outline-container-org837bc5d" class="outline-3">
+<h3 id="org837bc5d"><span class="section-number-3">3.1.</span> How to build a sticker tag bot</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 A sticker tag bot needs two main functionalities:
@@ -165,8 +165,8 @@ To address this, I added a <code>/delete</code> method to remove tags when neede
 </p>
 </div>
 </div>
-<div id="outline-container-orgf0187dc" class="outline-3">
-<h3 id="orgf0187dc"><span class="section-number-3">3.2.</span> How to make the bot private</h3>
+<div id="outline-container-orgbe42a2b" class="outline-3">
+<h3 id="orgbe42a2b"><span class="section-number-3">3.2.</span> How to make the bot private</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 I couldn&rsquo;t find an official way to make a bot visible only to me.
@@ -176,8 +176,8 @@ Then I performed a sanity check before handling any messages.
 </div>
 </div>
 </div>
-<div id="outline-container-org014f8d5" class="outline-2">
-<h2 id="org014f8d5"><span class="section-number-2">4.</span> How to deploy the bot on Render</h2>
+<div id="outline-container-org15caeb7" class="outline-2">
+<h2 id="org15caeb7"><span class="section-number-2">4.</span> How to deploy the bot on Render</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 Deploying a service on Render with a free account is challenging due to the lack of shell access, disk access, and non-so-live logs.
@@ -213,8 +213,8 @@ This URL informs Telegram where to send and receive all messages for the bot.
 </p>
 </div>
 </div>
-<div id="outline-container-org7323572" class="outline-2">
-<h2 id="org7323572"><span class="section-number-2">5.</span> How to connect to the Firebase</h2>
+<div id="outline-container-org97e9fc5" class="outline-2">
+<h2 id="org97e9fc5"><span class="section-number-2">5.</span> How to connect to the Firebase</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 The Firebase Realtime database stores key-value pairs in the JSON format.
@@ -238,8 +238,8 @@ During this initialization period, the log may display a <code>502 Bad Gateway</
 </p>
 </div>
 </div>
-<div id="outline-container-orga71434e" class="outline-2">
-<h2 id="orga71434e"><span class="section-number-2">6.</span> How to configure UptimeRobot</h2>
+<div id="outline-container-orgb2d1608" class="outline-2">
+<h2 id="orgb2d1608"><span class="section-number-2">6.</span> How to configure UptimeRobot</h2>
 <div class="outline-text-2" id="text-6">
 <p>
 Before configuring UptimeRobot, an attempt was made to ping the bot from within itself, but this approach did not function for Render.
@@ -254,8 +254,8 @@ Using UptimeRobot to maintain the bot&rsquo;s active status involves two primary
 </ol>
 </div>
 </div>
-<div id="outline-container-orgfe0b8a5" class="outline-2">
-<h2 id="orgfe0b8a5"><span class="section-number-2">7.</span> Conclusion</h2>
+<div id="outline-container-org01fde94" class="outline-2">
+<h2 id="org01fde94"><span class="section-number-2">7.</span> Conclusion</h2>
 <div class="outline-text-2" id="text-7">
 <p>
 This post isn&rsquo;t meant to be a step-by-step guide for building a Telegram bot.

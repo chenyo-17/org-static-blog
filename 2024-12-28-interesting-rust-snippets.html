@@ -41,26 +41,26 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgeb50f98">1. References</a></li>
-<li><a href="#org4af038c">2. Reference and lifetime</a></li>
-<li><a href="#org04db9df">3. Traits</a>
+<li><a href="#org9463032">1. References</a></li>
+<li><a href="#orgd5a5d9d">2. Reference and lifetime</a></li>
+<li><a href="#org3cb9f05">3. Traits</a>
 <ul>
-<li><a href="#orgabfdb0a">3.1. Associated types</a></li>
-<li><a href="#org9794419">3.2. Static/Dynamic dispatch</a></li>
-<li><a href="#orgb993125">3.3. Trait bounds</a></li>
-<li><a href="#org889f6a2">3.4. Existential types</a></li>
+<li><a href="#org736f14e">3.1. Associated types</a></li>
+<li><a href="#org7b80a39">3.2. Static/Dynamic dispatch</a></li>
+<li><a href="#orge83dbf7">3.3. Trait bounds</a></li>
+<li><a href="#org48253d9">3.4. Existential types</a></li>
 </ul>
 </li>
-<li><a href="#org4ac72c8">4. Linked-list</a>
+<li><a href="#orgfe17cbb">4. Linked-list</a>
 <ul>
-<li><a href="#org8565c4e">4.1. Leetcode 146: LRU cache</a></li>
+<li><a href="#orgf3a581f">4.1. Leetcode 146: LRU cache</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-orgeb50f98" class="outline-2">
-<h2 id="orgeb50f98"><span class="section-number-2">1.</span> References</h2>
+<div id="outline-container-org9463032" class="outline-2">
+<h2 id="org9463032"><span class="section-number-2">1.</span> References</h2>
 <div class="outline-text-2" id="text-1">
 <ul class="org-ul">
 <li><a href="https://rust-for-rustaceans.com/">Rust for Rustaceans</a></li>
@@ -70,8 +70,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org4af038c" class="outline-2">
-<h2 id="org4af038c"><span class="section-number-2">2.</span> Reference and lifetime</h2>
+<div id="outline-container-orgd5a5d9d" class="outline-2">
+<h2 id="orgd5a5d9d"><span class="section-number-2">2.</span> Reference and lifetime</h2>
 <div class="outline-text-2" id="text-2">
 <div class="org-src-container">
 <pre class="src src-rust"><code><span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">x</span>;
@@ -238,12 +238,12 @@ We can also use lifetime bounds to specify <code>'a</code> should outlives, i.e.
 </div>
 </div>
 </div>
-<div id="outline-container-org04db9df" class="outline-2">
-<h2 id="org04db9df"><span class="section-number-2">3.</span> Traits</h2>
+<div id="outline-container-org3cb9f05" class="outline-2">
+<h2 id="org3cb9f05"><span class="section-number-2">3.</span> Traits</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-orgabfdb0a" class="outline-3">
-<h3 id="orgabfdb0a"><span class="section-number-3">3.1.</span> Associated types</h3>
+<div id="outline-container-org736f14e" class="outline-3">
+<h3 id="org736f14e"><span class="section-number-3">3.1.</span> Associated types</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 One should use associated types instead of generic type parameters in a trait if there should only exist one trait implementation for any type. For instance, for any given type, the <code>Item</code> type should be unambiguous even if type contains generic parameters.
@@ -321,8 +321,8 @@ On the other hands, sometimes we want multiple trait implementations for the giv
 </div>
 </div>
 </div>
-<div id="outline-container-org9794419" class="outline-3">
-<h3 id="org9794419"><span class="section-number-3">3.2.</span> Static/Dynamic dispatch</h3>
+<div id="outline-container-org7b80a39" class="outline-3">
+<h3 id="org7b80a39"><span class="section-number-3">3.2.</span> Static/Dynamic dispatch</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 There are two ways to pass into a function a type that implements a trait: static dispatch and dynamic dispatch:
@@ -384,8 +384,8 @@ Broadly speaking, use static dispatch in a library, and dynamic dispatch in a bi
 </div>
 </div>
 </div>
-<div id="outline-container-orgb993125" class="outline-3">
-<h3 id="orgb993125"><span class="section-number-3">3.3.</span> Trait bounds</h3>
+<div id="outline-container-orge83dbf7" class="outline-3">
+<h3 id="orge83dbf7"><span class="section-number-3">3.3.</span> Trait bounds</h3>
 <div class="outline-text-3" id="text-3-3">
 <div class="org-src-container">
 <pre class="src src-rust"><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">collect_to_map</span>&lt;<span style="color: #ECBE7B;">T</span>, <span style="color: #ECBE7B;">S</span>&gt;(<span style="color: #dcaeea;">items</span>: <span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">IntoIterator</span>&lt;<span style="color: #ECBE7B;">Item</span> = <span style="color: #ECBE7B;">T</span>&gt;) -&gt; <span style="color: #ECBE7B;">HashMap</span>&lt;<span style="color: #ECBE7B;">T</span>, <span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">S</span>&gt;
@@ -430,8 +430,8 @@ The code above adds trait bounds for both outer type and the inner associated ty
 </p>
 </div>
 </div>
-<div id="outline-container-org889f6a2" class="outline-3">
-<h3 id="org889f6a2"><span class="section-number-3">3.4.</span> Existential types</h3>
+<div id="outline-container-org48253d9" class="outline-3">
+<h3 id="org48253d9"><span class="section-number-3">3.4.</span> Existential types</h3>
 <div class="outline-text-3" id="text-3-4">
 <div class="org-src-container">
 <pre class="src src-rust"><code><span style="color: #51afef; font-weight: bold;">#![feature(impl_trait_in_assoc_type)]</span> <span style="color: #5B6268;">// </span><span style="color: #5B6268;">require nightly
@@ -472,12 +472,12 @@ The code above uses existential types in the associated types to avoid creating 
 </div>
 </div>
 </div>
-<div id="outline-container-org4ac72c8" class="outline-2">
-<h2 id="org4ac72c8"><span class="section-number-2">4.</span> Linked-list</h2>
+<div id="outline-container-orgfe17cbb" class="outline-2">
+<h2 id="orgfe17cbb"><span class="section-number-2">4.</span> Linked-list</h2>
 <div class="outline-text-2" id="text-4">
 </div>
-<div id="outline-container-org8565c4e" class="outline-3">
-<h3 id="org8565c4e"><span class="section-number-3">4.1.</span> <a href="https://leetcode.com/problems/lru-cache/description/">Leetcode 146: LRU cache</a></h3>
+<div id="outline-container-orgf3a581f" class="outline-3">
+<h3 id="orgf3a581f"><span class="section-number-3">4.1.</span> <a href="https://leetcode.com/problems/lru-cache/description/">Leetcode 146: LRU cache</a></h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 Below is my personal solution for the problem, while it was accepted, there is space to improve it and I may come back when I have another idea.
@@ -606,7 +606,7 @@ Below is my personal solution for the problem, while it was accepted, there is s
 <div class="taglist"><a href="https://chenyo.me/tags.html"><span class="tag-label">Tags</span></a><span class="tag-separator">: </span><span class="taglist__tags"><a href="https://chenyo.me/tag-rust.html" class="tag" data-tag="rust" data-index="0">rust</a> <a href="https://chenyo.me/tag-program.html" class="tag" data-tag="program" data-index="1">program</a> </span></div></div>
 <div id="postamble" class="status"><div id="search-results"></div>
       <footer>
-        <p>© 2025 chenyo. Some rights reserved.</p>
+        <p>© 2026 chenyo. Some rights reserved.</p>
         <div class="social-links">
           <a href="https://t.me/feihuadawangjiushiwo" target="_blank" rel="noopener noreferrer">
           <i class="fab fa-telegram"></i>
